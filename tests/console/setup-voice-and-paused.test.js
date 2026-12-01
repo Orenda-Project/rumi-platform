@@ -3,8 +3,9 @@
  *
  *   - a feature switched off on Features reads "switched off" on Setup, not "on",
  *     and its card carries the same switch;
- *   - the Soniox card carries the "also use Soniox for Rumi's voice" switch, with
- *     the ElevenLabs key shown under it only when it is off;
+ *   - the Soniox card carries the "also use Soniox for Rumi's voice" switch; off,
+ *     it points to the "Reply out loud" row, which is the only place the
+ *     ElevenLabs key is set;
  *   - an optional key can be cleared again; a required one cannot.
  */
 
@@ -54,8 +55,9 @@ describe('the Soniox voice switch on Setup', () => {
     expect(sonioxCard({ SONIOX_API_KEY: 'k', TTS_PROVIDER: 'soniox' }).voice.on).toBe(true);
   });
 
-  it('carries the ElevenLabs key row as its fallback', () => {
+  it('carries the ElevenLabs key row as its fallback, and the card that sets it', () => {
     expect(sonioxCard({}).voice.fallback.key).toBe('ELEVENLABS_API_KEY');
+    expect(sonioxCard({}).voice.fallback.card).toBe('Reply out loud');
   });
 });
 
@@ -81,14 +83,27 @@ describeIf('Setup view', () => {
     });
   }
 
-  it('shows the ElevenLabs key under the voice switch only when it is off', async () => {
+  it('points to Reply out loud from the voice switch only when it is off', async () => {
     const on = await renderSetup({ SONIOX_API_KEY: 'k', TTS_PROVIDER: 'soniox' });
     expect(on).toMatch(/data-voice-toggle\s+checked/);
-    expect(on).toMatch(/class="voice-fallback hidden"/);
+    expect(on).toMatch(/class="small voice-fallback hidden\s*"/);
 
     const off = await renderSetup({ SONIOX_API_KEY: 'k', TTS_PROVIDER: 'legacy' });
     expect(off).not.toMatch(/data-voice-toggle\s+checked/);
-    expect(off).toMatch(/class="voice-fallback "/);
+    expect(off).toMatch(/class="small voice-fallback\s+"/);
+    expect(off).toMatch(/Add its key under <a href="#ability-ELEVENLABS_API_KEY">Reply out loud<\/a>/);
+  });
+
+  it('asks for the ElevenLabs key once: on its own row, never again under the switch', async () => {
+    const html = await renderSetup({ SONIOX_API_KEY: 'k', TTS_PROVIDER: 'legacy' });
+    expect(html).toMatch(/id="ability-ELEVENLABS_API_KEY"/);
+    expect(html.match(/data-edit="ELEVENLABS_API_KEY"/g)).toHaveLength(1);
+  });
+
+  it('says the key is saved once it is', async () => {
+    const html = await renderSetup({ SONIOX_API_KEY: 'k', TTS_PROVIDER: 'legacy', ELEVENLABS_API_KEY: 'el-key' });
+    expect(html).toMatch(/voice-fallback\s+t-ok"/);
+    expect(html).toMatch(/Its key is saved under <a href="#ability-ELEVENLABS_API_KEY">Reply out loud<\/a>/);
   });
 
   it('says switched off and offers the same switch as Features', async () => {

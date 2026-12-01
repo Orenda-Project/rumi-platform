@@ -47,10 +47,13 @@ describe('the catalogue the Pinokio wizard renders', () => {
   const sonioxCard = (env) => buildCatalog(env).groups.flatMap((g) => g.abilities)
     .find((a) => a.keys[0] === 'SONIOX_API_KEY');
 
-  it('puts the switch on the Soniox card, on, with the ElevenLabs key field behind it', () => {
+  it('puts the switch on the Soniox card, on, pointing to the card that holds the ElevenLabs key', () => {
     const { voice } = sonioxCard({});
     expect(voice).toMatchObject({ key: 'TTS_PROVIDER', on: true, chosen: false, values: { on: 'soniox', off: 'legacy' } });
-    expect(voice.fallback).toMatchObject({ key: 'ELEVENLABS_API_KEY', set: false });
+    expect(voice.fallback).toMatchObject({ key: 'ELEVENLABS_API_KEY', set: false, card: 'Reply out loud' });
+    // That card exists, so the wizard has somewhere to send the person.
+    const cards = buildCatalog({}).groups.flatMap((g) => g.abilities);
+    expect(cards.find((a) => a.keys[0] === 'ELEVENLABS_API_KEY')).toMatchObject({ title: voice.fallback.card });
   });
 
   it('shows it off, with the ElevenLabs key as saved, once switched off', () => {

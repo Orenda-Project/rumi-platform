@@ -205,8 +205,8 @@
   });
 
   // ── Soniox as Rumi's voice ────────────────────────────────────────────────
-  // On: Soniox speaks. Off: ElevenLabs speaks, so its key opens right under the
-  // switch. Every flip is saved at once, as the wizards do.
+  // On: Soniox speaks. Off: ElevenLabs speaks, and a line points to the row where
+  // its key is set. Every flip is saved at once, as the wizards do.
   document.addEventListener('change', function (e) {
     var input = e.target.closest('[data-voice-toggle]');
     if (!input) return;

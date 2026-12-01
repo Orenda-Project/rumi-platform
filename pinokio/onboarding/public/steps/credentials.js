@@ -243,6 +243,19 @@ export function renderAbilities(host, onChange, context) {
     }
   };
 
+  // Open one ability from elsewhere on the page (the voice switch's "Go to
+  // Reply out loud"), scrolled into view with its key field focused.
+  const openAbility = (id) => {
+    const entry = items.get(id);
+    if (!entry) return false;
+    closeOthers(entry);
+    setOpen(entry, true);
+    entry.node.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const input = entry.body.querySelector('input');
+    if (input) input.focus({ preventScroll: true });
+    return true;
+  };
+
   for (const group of groupsOf(state)) {
     if (group.id === REQUIRED_GROUP) continue;
     const abilities = [...(group.abilities || []), ...(group.id === DATABASE_GROUP ? chosenDatabaseCards(state) : [])];
@@ -250,7 +263,7 @@ export function renderAbilities(host, onChange, context) {
 
     const list = el('div', { class: 'abilities' });
     for (const item of abilities) {
-      const entry = abilityItem(item, onChange);
+      const entry = abilityItem(item, onChange, openAbility);
       entry.button.addEventListener('click', () => {
         const opening = entry.body.hidden;
         closeOthers(entry);
@@ -299,9 +312,10 @@ function setOpen(entry, open) {
 function paintItem(entry, item) {
   entry.node.setAttribute('data-state', stateFor(item));
   entry.pill.textContent = pillFor(item);
+  if (entry.voice && item.voice) entry.voice.repaint(item.voice);
 }
 
-function abilityItem(item, onChange) {
+function abilityItem(item, onChange, openAbility) {
   const pill = el('span', { class: 'pill' });
   const emoji = ABILITY_EMOJI[(item.keys || [])[0]];
   const button = el('button', { class: 'ability-item', type: 'button' }, [
@@ -331,7 +345,7 @@ function abilityItem(item, onChange) {
   body.hidden = true;
   // The `why` lives in the (i) tip above, so the open body is just the keys.
 
-  const voice = item.voice ? voiceSwitch(item.voice, onChange) : null;
+  const voice = item.voice ? voiceSwitch(item.voice, onChange, openAbility) : null;
   if (item.guide) {
     body.append(el('p', { class: 'ability__note', text: "Set up from the console's Setup page after launch." }));
   } else {
@@ -345,7 +359,7 @@ function abilityItem(item, onChange) {
 
   const head = el('div', { class: 'ability__head' }, [button, info]);
   const node = el('div', { class: 'ability' }, [head, tip, body]);
-  const entry = { node, button, body, pill };
+  const entry = { node, button, body, pill, voice };
   paintItem(entry, item);
   return entry;
 }
@@ -353,25 +367,37 @@ function abilityItem(item, onChange) {
 /**
  * "Also use Soniox for Rumi's voice": a switch under the Soniox key, on by default.
  * On, Soniox speaks Rumi's replies with the same key; off, Rumi speaks with
- * ElevenLabs, so its key field opens right under the switch. Every flip is saved
- * at once (TTS_PROVIDER), as a key is.
+ * ElevenLabs. Its key is asked for once, on its own card (`voice.fallback.card`,
+ * "Reply out loud"), so off shows a line saying whether that key is saved, with
+ * a link that opens that card. Every flip is saved at once (TTS_PROVIDER), as a
+ * key is.
  *
  * @param {object} voice the catalogue's `voice` for the Soniox card
- * @returns {{node: HTMLElement, writeDefault: () => Promise<void>}}
+ * @param {(id: string) => boolean} [openAbility] opens another ability card
+ * @returns {{node: HTMLElement, writeDefault: () => Promise<void>, repaint: (voice: object) => void}}
  */
-function voiceSwitch(voice, onChange) {
+function voiceSwitch(voice, onChange, openAbility) {
   let chosen = Boolean(voice.chosen);
+  let keySet = Boolean(voice.fallback && voice.fallback.set);
+  const card = (voice.fallback && voice.fallback.card) || 'Reply out loud';
   const input = el('input', { type: 'checkbox', class: 'switch__input', id: `f-${voice.key}` });
   input.checked = Boolean(voice.on);
   const status = slot(el('div', { class: 'verdict', 'data-tone': 'idle' }));
   const hint = el('p', { class: 'field__hint' });
-  const fallback = el('div', { class: 'voice-switch__fallback' }, [
-    field(voice.fallback, { onChange }),
-  ]);
+
+  const fallbackText = el('span');
+  const go = el('button', { class: 'link-button', type: 'button' });
+  go.addEventListener('click', () => {
+    if (openAbility) openAbility(voice.fallback.key);
+  });
+  const fallback = el('p', { class: 'field__hint voice-switch__fallback' }, [fallbackText, ' ', go]);
 
   const paint = () => {
-    hint.textContent = input.checked ? voice.hint : voice.offHint;
+    hint.textContent = input.checked ? voice.hint : 'Rumi will speak with ElevenLabs.';
     fallback.hidden = input.checked;
+    fallback.setAttribute('data-state', keySet ? 'ok' : 'empty');
+    fallbackText.textContent = keySet ? `Its key is saved under ${card}.` : `Add its key under ${card} so spoken replies keep working.`;
+    go.textContent = keySet ? 'Change it' : `Go to ${card}`;
   };
 
   const write = async () => {
@@ -418,6 +444,11 @@ function voiceSwitch(voice, onChange) {
     // real in `.env` and not only on screen. After that only a flip writes it.
     async writeDefault() {
       if (!chosen) await write();
+    },
+    // A fresh /api/state: the ElevenLabs key may have been saved on its own card since.
+    repaint(next) {
+      keySet = Boolean(next && next.fallback && next.fallback.set);
+      paint();
     },
   };
 }

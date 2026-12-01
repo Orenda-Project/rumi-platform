@@ -129,7 +129,7 @@ const OPTIONAL_EXTRAS = [
 /**
  * The switch under the Soniox key: the same key that understands voice notes can
  * also speak Rumi's replies. On by default for a fresh setup. Off keeps Rumi's
- * voice on ElevenLabs, so the ElevenLabs key is asked for right under it.
+ * voice on ElevenLabs, so it points to where the ElevenLabs key is set.
  *
  * It is stored as TTS_PROVIDER, the voice gateway's own switch
  * (bot/shared/services/tts/routing.js): "soniox" or "legacy" (today's voices).
@@ -143,7 +143,15 @@ const SONIOX_VOICE = {
   label: "Also use Soniox for Rumi's voice",
   hint: "One key for listening and speaking: Rumi's spoken replies come from Soniox. If Soniox can't speak a language, ElevenLabs or Uplift speaks it instead.",
   offHint: 'Rumi will speak with ElevenLabs. Add its key so spoken replies keep working.',
-  fallback: { key: 'ELEVENLABS_API_KEY', label: 'ElevenLabs key', where: 'elevenlabs.io → API Keys' },
+  fallback: {
+    key: 'ELEVENLABS_API_KEY',
+    label: 'ElevenLabs key',
+    where: 'elevenlabs.io → API Keys',
+    // The card that already asks for this key. The wizard and the console point
+    // to it rather than asking for the same key a second time; only the
+    // terminal setup, which has no cards, asks right under the switch.
+    card: OPTIONAL_EXTRAS.find((extra) => extra.keys[0] === 'ELEVENLABS_API_KEY').title,
+  },
 };
 
 /**
