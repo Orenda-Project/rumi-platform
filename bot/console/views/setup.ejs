@@ -49,7 +49,7 @@
       <% }) %>
 
       <% group.abilities.forEach(function (ability) { %>
-        <div class="row">
+        <div class="row" id="ability-<%= ability.keys[0] %>">
           <div class="row-top">
             <div>
               <div class="row-title">
@@ -88,14 +88,16 @@
                 <span class="t-strong"><%= voice.label %></span>
               </label>
               <p class="row-why" data-voice-hint="on"<% if (!voice.on) { %> hidden<% } %>><%= voice.hint %></p>
-              <p class="row-why" data-voice-hint="off"<% if (voice.on) { %> hidden<% } %>><%= voice.offHint %></p>
+              <p class="row-why" data-voice-hint="off"<% if (voice.on) { %> hidden<% } %>>Rumi will speak with ElevenLabs.</p>
               <span class="small" data-voice-status></span>
-              <div class="voice-fallback <%= voice.on ? 'hidden' : '' %>" data-voice-fallback>
-                <%- include('partials/keyline', { row: voice.fallback }) %>
-                <% if (voice.fallback.where && !voice.fallback.set) { %>
-                  <div class="where gap-sm">Get a key at <b><%= voice.fallback.where %></b></div>
+              <%# The ElevenLabs key is set once, on its own row; this only points there. %>
+              <p class="small voice-fallback <%= voice.on ? 'hidden' : '' %> <%= voice.fallback.set ? 't-ok' : '' %>" data-voice-fallback>
+                <% if (voice.fallback.set) { %>
+                  Its key is saved under <a href="#ability-<%= voice.fallback.key %>"><%= voice.fallback.card %></a>.
+                <% } else { %>
+                  Add its key under <a href="#ability-<%= voice.fallback.key %>"><%= voice.fallback.card %></a> so spoken replies keep working.
                 <% } %>
-              </div>
+              </p>
             </div>
           <% } %>
         </div>

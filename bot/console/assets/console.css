@@ -283,6 +283,8 @@ input.mono { font-family: var(--mono); font-size: 12.5px; }
 .voice-switch { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); }
 .voice-switch .row-why[hidden] { display: none; }
 .voice-fallback { margin-top: 4px; }
+/* "Go to Reply out loud" from the voice switch lands here. */
+.row:target { outline: 2px solid var(--line-strong); outline-offset: 4px; border-radius: 6px; scroll-margin-top: 80px; }
 
 /* ── Banners ───────────────────────────────────────────────────────────── */
 

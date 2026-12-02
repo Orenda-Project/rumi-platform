@@ -260,7 +260,8 @@ function buildRow(key, env, meta = {}) {
 
 /**
  * The "also use Soniox for Rumi's voice" switch on the Soniox card: whether it is
- * on, the values it writes, and the ElevenLabs key a wizard asks for when it is off.
+ * on, the values it writes, and the ElevenLabs key Rumi needs when it is off --
+ * whether it is set, and the card (`fallback.card`) where it is set.
  */
 function voiceSwitch(env) {
   const { fallback } = SONIOX_VOICE;
@@ -273,7 +274,7 @@ function voiceSwitch(env) {
     label: SONIOX_VOICE.label,
     hint: SONIOX_VOICE.hint,
     offHint: SONIOX_VOICE.offHint,
-    fallback: buildRow(fallback.key, env, { label: fallback.label, where: fallback.where }),
+    fallback: { ...buildRow(fallback.key, env, { label: fallback.label, where: fallback.where }), card: fallback.card },
   };
 }
 
