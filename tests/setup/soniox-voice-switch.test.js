@@ -62,6 +62,33 @@ describe('the catalogue the Pinokio wizard renders', () => {
     expect(voice.fallback.set).toBe(true);
   });
 
+  describe('Reply out loud while Soniox speaks', () => {
+    const replyCard = (env) => buildCatalog(env).groups.flatMap((g) => g.abilities)
+      .find((a) => a.keys[0] === 'ELEVENLABS_API_KEY');
+
+    it('is optional, with a note saying why, once Soniox has a key and its voice is on', () => {
+      const card = replyCard({ SONIOX_API_KEY: 'k', TTS_PROVIDER: 'soniox' });
+      expect(card.optional).toBe(true);
+      expect(card.note).toMatch(/Optional while Soniox speaks/);
+      expect(card.note).toMatch(/Pashto/);
+    });
+
+    it.each([
+      ['no Soniox key yet', {}],
+      ['the Soniox voice switched off', { SONIOX_API_KEY: 'k', TTS_PROVIDER: 'legacy' }],
+      ['an older install with a Soniox key but no switch written (it speaks with ElevenLabs)', { SONIOX_API_KEY: 'k' }],
+    ])('is the ordinary card with %s', (_, env) => {
+      const card = replyCard(env);
+      expect(card.optional).toBeUndefined();
+      expect(card.note).toBeUndefined();
+    });
+
+    it('still asks for the key: the card never goes away', () => {
+      const card = replyCard({ SONIOX_API_KEY: 'k', TTS_PROVIDER: 'soniox' });
+      expect(card.rows.map((r) => r.key)).toEqual(['ELEVENLABS_API_KEY']);
+    });
+  });
+
   it('no other card carries a switch', () => {
     const others = buildCatalog({}).groups.flatMap((g) => g.abilities).filter((a) => a.keys[0] !== 'SONIOX_API_KEY');
     expect(others.some((a) => a.voice)).toBe(false);

@@ -258,6 +258,11 @@ function buildRow(key, env, meta = {}) {
   };
 }
 
+/** Is Soniox Rumi's voice right now: its key saved and its voice switch on? */
+function sonioxSpeaks(env) {
+  return isSet(env[SONIOX_VOICE.under]) && sonioxVoiceOn(env);
+}
+
 /**
  * The "also use Soniox for Rumi's voice" switch on the Soniox card: whether it is
  * on, the values it writes, and the ElevenLabs key Rumi needs when it is off --
@@ -345,6 +350,9 @@ function buildCatalog(env = process.env, { liveEnv = null } = {}) {
       partial: rows.some((r) => r.set) && !configured,
       pendingRestart: configured && !paused && !isLive(ability.keys, liveEnv),
       ...(ability.keys[0] === SONIOX_VOICE.under ? { voice: voiceSwitch(env) } : {}),
+      // Soniox is speaking (its key saved, its voice switch on): this card's voice
+      // is only a backup, so say so rather than asking for a key nobody needs yet.
+      ...(ability.whenSonioxSpeaks && sonioxSpeaks(env) ? { optional: true, note: ability.whenSonioxSpeaks } : {}),
     });
   }
 

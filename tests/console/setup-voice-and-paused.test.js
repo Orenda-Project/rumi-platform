@@ -106,6 +106,17 @@ describeIf('Setup view', () => {
     expect(html).toMatch(/Its key is saved under <a href="#ability-ELEVENLABS_API_KEY">Reply out loud<\/a>/);
   });
 
+  it('marks Reply out loud optional, with its note, while Soniox speaks', async () => {
+    const html = await renderSetup({ SONIOX_API_KEY: 'k', TTS_PROVIDER: 'soniox' });
+    const row = html.slice(html.indexOf('id="ability-ELEVENLABS_API_KEY"'));
+    const card = row.slice(0, row.indexOf('id="ability-', 10));
+    expect(card).toMatch(/<span class="pill">optional<\/span>/);
+    expect(card).toMatch(/data-ability-note>Optional while Soniox speaks/);
+
+    const off = await renderSetup({ SONIOX_API_KEY: 'k', TTS_PROVIDER: 'legacy' });
+    expect(off).not.toMatch(/data-ability-note/);
+  });
+
   it('says switched off and offers the same switch as Features', async () => {
     const html = await renderSetup({ SONIOX_API_KEY: 'k', RUMI_FEATURE_STT_SONIOX: 'off' });
     expect(html).toMatch(/pill warn">switched off/);

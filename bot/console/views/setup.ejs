@@ -56,12 +56,14 @@
                 <span class="dot <%= ability.pendingRestart || ability.paused ? 'warn' : ability.on ? 'ok' : (ability.partial ? 'warn' : 'off') %>"></span><%= ability.title %>
               </div>
               <p class="row-why"><%= ability.why %></p>
+              <% if (ability.note) { %><p class="row-why small t-muted" data-ability-note><%= ability.note %></p><% } %>
             </div>
             <div class="flex">
               <% if (ability.pendingRestart) { %><span class="pill warn">on after restart</span>
               <% } else if (ability.paused) { %><span class="pill warn">switched off</span>
               <% } else if (ability.on) { %><span class="pill ok">on</span>
               <% } else if (ability.partial) { %><span class="pill warn">half set up</span>
+              <% } else if (ability.optional) { %><span class="pill">optional</span>
               <% } else { %><span class="pill">off</span><% } %>
               <%# The same switch as the Features page, so the two pages can never disagree. %>
               <% if (ability.featureId && ability.configured) { %>
