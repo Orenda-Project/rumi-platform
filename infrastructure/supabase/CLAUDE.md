@@ -1,7 +1,7 @@
 # supabase — Canonical schema (00), RLS (01), seed (02), verify script and migrations
 Full index: `CLAUDE.index.md`
 
-<!-- kg:meta repo=rumi-platform dir=infrastructure/supabase kg=cd6bb65e1d1f gen=19309230e300 overflow=441 rendered=2026-11-02 kg.py=1.1.0 -->
+<!-- kg:meta repo=rumi-platform dir=infrastructure/supabase kg=56c642b9be0f gen=3472ec2245f6 overflow=440 rendered=2026-12-04 kg.py=1.1.0 -->
 
 ## Entry points
 - `00_complete-schema.sql` — idempotent full schema
@@ -22,7 +22,8 @@ Full index: `CLAUDE.index.md`
 - column `users.id` (written by `00_complete-schema.sql`) ← read by `bot/scripts/attendance/link-school.js:50:a67cfd10` · `bot/scripts/generate-coaching-excel.js:53:8bbdcecd` (+51)
 - column `coaching_sessions.id` (written by `00_complete-schema.sql`) ← read by `bot/scripts/generate-coaching-excel.js:25:094f71c7` · `bot/shared/handlers/image-message.handler.js:108:d4e5cc64` (+45)
 - column `users.phone_number` (written by `00_complete-schema.sql`) ← read by `bot/scripts/attendance/link-school.js:50:a67cfd10` · `bot/scripts/generate-coaching-excel.js:53:8bbdcecd` (+34)
-- … 441 more → `CLAUDE.index.md`
+- column `coaching_sessions.status` (written by `00_complete-schema.sql`) ← read by `bot/scripts/generate-coaching-excel.js:37:48a3661d` · `bot/shared/handlers/image-message.handler.js:110:bba4595e` (+28)
+- … 440 more → `CLAUDE.index.md`
 
 ## Never (human)
 - Never run 01 or 02 before 00_complete-schema.sql; the order is 00, 01, 02 (02_seed-data.sql:3)
@@ -33,4 +34,4 @@ Full index: `CLAUDE.index.md`
 
 ## Related (generated)
 - skills: `ab-testing`? · `database-analysis`? · `feature-tracer`?
-- docs: `.claude/skills/database-analysis/reference/query-patterns.md`? · `CHANGELOG.md`? · `SECURITY.md`? · `dashboard/docs/PARTNER_RBAC_STATUS.md`? · `docs/agent-customization.md`? · `docs/architecture.md`? (+7)
+- docs: `.claude/skills/database-analysis/reference/query-patterns.md`? · `CHANGELOG.md`? · `README.md`? · `SECURITY.md`? · `dashboard/docs/PARTNER_RBAC_STATUS.md`? · `docs/agent-customization.md`? (+8)

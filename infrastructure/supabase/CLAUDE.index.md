@@ -463,4 +463,4 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 
 ## Related (all, generated)
 - skills: `ab-testing`? · `database-analysis`? · `feature-tracer`?
-- docs: `.claude/skills/database-analysis/reference/query-patterns.md`? · `CHANGELOG.md`? · `SECURITY.md`? · `dashboard/docs/PARTNER_RBAC_STATUS.md`? · `docs/agent-customization.md`? · `docs/architecture.md`? · `docs/features/homework.md`? · `docs/features/lesson-quiz.md`? · `docs/features/quiz.md`? · `docs/features/teacher-nudges.md`? · `docs/features/video-quizzes.md`? · `docs/local-stack.md`? · `infrastructure/CLAUDE.md`?
+- docs: `.claude/skills/database-analysis/reference/query-patterns.md`? · `CHANGELOG.md`? · `README.md`? · `SECURITY.md`? · `dashboard/docs/PARTNER_RBAC_STATUS.md`? · `docs/agent-customization.md`? · `docs/architecture.md`? · `docs/features/homework.md`? · `docs/features/lesson-quiz.md`? · `docs/features/quiz.md`? · `docs/features/teacher-nudges.md`? · `docs/features/video-quizzes.md`? · `docs/local-stack.md`? · `infrastructure/CLAUDE.md`?

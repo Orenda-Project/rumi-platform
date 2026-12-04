@@ -107,6 +107,11 @@ const OPTIONAL_EXTRAS = [
     why: 'Rumi answers with a spoken message instead of text — useful for teachers who find reading on a phone slow.',
     where: 'elevenlabs.io → API Keys',
     secret: true,
+    // Shown while Soniox is Rumi's voice. Soniox does not speak Pashto, and the
+    // voice gateway falls back to this voice when Soniox fails
+    // (bot/shared/services/tts/languages.js, routing.js), so the key still has
+    // a use — but nobody needs it to get started.
+    whenSonioxSpeaks: 'Optional while Soniox speaks for Rumi. ElevenLabs then only voices Pashto, and steps in if Soniox is unavailable.',
   },
   {
     keys: ['GAMMA_API_KEY'],

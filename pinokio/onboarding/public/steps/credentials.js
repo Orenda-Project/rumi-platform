@@ -144,6 +144,8 @@ function pillFor(item) {
   if (item.paused) return 'SWITCHED OFF';
   if (item.on) return 'ON';
   if (item.partial) return 'NEEDS MORE';
+  // Reply out loud while Soniox speaks: a backup voice, not a missing key.
+  if (item.optional) return 'OPTIONAL';
   return 'ADD KEY';
 }
 
@@ -313,6 +315,10 @@ function paintItem(entry, item) {
   entry.node.setAttribute('data-state', stateFor(item));
   entry.pill.textContent = pillFor(item);
   if (entry.voice && item.voice) entry.voice.repaint(item.voice);
+  if (entry.note) {
+    entry.note.textContent = item.note || '';
+    entry.note.hidden = !item.note;
+  }
 }
 
 function abilityItem(item, onChange, openAbility) {
@@ -343,7 +349,10 @@ function abilityItem(item, onChange, openAbility) {
 
   const body = el('div', { class: 'ability__body' });
   body.hidden = true;
-  // The `why` lives in the (i) tip above, so the open body is just the keys.
+  // The `why` lives in the (i) tip above, so the open body is just the keys --
+  // and, for a card that is optional right now, why it is.
+  const note = el('p', { class: 'field__hint ability__note' });
+  body.append(note);
 
   const voice = item.voice ? voiceSwitch(item.voice, onChange, openAbility) : null;
   if (item.guide) {
@@ -359,7 +368,7 @@ function abilityItem(item, onChange, openAbility) {
 
   const head = el('div', { class: 'ability__head' }, [button, info]);
   const node = el('div', { class: 'ability' }, [head, tip, body]);
-  const entry = { node, button, body, pill, voice };
+  const entry = { node, button, body, pill, voice, note };
   paintItem(entry, item);
   return entry;
 }

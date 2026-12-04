@@ -54,7 +54,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 
 ## Related (all, generated)
 - skills: `pinokio-launcher`? · `video-generation`? · `whatsapp-flows`?
-- docs: `CHANGELOG.md`? · `CLAUDE.md`? · `SECURITY.md`? · `TEST_READY.md`? · `bot/shared/services/CLAUDE.md`? · `bot/shared/services/queue/CLAUDE.md`? · `bot/vendor/lp-v9/README.md`? · `docs/architecture.md`? · `docs/architecture/gateway-modernization-roadmap.md`? · `docs/channels/matrix.md`? · `docs/console.md`? · `docs/features/attendance.md`? · `docs/features/exam-checker.md`? · `docs/features/lesson-quiz.md`? · `docs/features/observe.md`? · `docs/features/public-limits.md`? · `docs/features/test-papers.md`? · `docs/intent/webhook-gateway-modernization.md`? · `docs/onboarding/sandbox-production-design.md`? · `pinokio/README.md`?
+- docs: `CHANGELOG.md`? · `CLAUDE.md`? · `README.md`? · `SECURITY.md`? · `TEST_READY.md`? · `bot/shared/services/CLAUDE.md`? · `bot/shared/services/queue/CLAUDE.md`? · `bot/vendor/lp-v9/README.md`? · `docs/architecture.md`? · `docs/architecture/gateway-modernization-roadmap.md`? · `docs/channels/matrix.md`? · `docs/console.md`? · `docs/features/attendance.md`? · `docs/features/exam-checker.md`? · `docs/features/lesson-quiz.md`? · `docs/features/observe.md`? · `docs/features/public-limits.md`? · `docs/features/test-papers.md`? · `docs/intent/webhook-gateway-modernization.md`? · `docs/onboarding/sandbox-production-design.md`? · `pinokio/README.md`?
 - service: `railway.json` · `web`
 
 ## Previous notes (human, unverified — moved here from the old CLAUDE.md)

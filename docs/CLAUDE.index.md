@@ -10,7 +10,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 | `channels/` | → (no door; 1 files) |
 | `features/` | One page per feature: what it is, how it works, and which keys switch it on → `features/CLAUDE.md` |
 | `flows/` | WhatsApp Flow JSON source files uploaded to Meta by setup scripts → `flows/CLAUDE.md` |
-| `images/` | → (no door; 22 files) |
+| `images/` | → (no door; 23 files) |
 | `intent/` | → (no door; 1 files) |
 | `onboarding/` | Setup guides: API keys, WhatsApp connection, sandbox vs production design → `onboarding/CLAUDE.md` |
 | `samples/` | → (no door; 6 files) |
