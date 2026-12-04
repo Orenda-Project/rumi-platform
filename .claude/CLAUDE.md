@@ -1,6 +1,6 @@
 # .claude — Claude Code config and agent skills for working on this open-source repo
 
-<!-- kg:meta repo=rumi-platform dir=.claude kg=fe83b6b2a6e0 gen=9ea014d1456c overflow=0 rendered=2026-10-29 kg.py=1.1.0 -->
+<!-- kg:meta repo=rumi-platform dir=.claude kg=33dfd88090ea gen=d2484a513485 overflow=0 rendered=2026-12-04 kg.py=1.1.0 -->
 
 ## Entry points
 - `settings.json` — registers the Supabase MCP server; the only tool config
@@ -25,4 +25,4 @@
 - (none)
 
 ## Related (generated)
-- docs: `CLAUDE.md`? · `README.md`?
+- docs: `CLAUDE.md`?

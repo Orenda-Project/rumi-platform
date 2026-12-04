@@ -78,5 +78,5 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 - `tailwind.config.js` ← `tests/dashboard/admin-csp.test.js`
 
 ## Related (all, generated)
-- docs: `CHANGELOG.md`? · `CLAUDE.md`? · `dashboard/lib/CLAUDE.md`? · `docs/android-app.md`? · `docs/architecture.md`? · `docs/features/admin-views-security.md`? · `docs/monitoring.md`? · `docs/running-in-public.md`? · `tests/dashboard/CLAUDE.md`?
+- docs: `CHANGELOG.md`? · `CLAUDE.md`? · `README.md`? · `dashboard/lib/CLAUDE.md`? · `docs/android-app.md`? · `docs/architecture.md`? · `docs/features/admin-views-security.md`? · `docs/monitoring.md`? · `docs/running-in-public.md`? · `tests/dashboard/CLAUDE.md`?
 - service: `railway.toml`

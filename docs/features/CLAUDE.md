@@ -1,7 +1,7 @@
 # features — One page per feature: what it is, how it works, and which keys switch it on
 Full index: `CLAUDE.index.md`
 
-<!-- kg:meta repo=rumi-platform dir=docs/features kg=f986340cec5e gen=318795b579b2 overflow=12 rendered=2026-11-02 kg.py=1.1.0 -->
+<!-- kg:meta repo=rumi-platform dir=docs/features kg=7e983b731e76 gen=bd491306363e overflow=12 rendered=2026-12-04 kg.py=1.1.0 -->
 
 ## Entry points
 - `README.md` — index with the keys that enable each feature
@@ -18,9 +18,9 @@ Full index: `CLAUDE.index.md`
 | `homework.md` | Feature page for Homework: curriculum-based homework bundles for a class |
 | `quiz.md` | Feature page for Quiz: topic to multiple-choice quiz sent to a class, results report to the teacher |
 | `attendance.md` | Feature page for Attendance: tap or voice register, monthly record, approved leave counted as leave |
-| `admin-views-security.md` | Rules for writing admin EJS views safely: public text shown as text never markup, plus guard tests |
 | `observe.md` | Feature page for Observe, the coach's assistant: scoring, feedback script, coach coaching, scheduling |
 | `pic-to-lp.md` | Feature page for Pic-to-LP: textbook-page photo to an illustrated two-page lesson plan |
+| `admin-views-security.md` | Rules for writing admin EJS views safely: public text shown as text never markup, plus guard tests |
 | `exam-checker.md` | Feature page for Exam Checker: photographed answer pages graded by a vision model against a key |
 | … | 13 more → `CLAUDE.index.md` |
 
@@ -36,5 +36,5 @@ _None found in code comments, tests or git log for this directory._
 
 ## Related (generated)
 - skills: `ab-testing`? · `feature-tracer`? · `morning-brief`? · `video-generation`? · `whatsapp-flows`?
-- docs: `CHANGELOG.md`? · `README.md`? · `bot/database/migrations/CLAUDE.md`? · `bot/scripts/CLAUDE.md`? · `bot/shared/handlers/CLAUDE.md`? · `bot/shared/routes/CLAUDE.md`? (+57)
+- docs: `CHANGELOG.md`? · `README.md`? · `bot/database/migrations/CLAUDE.md`? · `bot/scripts/CLAUDE.md`? · `bot/shared/handlers/CLAUDE.md`? · `bot/shared/routes/CLAUDE.md`? (+56)
 - … 1 more → `CLAUDE.index.md`
