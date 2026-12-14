@@ -70,7 +70,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 - env `CHANNEL_STATE_DIR` read at `bot/shared/services/messaging/baileys-connection.js:58:2f20fdbc`
 - env `DISCORD_BOT_TOKEN` read at `bot/shared/services/messaging/discord-connection.js:69:0e607e4e`
 - env `GRAPH_API_VERSION` read at `bot/shared/services/messaging/meta-channel.service.js:34:ddcada1f`
-- env `LANGUAGE_GUARD_MODEL` read at `bot/shared/services/messaging/outbound-language-guard.js:190:21a4075f`
+- env `LANGUAGE_GUARD_MODEL` read at `bot/shared/services/messaging/outbound-language-guard.js:191:21a4075f`
 - env `MATRIX_ACCESS_TOKEN` read at `bot/shared/services/messaging/matrix-connection.js:413:7c4f5d80` · `bot/shared/services/messaging/matrix-outbound-relay.js:153:da0ef1b0`
 - env `MATRIX_E2EE` read at `bot/shared/services/messaging/matrix-connection.js:138:7b19c88e`
 - env `MATRIX_HOMESERVER_URL` read at `bot/shared/services/messaging/matrix-connection.js:412:e20f2881` · `bot/shared/services/messaging/matrix-outbound-relay.js:155:9ec8a515`
