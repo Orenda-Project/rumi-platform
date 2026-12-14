@@ -17,6 +17,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 | `report-v2/` | Hero coaching report image: score view model, narrative, template, PNG → `report-v2/CLAUDE.md` |
 | `templates/` | → (no door; 1 files) |
 | `analysis-processor.service.js` | Runs pedagogical analysis on a session and writes results to coaching_sessions; called via the orchestrator |
+| `coaching-error-message.js` | (unmapped) |
 | `coaching-flow-buttons.js` | Handles the photo_yes/no/more/done buttons and advances coaching_sessions status; wired in whatsapp-bot.js |
 | `coaching-helpers.service.js` | Coaching utilities: output language, quality metrics into coaching_quality_metrics, cost maths |
 | `coaching-job-queue.service.js` | Queues transcription, analysis and report jobs to SQS; used by orchestrator and image handler |
@@ -34,6 +35,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 
 ## Who reads this (all, generated)
 - `analysis-processor.service.js` ← imported by `bot/shared/services/coaching-orchestrator.service.js:26:462a1f23`
+- `coaching-error-message.js` ← imported by `bot/shared/services/coaching/analysis-processor.service.js:338:04aafd24` · `bot/shared/services/coaching/report-generator.service.js:1504:04aafd24` · `bot/shared/services/coaching/transcription-processor.service.js:410:04aafd24`
 - `coaching-flow-buttons.js` ← imported by `bot/whatsapp-bot.js:562:4c0acc5f`
 - `coaching-helpers.service.js` ← imported by `bot/shared/services/coaching-orchestrator.service.js:30:59783ea8` · `bot/shared/services/coaching/report-generator.service.js:28:81ec52c0` · `bot/shared/services/coaching/transcription-processor.service.js:215:81ec52c0`
 - `coaching-job-queue.service.js` ← imported by `bot/shared/handlers/image-message.handler.js:143:ec12d65e` · `bot/shared/services/coaching-orchestrator.service.js:29:a4aeeac0` · `bot/shared/services/observe/observe-capture.service.js:104:0dc01d6a` · `bot/shared/services/observe/observe-debrief.service.js:435:0dc01d6a` (+11: `python3 kg/kg.py who-reads coaching-job-queue.service.js`)
@@ -59,13 +61,14 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 - column `coaching_sessions.recipient_identifier` (written by `coaching-session.service.js`) ← read by `bot/workers/lesson-plan-extraction.worker.js:452:8ed2e8bd` · `bot/workers/stale-session.worker.js:103:d1b8cac4`
 - column `coaching_sessions.report_pdf_url` (written by `report-generator.service.js`) ← read by `bot/scripts/generate-coaching-excel.js:34:6523a5b4` · `dashboard/index.js:1888:2fb4f18f`
 - column `coaching_sessions.status` (written by `analysis-processor.service.js`, `coaching-session.service.js`) ← read by `bot/scripts/generate-coaching-excel.js:37:48a3661d` · `bot/shared/handlers/image-message.handler.js:110:bba4595e` · `bot/shared/handlers/text-message.handler.js:1269:21a55915` · `bot/shared/handlers/voice-message.handler.js:710:21a55915` (+26: `python3 kg/kg.py who-reads coaching_sessions.status`)
-- column `coaching_sessions.user_id` (written by `coaching-session.service.js`) ← read by `bot/scripts/generate-coaching-excel.js:26:c030020f` · `bot/shared/handlers/image-message.handler.js:109:a819c701` · `bot/shared/handlers/text-message.handler.js:1268:a819c701` · `bot/shared/handlers/voice-message.handler.js:709:a819c701` (+25: `python3 kg/kg.py who-reads coaching_sessions.user_id`)
+- column `coaching_sessions.user_id` (written by `coaching-session.service.js`) ← read by `bot/scripts/generate-coaching-excel.js:26:c030020f` · `bot/shared/handlers/image-message.handler.js:109:a819c701` · `bot/shared/handlers/text-message.handler.js:1268:a819c701` · `bot/shared/handlers/voice-message.handler.js:709:a819c701` (+26: `python3 kg/kg.py who-reads coaching_sessions.user_id`)
 - column `coaching_sessions.voice_debrief_url` (written by `report-generator.service.js`) ← read by `bot/scripts/generate-coaching-excel.js:33:d03a047f` · `dashboard/index.js:1519:e56beb09`
 - table `coaching_sessions` whole row (`*`) (written by `analysis-processor.service.js`, `coaching-flow-buttons.js`, `coaching-session.service.js`, `lesson-plan-processor.service.js`, `report-generator.service.js`) ← read by `bot/shared/handlers/text-message.handler.js:1267:d2b02c3e`? · `bot/shared/handlers/voice-message.handler.js:708:d2b02c3e`? · `bot/shared/routes/observe-form-endpoint.js:127:d2b02c3e`? · `bot/shared/services/coaching-orchestrator.service.js:224:d2b02c3e`? (+12: `python3 kg/kg.py who-reads coaching_sessions`)
-- table `coaching_sessions` (written by `analysis-processor.service.js`, `coaching-flow-buttons.js`, `coaching-session.service.js`, `lesson-plan-processor.service.js`, `report-generator.service.js`, `transcription-processor.service.js`) ← read by `bot/scripts/generate-coaching-excel.js:23:5911672a`? · `bot/shared/handlers/image-message.handler.js:107:5911672a`? · `bot/shared/handlers/text-message.handler.js:1266:5911672a`? · `bot/shared/handlers/voice-message.handler.js:707:5911672a`? (+50: `python3 kg/kg.py who-reads coaching_sessions`)
+- table `coaching_sessions` (written by `analysis-processor.service.js`, `coaching-flow-buttons.js`, `coaching-session.service.js`, `lesson-plan-processor.service.js`, `report-generator.service.js`, `transcription-processor.service.js`) ← read by `bot/scripts/generate-coaching-excel.js:23:5911672a`? · `bot/shared/handlers/image-message.handler.js:107:5911672a`? · `bot/shared/handlers/text-message.handler.js:1266:5911672a`? · `bot/shared/handlers/voice-message.handler.js:707:5911672a`? (+51: `python3 kg/kg.py who-reads coaching_sessions`)
 
 ## Tests (all, generated)
 - `analysis-processor.service.js` ← `tests/coaching/fidelity/analysis-processor-fidelity.test.js` · `tests/observe/observe-pipeline-analysis.test.js` · `tests/observe/observe-pipeline-section-b.test.js`
+- `coaching-error-message.js` ← `tests/coaching/coaching-error-message.test.js`
 - `coaching-flow-buttons.js` ← `tests/coaching/fidelity/lp-step-flow.test.js`
 - `coaching-job-queue.service.js` ← `tests/coaching/fidelity/lp-step-flow.test.js` · `tests/coaching/fidelity/review-guards.test.js` · `tests/observe/observe-organise.test.js` · `tests/observe/observe-plumbing.test.js` · `tests/observe/observe-send.test.js`
 - `coaching-session.service.js` ← `tests/coaching/coaching-session-recipient-identifier.test.js` · `tests/coaching/reflective-question-voice-fallback.test.js` · `tests/limits/expensive-job-caps.test.js`
