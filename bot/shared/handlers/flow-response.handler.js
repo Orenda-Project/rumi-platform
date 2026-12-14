@@ -660,19 +660,14 @@ async function handleRegistrationFlow(message, phoneNumber, userId) {
     // a broken placeholder. See bot/shared/config/branding.js.
     const portalBase = require('../config/branding').portalUrl();
     const portalUrl = portalBase ? `${portalBase}/portal/setup/${portalToken}` : null;
-    const userLang = country === 'PK' ? 'ur' : 'en';
-
-    const confirmMessagesWithPortal = {
-      en: `Thank you for registering, ${firstName}! You're all set to use Rumi.\n\n🔗 *Set up your Rumi Portal:*\n${portalUrl}\n\nThis link expires in 7 days. What would you like to work on?`,
-      ur: `رجسٹریشن کا شکریہ، ${firstName}! آپ اب Rumi استعمال کر سکتے ہیں۔\n\n🔗 *اپنا Rumi پورٹل سیٹ اپ کریں:*\n${portalUrl}\n\nیہ لنک 7 دنوں میں ختم ہو جائے گی۔ آپ کس پر کام کرنا چاہیں گے؟`
-    };
-    const confirmMessagesNoPortal = {
-      en: `Thank you for registering, ${firstName}! You're all set. What would you like to work on?`,
-      ur: `رجسٹریشن کا شکریہ، ${firstName}! آپ اب تیار ہیں۔ آپ کس پر کام کرنا چاہیں گے؟`
-    };
-    const confirmMessages = portalUrl ? confirmMessagesWithPortal : confirmMessagesNoPortal;
-
-    await WhatsAppService.sendMessage(phoneNumber, confirmMessages[userLang] || confirmMessages.en);
+    // A celebration and the home screen (onboarding.service.js), in English at
+    // the source; the outbound language guard delivers them in the language
+    // the teacher chose, whatever their country.
+    if (portalUrl) {
+      await WhatsAppService.sendMessage(phoneNumber,
+        `🔗 *Your ${require('../config/branding').botName} Portal*\nSee all your lesson plans and reports online:\n${portalUrl}\n\nThis link expires in 7 days.`);
+    }
+    await require('../services/onboarding.service').sendHome(phoneNumber, { name: firstName, celebrate: true });
 
     logToFile('✅ Registration completed via flow', {
       userId,

@@ -33,6 +33,8 @@ const { detectLanguageOverride } = require('../utils/language-detector');
 const { getUserLanguage, setUserLanguage } = require('../utils/language-cache');
 const { isAutoDetectEnabled, mayAutoChangeLanguage } = require('../config/language-policy');
 const RegisterLanguageGate = require('../services/register-language-gate.service');
+const Onboarding = require('../services/onboarding.service');
+const DemoReset = require('../services/demo-reset.service');
 // Import language detection for content generation
 const { detectRequestedLanguage, parseSubjectAndGrade } = require('../utils/language-detection');
 const path = require('path');
@@ -1493,6 +1495,14 @@ async function handleTextMessage(message, from, messageBody, user = null) {
     return; // Exit early
   }
 
+  // /reset: a listed demo tester starts over as a brand-new teacher
+  // (DEMO_RESET_NUMBERS); for everyone else it is an ordinary message.
+  if (messageBody.trim().toLowerCase() === '/reset' && DemoReset.isAllowed(from)) {
+    typingController.stop();
+    await DemoReset.reset(user, from);
+    return;
+  }
+
   // Check for /register command
   if (messageBody === '/register' || messageBody.toLowerCase() === '/register') {
     logToFile('📝 Register command detected');
@@ -2031,6 +2041,15 @@ async function handleTextMessage(message, from, messageBody, user = null) {
   }
 
   // ============================================================
+  // FIRST CONTACT: a new teacher's opener ("Hi") starts onboarding:
+  // a welcome, the language list, then the registration form.
+  // ============================================================
+  if (await Onboarding.maybeStartFirstContact(user, from, messageBody, responseLanguage)) {
+    typingController.stop();
+    return;
+  }
+
+  // ============================================================
   // INTEGRATION POINT 3: KEYWORD DETECTION FOR FEATURE VIDEOS
   // Check if message contains feature keywords and offer intro video
   // This happens BEFORE intent detection to catch general questions
@@ -2225,7 +2244,7 @@ async function handleLessonPlanRequest(from, messageBody, user, sessionId, respo
     // Multi-language message maps
     const lessonPlanMessages = {
       en: {
-        preparing: "I'm preparing a detailed five-step lesson plan for you. Please wait a moment...",
+        preparing: "⏳ Creating your five-step lesson plan now. It takes about 2 minutes.",
         successWithPdf: (topic) => `✅ Your lesson plan is ready!\n\nTopic: ${topic}\n\nThis five-step lesson plan is ready for use in your classroom.`,
         successWithoutPdf: (topic, url) => `✅ Your lesson plan is ready!\n\n📊 Topic: ${topic}\n\n🔗 Link: ${url}\n\nNote: PDF is not available. Please view from the Gamma link.`,
         error: "Sorry, there was an error creating the lesson plan. Please try again."
@@ -2268,7 +2287,12 @@ async function handleLessonPlanRequest(from, messageBody, user, sessionId, respo
     }
 
     // Send acknowledgment in user's language
-    await WhatsAppService.sendMessage(from, messages.preparing);
+    // English (the base copy, also what a language without its own map gets)
+    // carries a classroom tip for the wait; the language guard translates it.
+    const preparingText = messages === lessonPlanMessages.en
+      ? `${messages.preparing}\n\n💡 While you wait: ${Onboarding.waitingTip()}`
+      : messages.preparing;
+    await WhatsAppService.sendMessage(from, preparingText);
 
     // Extract topic
     const topic = await OpenAIService.extractTopic(messageBody);
@@ -2297,7 +2321,7 @@ async function handleLessonPlanRequest(from, messageBody, user, sessionId, respo
 
       // Store acknowledgment in conversations
       try {
-        await storeConversation(user.id, 'assistant', messages.preparing, 'text', sessionId);
+        await storeConversation(user.id, 'assistant', preparingText, 'text', sessionId);
       } catch (error) {
         logToFile('⚠️ Failed to store acknowledgment', { error: error.message });
       }

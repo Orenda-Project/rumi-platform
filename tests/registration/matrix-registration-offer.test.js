@@ -351,10 +351,11 @@ describeWithBotDeps('Matrix: a bare word is a name only once confirmed', () => {
 });
 
 describeWithBotDeps('WhatsApp and Slack: chat unchanged, /register starts registration', () => {
-  test('WhatsApp: a new person says "Hi" and gets the reply only', async () => {
+  test('WhatsApp: a new person says "Hi" and onboarding starts: a welcome, then the language list', async () => {
     const sent = await say(WHATSAPP, 'Hi');
-    expect(sent).toEqual([GENERAL_REPLY]);
-    expect(mockDb.updates).toEqual([]);
+    expect(sent).toEqual([expect.stringMatching(/Welcome to .+!/)]);
+    expect(mockWa.sendLanguageSelectionList).toHaveBeenCalledWith(WHATSAPP, 'en', expect.anything());
+    expect(mockAi.getResponseWithFormat).not.toHaveBeenCalled();
   });
 
   test.each(['/register', 'register'])('WhatsApp: "%s" with no language chosen asks for the language first', async (body) => {

@@ -31,7 +31,7 @@ const MAX_RETRIES = 3;
  */
 const MESSAGES = {
   en: {
-    successWithPdf: (topic) => `✅ Your lesson plan is ready!\n\nTopic: ${topic}\n\nThis five-step lesson plan is ready for use in your classroom.`,
+    successWithPdf: (topic) => `🎉 You made it! Your lesson plan is ready.\n\n📘 ${topic}\n\nA five-step plan, ready for your classroom.`,
     successWithoutPdf: (topic, gammaUrl) => `✅ Your lesson plan on "${topic}" is ready!\n\nView it here: ${gammaUrl}`,
     apology: "I'm sorry, there was a problem creating your lesson plan. Please try again by sending your request one more time.",
     error: "Sorry, there was an error creating the lesson plan. Please try again."
@@ -237,17 +237,27 @@ class LessonPlanGenerationWorker {
       // 5. Mark request as completed
       await LessonPlanQueueService.markCompleted(requestId, result);
 
-      // 6. Feature linker suggestion (non-blocking)
-      try {
-        await FeatureLinkerService.suggestNext(
-          contentType === 'presentation' ? 'presentation' : 'lesson_plan',
-          userId,
-          phoneNumber,
-          language,
-          { topic }
-        );
-      } catch (linkerError) {
-        logToFile('Feature linker error (non-fatal)', { error: linkerError.message });
+      // 6. What next (non-blocking): after a lesson plan, the home buttons
+      // (another plan / coaching / menu, onboarding.service.js); after a
+      // presentation, the feature linker's suggestion as before.
+      if (contentType === 'lesson_plan') {
+        try {
+          await require('../shared/services/onboarding.service').sendHome(phoneNumber, { next: true });
+        } catch (nextError) {
+          logToFile('What-next buttons failed (non-fatal)', { error: nextError.message });
+        }
+      } else {
+        try {
+          await FeatureLinkerService.suggestNext(
+            contentType === 'presentation' ? 'presentation' : 'lesson_plan',
+            userId,
+            phoneNumber,
+            language,
+            { topic }
+          );
+        } catch (linkerError) {
+          logToFile('Feature linker error (non-fatal)', { error: linkerError.message });
+        }
       }
 
       // 7. Check and trigger registration if needed (non-blocking)
