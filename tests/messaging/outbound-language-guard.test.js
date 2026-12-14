@@ -158,3 +158,28 @@ describe('guardSendArgs (what the messaging router rewrites)', () => {
     expect(create).not.toHaveBeenCalled();
   });
 });
+
+describe('translateLabelsFor (button labels)', () => {
+  const LABELS = ['📝 Lesson plan', '🎧 Coaching', '✨ More'];
+
+  test('labels are translated for a Hindi teacher, one call, each within 20 characters', async () => {
+    const { guard, create } = load({ reply: '📝 पाठ योजना\n🎧 कोचिंग\n✨ और विकल्प जो बहुत लंबे हैं' });
+    const out = await guard.translateLabelsFor('919812345678', LABELS);
+    expect(out).toHaveLength(3);
+    expect(out[0]).toBe('📝 पाठ योजना');
+    expect(out.every((l) => l.length <= 20)).toBe(true);
+    expect(create).toHaveBeenCalledTimes(1);
+    expect(create.mock.calls[0][0].messages[0].content).toMatch(/button labels/);
+  });
+
+  test('an English teacher keeps the labels and the model is never called', async () => {
+    const { guard, create } = load({ user: { preferred_language: 'en', language_locked: true } });
+    expect(await guard.translateLabelsFor('15550100001', LABELS)).toEqual(LABELS);
+    expect(create).not.toHaveBeenCalled();
+  });
+
+  test('a reply with the wrong number of lines keeps the labels as written', async () => {
+    const { guard } = load({ reply: 'only one line' });
+    expect(await guard.translateLabelsFor('919812345678', LABELS)).toEqual(LABELS);
+  });
+});

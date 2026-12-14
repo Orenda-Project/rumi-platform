@@ -577,7 +577,7 @@ async function sendLanguageSelectionList(to, currentLanguage = 'en', region = nu
   // eslint-disable-next-line global-require -- lazy, matching slack-channel.service.js's convention
   const { LANGUAGES, SUPPORTED_LANGUAGES } = require('../../config/supported-languages');
 
-  const DEFAULT_PICKER_CODES = ['en', 'ur', 'pa-PK', 'sd-PK', 'ps-PK', 'bal-PK', 'ta-LK', 'ar', 'es'];
+  const DEFAULT_PICKER_CODES = require('../../config/supported-languages').pickerDefaultCodes();
   let codes = DEFAULT_PICKER_CODES;
   try {
     // eslint-disable-next-line global-require -- lazy: avoids a DB-backed service on module load

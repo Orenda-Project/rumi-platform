@@ -1083,13 +1083,13 @@ async function sendInteractiveMessage(to, listData) {
   }
 }
 
-const DEFAULT_PICKER_CODES = ['en', 'ur', 'pa-PK', 'sd-PK', 'ps-PK', 'bal-PK', 'ta-LK', 'ar', 'es'];
+const { pickerDefaultCodes } = require('../../config/supported-languages');
 
 async function sendLanguageSelectionList(to, currentLanguage = 'en', region = null) {
   // eslint-disable-next-line global-require -- lazy, matching this file's other lazy convention
   const { LANGUAGES, SUPPORTED_LANGUAGES } = require('../../config/supported-languages');
 
-  let codes = DEFAULT_PICKER_CODES;
+  let codes = pickerDefaultCodes();
   try {
     // eslint-disable-next-line global-require -- lazy: avoids a DB-backed service on module load
     const RegionFeaturesService = require('../region-features.service');

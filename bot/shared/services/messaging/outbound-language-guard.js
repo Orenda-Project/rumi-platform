@@ -146,7 +146,7 @@ function withTimeout(promise, ms) {
   return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
 }
 
-async function translate(text, language) {
+async function translate(text, language, extraInstruction = null) {
   // eslint-disable-next-line global-require -- lazy: the client is only needed when a leak is caught
   const { getClient } = require('../llm-client');
   const response = await withTimeout(getClient().chat.completions.create({
@@ -154,7 +154,7 @@ async function translate(text, language) {
     temperature: 0,
     max_tokens: Math.min(MAX_TRANSLATION_TOKENS, Math.ceil(text.length / 2) + 200),
     messages: [
-      { role: 'system', content: systemPrompt(language) },
+      { role: 'system', content: extraInstruction ? `${systemPrompt(language)}\n${extraInstruction}` : systemPrompt(language) },
       { role: 'user', content: text },
     ],
   }), TRANSLATE_TIMEOUT_MS);
@@ -232,6 +232,43 @@ async function guardSendArgs(method, args) {
   return next;
 }
 
+const MAX_LABEL_CHARS = 20; // WhatsApp's button title limit
+
+/**
+ * Short button labels in the recipient's chosen language. Labels are too short
+ * for the English detector, so for a teacher with a chosen non-English
+ * language they are translated outright (one call for the whole set, cached).
+ * Returns the labels unchanged for everyone else and on any failure.
+ *
+ * @param {string} to - Recipient identifier
+ * @param {string[]} labels - English labels, emojis allowed
+ * @returns {Promise<string[]>}
+ */
+async function translateLabelsFor(to, labels) {
+  try {
+    if (!overrides.isEnabled(GUARD_FEATURE_ID) || !to || !Array.isArray(labels) || labels.length === 0) return labels;
+    const language = targetLanguageFor(await lookupRecipient(to));
+    if (!language) return labels;
+
+    const key = `${language}\u0001${labels.join('\u0002')}`;
+    if (translations.has(key)) return translations.get(key);
+    const raw = await translate(
+      labels.join('\n'),
+      language,
+      `The message is a list of ${labels.length} button labels, one per line. Translate each line on its own, `
+        + `keep each under ${MAX_LABEL_CHARS} characters and its emoji, and return exactly ${labels.length} lines in the same order.`
+    );
+    const lines = String(raw || '').split('\n').map((line) => line.trim()).filter(Boolean);
+    if (lines.length !== labels.length) return labels;
+    const translated = lines.map((line) => line.slice(0, MAX_LABEL_CHARS));
+    remember(key, translated);
+    return translated;
+  } catch (error) {
+    logToFile('🌐 language guard: button labels left as written', { error: error.message });
+    return labels;
+  }
+}
+
 /** Drop a cached recipient language (call after their language changes). */
 function forget(to) {
   recipients.delete(to);
@@ -239,6 +276,7 @@ function forget(to) {
 
 module.exports = {
   ensureFor,
+  translateLabelsFor,
   guardSendArgs,
   looksEnglish,
   targetLanguageFor,
