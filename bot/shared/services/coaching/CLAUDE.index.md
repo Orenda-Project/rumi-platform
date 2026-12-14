@@ -36,7 +36,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 
 ## Who reads this (all, generated)
 - `analysis-processor.service.js` ← imported by `bot/shared/services/coaching-orchestrator.service.js:26:462a1f23`
-- `coaching-error-message.js` ← imported by `bot/shared/services/coaching/analysis-processor.service.js:338:04aafd24` · `bot/shared/services/coaching/report-generator.service.js:1504:04aafd24` · `bot/shared/services/coaching/transcription-processor.service.js:410:04aafd24`
+- `coaching-error-message.js` ← imported by `bot/shared/services/coaching/analysis-processor.service.js:338:04aafd24` · `bot/shared/services/coaching/report-generator.service.js:1515:04aafd24` · `bot/shared/services/coaching/transcription-processor.service.js:410:04aafd24`
 - `coaching-flow-buttons.js` ← imported by `bot/whatsapp-bot.js:562:4c0acc5f`
 - `coaching-helpers.service.js` ← imported by `bot/shared/services/coaching-orchestrator.service.js:30:59783ea8` · `bot/shared/services/coaching/report-generator.service.js:28:81ec52c0` · `bot/shared/services/coaching/transcription-processor.service.js:215:81ec52c0`
 - `coaching-job-queue.service.js` ← imported by `bot/shared/handlers/image-message.handler.js:143:ec12d65e` · `bot/shared/services/coaching-orchestrator.service.js:29:a4aeeac0` · `bot/shared/services/observe/observe-capture.service.js:104:0dc01d6a` · `bot/shared/services/observe/observe-debrief.service.js:435:0dc01d6a` (+12: `python3 kg/kg.py who-reads coaching-job-queue.service.js`)
@@ -79,7 +79,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 - `diarization-health.js` ← `tests/coaching/fidelity/diarization-contract.test.js`
 - `own-coaching.js` ← `tests/coaching/own-coaching-missing-column.test.js`
 - `reflective-conversation.service.js` ← `tests/coaching/reflective-question-voice-fallback.test.js`
-- `report-generator.service.js` ← `tests/coaching/fidelity/coaching-without-object-storage.test.js` · `tests/coaching/fidelity/report-sends-fidelity-line.test.js` · `tests/coaching/fidelity/voice-speaks-band.test.js` · `tests/coaching/report-pdf-url-not-logged.test.js` · `tests/coaching/teacher-own-history-excludes-observations.test.js` · `tests/observe/observe-pipeline-analysis.test.js` (+3: `python3 kg/kg.py who-reads bot/shared/services/coaching/report-generator.service.js`)
+- `report-generator.service.js` ← `tests/coaching/fidelity/coaching-without-object-storage.test.js` · `tests/coaching/fidelity/report-sends-fidelity-line.test.js` · `tests/coaching/fidelity/voice-speaks-band.test.js` · `tests/coaching/report-framework-and-language.test.js` · `tests/coaching/report-pdf-url-not-logged.test.js` · `tests/coaching/teacher-own-history-excludes-observations.test.js` (+4: `python3 kg/kg.py who-reads bot/shared/services/coaching/report-generator.service.js`)
 - `silence-detector.service.js` ← `bot/tests/services/silence-detector.test.js`
 - `stale-coaching-recovery.js` ← `tests/coaching/stale-coaching-recovery.test.js`
 - `transcript-enhancer.service.js` ← `bot/tests/services/transcript-enhancer.test.js`
