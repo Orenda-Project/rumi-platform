@@ -41,7 +41,7 @@ const flowEndpointRoutes = require('./shared/routes/flow-endpoint.routes');
 const PortalInternalEndpoint = require('./shared/routes/portal-internal-endpoint');
 
 // Import Ingress Gateway (Strangler Fig)
-const { createSlackRouter, createWhatsAppRouter } = require('./gateway');
+const { createSlackRouter, createWhatsAppRouter, captureRawBody } = require('./gateway');
 const { createQueueDispatch } = require('./gateway/webhook.routes');
 
 // Maps an additive-channel identifier ("slack:U…", "mtx:1555…") to the
@@ -61,7 +61,9 @@ const app = express();
 // Note: handleWebhookPost is a hoisted function declaration, safely referenced here at require-time.
 app.use('/api/slack', createSlackRouter({ dispatch: handleWebhookPost }));
 
-app.use(express.json());
+// Keep the raw bytes: the WhatsApp router (mounted below) checks Meta's
+// signature over exactly what Meta sent, and this parser runs before it.
+app.use(express.json({ verify: captureRawBody }));
 
 // Mount routes (Flow encryption endpoints)
 app.use('/api/flows', flowEndpointRoutes);
