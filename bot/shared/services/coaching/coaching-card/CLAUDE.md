@@ -1,7 +1,7 @@
 # coaching-card — Builds the post-reflection commitment card image and its action text
 Full index: `CLAUDE.index.md`
 
-<!-- kg:meta repo=rumi-platform dir=bot/shared/services/coaching/coaching-card kg=b08058b25504 gen=d0a78d3c40ab overflow=6 rendered=2026-12-14 kg.py=1.1.0 -->
+<!-- kg:meta repo=rumi-platform dir=bot/shared/services/coaching/coaching-card kg=a2531fc7957d gen=d6a720ec6301 overflow=7 rendered=2026-12-14 kg.py=1.1.0 -->
 
 ## Entry points
 - `commitment-card.service.js` — fuses the teacher's own commitment with one lesson-rooted action
@@ -29,7 +29,7 @@ _None found in code comments, tests or git log for this directory._
 ## Tests (generated)
 - `tests/coaching/coaching-card.test.js` (card-image.service.js, card-response.service.js, prioritized-action.service.js)
 - `tests/coaching/coaching-flow-integration.test.js` (card-image.service.js, card-response.service.js, prioritized-action.service.js)
-- … 3 more → `CLAUDE.index.md`
+- … 4 more → `CLAUDE.index.md`
 
 ## Related (generated)
 - docs: `bot/shared/services/coaching/CLAUDE.md`? · `docs/customization.md`?

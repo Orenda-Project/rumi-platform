@@ -25,6 +25,7 @@ const { logToFile } = require('../../../utils/logger');
 const { KISWAHILI_STYLE } = require('../kiswahili-style');
 
 const LANG_NAME = { en: 'English', ur: 'Urdu', ar: 'Arabic', sw: 'Kiswahili' };
+const { resolveProfile } = require('../reflective-questions/language-profiles');
 const RTL_LANGS = new Set(['ur', 'ar']);
 
 function langRules(language) {
@@ -49,6 +50,13 @@ Kiswahili is naturally gender-neutral — address her as "wewe"/"u-". Keep it wa
 CODE-SWITCH like a real Tanzanian teacher: keep pedagogical/technical terms in ENGLISH (Latin letters) inline rather than inventing Swahili calques — "formative assessment", "open-ended questions", "scaffolding", "think-pair-share", "group work", "gallery walk", "feedback". The connecting Kiswahili words stay Kiswahili.
 
 ${KISWAHILI_STYLE}`;
+  }
+  const profile = language && language !== 'en' ? resolveProfile(language) : null;
+  if (profile && profile.language !== language) {
+    const script = profile.script && profile.script !== 'Latin'
+      ? ` in ${profile.script} script — never in Roman/Latin letters`
+      : '';
+    return `WRITE every string value in warm, natural, everyday ${profile.language}${script} — EXCEPT keep her real quotes VERBATIM in the language actually spoken (never translate a quote), and keep pedagogical/technical terms in ENGLISH (Latin letters) inline (open-ended questions, scaffolding, group work, fractions). ${profile.gender_hint || ''}`.trim();
   }
   return 'Write every string value in warm, specific English.';
 }

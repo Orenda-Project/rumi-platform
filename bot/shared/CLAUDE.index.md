@@ -10,7 +10,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 | `config/` | Env-driven config, language data and feature gating → `config/CLAUDE.md` |
 | `constants/` | → (no door; 2 files) |
 | `database/` | Supabase helpers, dashboard analytics queries and base schema → `database/CLAUDE.md` |
-| `fonts/` | → (no door; 8 files) |
+| `fonts/` | → (no door; 18 files) |
 | `handlers/` | Inbound message routers: text, voice, image, Flow replies, /observe, /portal → `handlers/CLAUDE.md` |
 | `middleware/` | → (no door; 1 files) |
 | `observability/` | → (no door; 1 files) |

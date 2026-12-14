@@ -38,6 +38,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 | `reflective-question-voice-fallback.test.js` | (unmapped) |
 | `reflective-v12-question-chain.test.js` | Pins the v12 Q1/Q2/Q3 reflective chain: corpus-only Q1, guardrail retry, safe fallback, TTS script gates |
 | `render-commitment-card-image.test.js` | Pins buildCardHtml script, direction, highlight wrapping and bidi spans for the commitment card, no browser needed |
+| `report-card-indic.test.js` | (unmapped) |
 | `report-framework-and-language.test.js` | (unmapped) |
 | `report-pdf-url-not-logged.test.js` | Pins generateReport storing the public report URL on the session but never logging it or its path |
 | `report-renderer-registry.test.js` | Pins getReportRenderer: hero design for OECD/HOTS/TEACH/FICO/MEWAKA, PDFKit for unknown frameworks |

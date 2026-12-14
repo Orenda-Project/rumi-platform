@@ -1,7 +1,7 @@
 # shared — Shared bot code: handlers, routes, config, services, templates, utils
 Full index: `CLAUDE.index.md`
 
-<!-- kg:meta repo=rumi-platform dir=bot/shared kg=37ad7077e73f gen=0adeb72b59d4 overflow=0 rendered=2026-10-29 kg.py=1.1.0 -->
+<!-- kg:meta repo=rumi-platform dir=bot/shared kg=3d35d2cab796 gen=df323d93f0c4 overflow=0 rendered=2026-12-14 kg.py=1.1.0 -->
 
 ## Entry points
 - `handlers/CLAUDE.md` — message routers (text, voice, image, Flow) called from whatsapp-bot.js
@@ -13,7 +13,7 @@ Full index: `CLAUDE.index.md`
 | path | purpose |
 |---|---|
 | 7 sub-dirs, each with `CLAUDE.md` | `config/` · `database/` · `handlers/` · `routes/` · `services/` · `templates/` · `utils/` |
-| 6 sub-dirs without a door | `assets/` (4) · `constants/` (2) · `fonts/` (8) · `middleware/` (1) · `observability/` (1) · +1 more → `CLAUDE.index.md` |
+| 6 sub-dirs without a door | `assets/` (4) · `constants/` (2) · `fonts/` (18) · `middleware/` (1) · `observability/` (1) · +1 more → `CLAUDE.index.md` |
 
 ## Who reads this (generated)
 - (none)
