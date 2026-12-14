@@ -39,6 +39,15 @@ const ARABIC_ROW = Object.freeze({
   keycaps: Object.freeze(['صفر', 'واحد', 'اثنان', 'ثلاثة', 'أربعة', 'خمسة', 'ستة', 'سبعة', 'ثمانية', 'تسعة', 'عشرة']),
 });
 
+const HINDI_ROW = Object.freeze({
+  stop: '।',
+  or: 'या',
+  then: ', फिर',
+  plus: 'जोड़',
+  to: 'से',
+  keycaps: Object.freeze(['शून्य', 'एक', 'दो', 'तीन', 'चार', 'पाँच', 'छह', 'सात', 'आठ', 'नौ', 'दस']),
+});
+
 // A language whose symbol words nobody has written yet: end each line with a stop and drop keycaps, but
 // never put an English word into a Tamil or Spanish sentence.
 const STOP_ONLY_ROW = Object.freeze({ stop: '.', or: null, then: null, plus: null, to: null, keycaps: null });
@@ -56,8 +65,17 @@ const LANGUAGES = Object.freeze({
   'ps-PK': row({ script: 'Arabic' }),
   'sd-PK': row({ script: 'Arabic' }),
   'bal-PK': row({ script: 'Arabic' }),
-  'ta-LK': row({ script: 'Tamil', sonioxCode: 'ta' }),
-  es: row({ script: 'Latin', sonioxCode: 'es' }),
+  // Soniox speaks these too (docs.soniox.com/tts/concepts/supported-languages), and every
+  // Soniox voice works in every language; SONIOX_TTS_VOICE_<CODE> picks another voice.
+  'ta-LK': row({ script: 'Tamil', sonioxCode: 'ta', voice: 'Ishita' }),
+  'ta-IN': row({ script: 'Tamil', sonioxCode: 'ta', voice: 'Ishita' }),
+  hi: row({ script: 'Devanagari', sonioxCode: 'hi', voice: 'Ishita', symbols: HINDI_ROW }),
+  mr: row({ script: 'Devanagari', sonioxCode: 'mr', voice: 'Ishita' }),
+  bn: row({ script: 'Bengali', sonioxCode: 'bn', voice: 'Ishita' }),
+  te: row({ script: 'Telugu', sonioxCode: 'te', voice: 'Ishita' }),
+  kn: row({ script: 'Kannada', sonioxCode: 'kn', voice: 'Ishita' }),
+  es: row({ script: 'Latin', sonioxCode: 'es', voice: 'Grace' }),
+  fr: row({ script: 'Latin', sonioxCode: 'fr', voice: 'Grace' }),
 });
 
 // Loaded on first use, so a note in a language with no number rule never loads one.
@@ -130,7 +148,7 @@ function sonioxSkipReason(language, env = process.env) {
   return null;
 }
 
-/** 'Latin', 'Arabic' or 'Tamil' for a table language; null for a code outside the table. */
+/** The table language's script ('Latin', 'Arabic', 'Devanagari', ...); null for a code outside the table. */
 function nativeScript(language) {
   const entry = entryFor(language);
   return entry ? entry.script : null;
@@ -142,6 +160,10 @@ const SCRIPTS = Object.freeze([
   ['Latin', /\p{Script=Latin}/u],
   ['Arabic', /\p{Script=Arabic}/u],
   ['Tamil', /\p{Script=Tamil}/u],
+  ['Devanagari', /\p{Script=Devanagari}/u],
+  ['Bengali', /\p{Script=Bengali}/u],
+  ['Telugu', /\p{Script=Telugu}/u],
+  ['Kannada', /\p{Script=Kannada}/u],
 ]);
 
 function letterCounts(text) {

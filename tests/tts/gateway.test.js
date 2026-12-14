@@ -67,6 +67,33 @@ describe('tts gateway — switch on (TTS_PROVIDER=soniox)', () => {
     expect(provider.synthesize).toHaveBeenCalledWith(expect.objectContaining({ sonioxCode: 'ur' }));
   });
 
+  // Soniox speaks these (docs.soniox.com/tts/concepts/supported-languages); every Soniox
+  // voice works in every language, so each Rumi language just needs a voice.
+  it.each([
+    ['hi', 'hi', 'आज आपकी कक्षा बहुत अच्छी रही।'],
+    ['mr', 'mr', 'आज तुमचा वर्ग खूप छान झाला.'],
+    ['bn', 'bn', 'আজ আপনার ক্লাস খুব ভালো হয়েছে।'],
+    ['te', 'te', 'ఈ రోజు మీ తరగతి చాలా బాగా జరిగింది.'],
+    ['ta-IN', 'ta', 'இன்று உங்கள் வகுப்பு மிகவும் நன்றாக இருந்தது.'],
+    ['ta-LK', 'ta', 'இன்று உங்கள் வகுப்பு மிகவும் நன்றாக இருந்தது.'],
+    ['kn', 'kn', 'ಇಂದು ನಿಮ್ಮ ತರಗತಿ ತುಂಬಾ ಚೆನ್ನಾಗಿತ್ತು.'],
+    ['es', 'es', 'Hoy tu clase salió muy bien.'],
+    ['fr', 'fr', "Aujourd'hui, votre cours s'est très bien passé."],
+  ])('%s is spoken by Soniox (code %s), not today\'s vendor', async (language, sonioxCode, text) => {
+    const provider = sonioxDouble();
+    const result = await call(createTtsGateway({ env: ON, provider }), { text, language });
+    expect(result.provider).toBe('soniox');
+    expect(result.voice).toEqual(expect.any(String));
+    expect(provider.synthesize).toHaveBeenCalledWith(expect.objectContaining({ sonioxCode }));
+  });
+
+  it('a Hindi reply carrying English terms keeps the Hindi voice; an all-English reply on the Hindi route is read in English', () => {
+    const { effectiveLanguage } = require('../../bot/shared/services/tts/languages');
+    expect(effectiveLanguage({ language: 'hi', text: 'आज हमने fractions और denominators के बारे में सीखा।' })).toBe('hi');
+    expect(effectiveLanguage({ language: 'hi', text: 'Today we learned about fractions and denominators.' })).toBe('en');
+    expect(effectiveLanguage({ language: 'bn', text: 'আজ আপনার ক্লাস খুব ভালো হয়েছে।' })).toBe('bn');
+  });
+
   it('a SONIOX_TTS_VOICE_<CODE> setting overrides the default voice', async () => {
     const provider = sonioxDouble();
     const result = await call(createTtsGateway({ env: { ...ON, SONIOX_TTS_VOICE_EN: 'Other' }, provider }));
