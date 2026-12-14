@@ -25,12 +25,12 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 - `attendance-flow.handler.js` ← imported by `bot/shared/routes/attendance-marking-endpoint.js:23:3587ca60` · `bot/shared/handlers/flow-response.handler.js:51:3a1c2f8f`
 - `edit-class-trigger.js` ← imported by `bot/shared/handlers/text-message.handler.js:92:b14a7b6b`
 - `exam-checker.handler.js` ← imported by `bot/whatsapp-bot.js:26:ca546162` · `bot/shared/handlers/flow-response.handler.js:131:f343c294` · `bot/shared/handlers/image-message.handler.js:217:f343c294` · `bot/shared/handlers/text-message.handler.js:355:f343c294`
-- `flow-response.handler.js` ← imported by `bot/whatsapp-bot.js:1210:edad08fd`
+- `flow-response.handler.js` ← imported by `bot/whatsapp-bot.js:1212:edad08fd`
 - `homework-trigger.js` ← imported by `bot/shared/handlers/text-message.handler.js:91:ae25a601`
 - `image-message.handler.js` ← imported by `bot/whatsapp-bot.js:25:628aef62`
 - `lesson-plan-v2.handler.js` ← imported by `bot/shared/handlers/text-message.handler.js:20:d0e3c8d0`
 - `observe-command.handler.js` ← imported by `bot/shared/handlers/text-message.handler.js:656:a40b06df`
-- `observe-interactive.handler.js` ← imported by `bot/whatsapp-bot.js:540:3b7db69d`
+- `observe-interactive.handler.js` ← imported by `bot/whatsapp-bot.js:542:3b7db69d`
 - `portal-command.handler.js` ← imported by `bot/shared/handlers/text-message.handler.js:15:625e6e99`
 - `testpaper-trigger.js` ← imported by `bot/whatsapp-bot.js:27:f7170961` · `bot/shared/handlers/text-message.handler.js:93:6393201a`
 - `text-message.handler.js` ← imported by `bot/whatsapp-bot.js:23:9dea7e4b`

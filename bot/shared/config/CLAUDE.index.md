@@ -38,7 +38,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 ## Who reads this (all, generated)
 - `branding.js` ← imported by `bot/console/routes/pages.js:39:c8e47c32` · `bot/shared/handlers/flow-response.handler.js:661:5b147366` · `bot/shared/handlers/portal-command.handler.js:16:f6ce7d02` · `bot/shared/routes/registration-endpoint.js:54:7a8e3c0a` (+15: `python3 kg/kg.py who-reads branding.js`)
 - `capabilities.config.js` ← imported by `bot/shared/services/helper-agent.service.js:363:7bd0abf5`
-- `coaching-audio.js` ← imported by `bot/shared/handlers/voice-message.handler.js:779:2ae3bd4c` · `bot/shared/services/observe/observe-audio-router.js:31:a4d76d60` · `bot/whatsapp-bot.js:1765:fd05c91d`
+- `coaching-audio.js` ← imported by `bot/shared/handlers/voice-message.handler.js:779:2ae3bd4c` · `bot/shared/services/observe/observe-audio-router.js:31:a4d76d60` · `bot/whatsapp-bot.js:1767:fd05c91d`
 - `coaching-card.config.js` ← imported by `bot/shared/services/coaching/coaching-card/card-image.service.js:12:a3506bc7` · `bot/shared/services/coaching/report-generator.service.js:221:11c3a014`
 - `coaching-debrief.config.js` ← imported by `bot/shared/services/coaching/reflective-conversation.service.js:25:50bb8b0b` · `bot/shared/services/gpt5-mini.service.js:1383:425e6f0a`
 - `coaching-messages.js` ← imported by `bot/shared/services/coaching/analysis-processor.service.js:22:b8fde5d4` · `bot/shared/services/coaching/coaching-flow-buttons.js:9:b8fde5d4` · `bot/shared/services/coaching/coaching-session.service.js:17:b8fde5d4` · `bot/shared/services/coaching/fidelity/fidelity-report.js:13:9c9510f6` (+6: `python3 kg/kg.py who-reads coaching-messages.js`)
@@ -47,7 +47,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 - `feature-overrides.js` ← imported by `bot/shared/services/coaching/fidelity/fidelity-orchestrator.js:66:75ac4cad` · `bot/shared/services/nudges/teacher-nudges.sweeper.js:44:aaed6883` · `bot/shared/services/observe/observe-gate.js:16:aaed6883` · `bot/shared/services/quiz/transcript-quiz-offer.service.js:75:0358a17e` (+1: `python3 kg/kg.py who-reads feature-overrides.js`)
 - `gamma-languages.config.js` ← imported by `bot/shared/services/content.service.js:5:488031ea`
 - `gender-neutral-address.js` ← imported by `bot/shared/services/quiz/video-quiz-report.service.js:37:5976149f`
-- `inline-worker.js` ← imported by `bot/whatsapp-bot.js:2096:99708102` · `bot/workers/sqs-worker.js:1279:f88a55e0`
+- `inline-worker.js` ← imported by `bot/whatsapp-bot.js:2098:99708102` · `bot/workers/sqs-worker.js:1279:f88a55e0`
 - `language-config.js` ← imported by `bot/shared/services/gpt5-mini.service.js:1373:3cb050f1`
 - `language-prompts.js` ← imported by `bot/shared/services/openai.service.js:3:52971b2a` · `bot/shared/services/video/video-script.service.js:11:ebbe105c`
 - `model-registry.js` ← imported by `bot/shared/services/llm-client.js:108:fd844b66` · `bot/shared/services/quiz/transcript-quiz-key-verify.service.js:71:e1598755` · `bot/shared/services/quiz/transcript-quiz-llm.js:23:e1598755` · `bot/shared/services/quiz/transcript-quiz-summary-truth.js:33:e1598755` (+2: `python3 kg/kg.py who-reads model-registry.js`)

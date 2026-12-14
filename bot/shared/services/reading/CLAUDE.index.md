@@ -19,10 +19,10 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 | `voice-feedback.service.js` | Writes and voices encouraging feedback (GPT script, ElevenLabs/Uplift TTS) with pronunciation guidance |
 
 ## Who reads this (all, generated)
-- `analysis.service.js` ← imported by `bot/shared/handlers/text-message.handler.js:1178:f9417b65` · `bot/shared/handlers/voice-message.handler.js:379:02457105` · `bot/shared/services/reading-assessment.service.js:640:df107a41` · `bot/whatsapp-bot.js:763:78683bde`
+- `analysis.service.js` ← imported by `bot/shared/handlers/text-message.handler.js:1178:f9417b65` · `bot/shared/handlers/voice-message.handler.js:379:02457105` · `bot/shared/services/reading-assessment.service.js:640:df107a41` · `bot/whatsapp-bot.js:765:78683bde`
 - `auto-level-orchestrator.service.js` ← imported by `bot/shared/routes/reading-assessment-endpoint.js:153:c17cec4c`
 - `benchmark.service.js` ← imported by `bot/shared/services/reading/analysis.service.js:24:2bf3cc60`
-- `comprehension.service.js` ← imported by `bot/shared/handlers/text-message.handler.js:1067:e6cd291e` · `bot/shared/handlers/voice-message.handler.js:255:3197ceb1` · `bot/whatsapp-bot.js:735:98859d86` · `bot/shared/services/reading/analysis.service.js:1236:651118f1`
+- `comprehension.service.js` ← imported by `bot/shared/handlers/text-message.handler.js:1067:e6cd291e` · `bot/shared/handlers/voice-message.handler.js:255:3197ceb1` · `bot/whatsapp-bot.js:737:98859d86` · `bot/shared/services/reading/analysis.service.js:1236:651118f1`
 - `fluency.service.js` ← imported by `bot/shared/services/reading/analysis.service.js:651:d851c211` · `bot/shared/services/reading/voice-feedback.service.js:28:d851c211`
 - `passage-generation.service.js` ← imported by `bot/shared/routes/reading-assessment-endpoint.js:152:e9ceb3eb` · `bot/shared/services/reading-assessment.service.js:458:e0652009`
 - `pronunciation.service.js` ← imported by `bot/shared/services/reading/analysis.service.js:607:f9eb1bda`

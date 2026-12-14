@@ -22,7 +22,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 | `fixtures/` | → (no door; 13 files: 0 test + 13 support) |
 | `flow-id-validator/` | → (no door; 1 tests) |
 | `flow-response/` | → (no door; 2 tests) |
-| `gateway/` | → (no door; 10 tests) |
+| `gateway/` | → (no door; 11 tests) |
 | `homework/` | → (no door; 1 tests) |
 | `language/` | → (no door; 3 tests) |
 | `limits/` | → (no door; 7 tests) |
