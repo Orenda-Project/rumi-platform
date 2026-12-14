@@ -39,6 +39,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 | `report-pdf-url-not-logged.test.js` | Pins generateReport storing the public report URL on the session but never logging it or its path |
 | `report-renderer-registry.test.js` | Pins getReportRenderer: hero design for OECD/HOTS/TEACH/FICO/MEWAKA, PDFKit for unknown frameworks |
 | `score-adapters.test.js` | Pins per-framework score adapters and buildScoreViewModel group counts, names and pct rows for the hero template |
+| `stale-coaching-recovery.test.js` | (unmapped) |
 | `stale-session-worker-recipient-identifier.test.js` | Pins stale-session.worker sending reminders and auto-complete notices to recipient_identifier, not users.phone_number |
 | `stuck-session-ignores-observations.test.js` | Pins the unfinished-session prompt never offering or failing a coach's observation row as the teacher's own |
 | `teach-framework.test.js` | Pins the Teach framework module: 3 areas, 9 elements, time-on-task, max 50 |

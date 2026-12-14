@@ -1232,6 +1232,8 @@ function startWorker({ inProcess = false } = {}) {
     recoverStaleLessonPlanRequests(),
     recoverStaleVideoRequests(),
     ExamGradingWorker.recoverStaleExamSessions(),
+    // A coaching report whose job died with a previous worker (a deploy mid-report).
+    require('../shared/services/coaching/stale-coaching-recovery').recoverStaleCoachingReports(),
   ]).then(() => {
     worker.start().catch((error) => {
       logToFile('❌ Fatal error in worker', {
@@ -1249,6 +1251,7 @@ function startWorker({ inProcess = false } = {}) {
         await recoverStaleLessonPlanRequests();
         await recoverStaleVideoRequests();
         await ExamGradingWorker.recoverStaleExamSessions();
+        await require('../shared/services/coaching/stale-coaching-recovery').recoverStaleCoachingReports();
       } catch (error) {
         logToFile('Error in periodic stale check', { error: error.message });
       }
