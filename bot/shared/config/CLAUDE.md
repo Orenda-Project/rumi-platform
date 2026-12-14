@@ -1,7 +1,7 @@
 # config — Env-driven config, language data and feature gating
 Full index: `CLAUDE.index.md`
 
-<!-- kg:meta repo=rumi-platform dir=bot/shared/config kg=393e366bd85e gen=48130b128c2a overflow=167 rendered=2026-12-14 kg.py=1.1.0 -->
+<!-- kg:meta repo=rumi-platform dir=bot/shared/config kg=994041f3253e gen=9e125502dcb9 overflow=167 rendered=2026-12-14 kg.py=1.1.0 -->
 
 ## Entry points
 - `feature-availability.js` — which features are live, by env key presence
@@ -19,7 +19,7 @@ Full index: `CLAUDE.index.md`
 | … | 25 more → `CLAUDE.index.md` |
 
 ## Who reads this (generated)
-- `supabase.js` ← imported by `bot/scripts/attendance/link-school.js:25:50ccc192` · `bot/scripts/generate-coaching-excel.js:15:bdc9e340` (+144)
+- `supabase.js` ← imported by `bot/scripts/attendance/link-school.js:25:50ccc192` · `bot/scripts/generate-coaching-excel.js:15:bdc9e340` (+145)
 - `feature-availability.js` ← imported by `bot/console/features.js:20:9962bd10` · `bot/console/live-state.js:11:32a14f1b` (+26)
 - `ux-strings.js` ← imported by `bot/shared/services/lesson-plan-availability.js:16:90174631` · `bot/shared/services/quiz/providers/lp-generated.provider.js:27:25374c99` (+24)
 - … 37 more → `CLAUDE.index.md`

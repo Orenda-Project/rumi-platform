@@ -1,7 +1,7 @@
 # handlers — Inbound message routers: text, voice, image, Flow replies, /observe, /portal
 Full index: `CLAUDE.index.md`
 
-<!-- kg:meta repo=rumi-platform dir=bot/shared/handlers kg=10ee91524ddd gen=a9f10af18c83 overflow=86 rendered=2026-12-14 kg.py=1.1.0 -->
+<!-- kg:meta repo=rumi-platform dir=bot/shared/handlers kg=0cb4357a5fac gen=1878336a9637 overflow=86 rendered=2026-12-14 kg.py=1.1.0 -->
 
 ## Entry points
 - `text-message.handler.js` — main text router, called at whatsapp-bot.js:523
@@ -20,8 +20,8 @@ Full index: `CLAUDE.index.md`
 
 ## Who reads this (generated)
 - table `users` (written by `flow-response.handler.js` (+1)) ← read by `bot/scripts/attendance/link-school.js:50:a67cfd10`? · `bot/scripts/generate-coaching-excel.js:52:61dfd735`? (+57)
-- table `coaching_sessions` (written by `image-message.handler.js` (+1)) ← read by `bot/scripts/generate-coaching-excel.js:23:5911672a`? · `bot/shared/routes/observe-form-endpoint.js:126:5911672a`? (+53)
-- column `coaching_sessions.status` (written by `text-message.handler.js`) ← read by `bot/scripts/generate-coaching-excel.js:37:48a3661d` · `bot/shared/services/coaching/coaching-flow-buttons.js:30:d2932917` (+27)
+- table `coaching_sessions` (written by `image-message.handler.js` (+1)) ← read by `bot/scripts/generate-coaching-excel.js:23:5911672a`? · `bot/shared/routes/observe-form-endpoint.js:126:5911672a`? (+54)
+- column `coaching_sessions.status` (written by `text-message.handler.js`) ← read by `bot/scripts/generate-coaching-excel.js:37:48a3661d` · `bot/shared/services/coaching/coaching-flow-buttons.js:30:d2932917` (+28)
 - … 46 more → `CLAUDE.index.md`
 
 ## Never (human)

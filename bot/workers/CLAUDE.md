@@ -1,7 +1,7 @@
 # workers — Background workers: SQS job consumer, cron sweeps, per-job-type handlers
 Full index: `CLAUDE.index.md`
 
-<!-- kg:meta repo=rumi-platform dir=bot/workers kg=292f49c9263d gen=4a76ba3a3ddc overflow=78 rendered=2026-12-14 kg.py=1.1.0 -->
+<!-- kg:meta repo=rumi-platform dir=bot/workers kg=7f6ee07b6773 gen=a86c27686026 overflow=78 rendered=2026-12-14 kg.py=1.1.0 -->
 
 ## Entry points
 - `sqs-worker.js` — consumer; executeJob switch at line 300 routes every jobType
@@ -19,8 +19,8 @@ Full index: `CLAUDE.index.md`
 | … | 10 more → `CLAUDE.index.md` |
 
 ## Who reads this (generated)
-- table `coaching_sessions` (written by `lesson-plan-extraction.worker.js` (+2)) ← read by `bot/scripts/generate-coaching-excel.js:23:5911672a`? · `bot/shared/handlers/image-message.handler.js:107:5911672a`? (+53)
-- column `coaching_sessions.status` (written by `sqs-worker.js` (+1)) ← read by `bot/scripts/generate-coaching-excel.js:37:48a3661d` · `bot/shared/handlers/image-message.handler.js:110:bba4595e` (+28)
+- table `coaching_sessions` (written by `lesson-plan-extraction.worker.js` (+2)) ← read by `bot/scripts/generate-coaching-excel.js:23:5911672a`? · `bot/shared/handlers/image-message.handler.js:107:5911672a`? (+54)
+- column `coaching_sessions.status` (written by `sqs-worker.js` (+1)) ← read by `bot/scripts/generate-coaching-excel.js:37:48a3661d` · `bot/shared/handlers/image-message.handler.js:110:bba4595e` (+29)
 - … 55 more → `CLAUDE.index.md`
 
 ## Never (human)

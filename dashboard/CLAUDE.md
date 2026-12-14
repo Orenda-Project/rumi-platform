@@ -1,7 +1,7 @@
 # dashboard — Operator dashboard (Express + EJS) and teacher-portal API, one deployable
 Full index: `CLAUDE.index.md`
 
-<!-- kg:meta repo=rumi-platform dir=dashboard kg=d0f55343e1dd gen=988555c72b3f overflow=23 rendered=2026-12-14 kg.py=1.1.0 -->
+<!-- kg:meta repo=rumi-platform dir=dashboard kg=d0f55343e1dd gen=f3590424ca51 overflow=23 rendered=2026-12-14 kg.py=1.1.0 -->
 
 ## Entry points
 - `index.js` — Express app: sessions, login, CSP, every /observability route and the /api/portal mount
@@ -20,7 +20,7 @@ Full index: `CLAUDE.index.md`
 | … | 25 more → `CLAUDE.index.md` |
 
 ## Who reads this (generated)
-- table `coaching_sessions` (written by `index.js`) ← read by `bot/scripts/generate-coaching-excel.js:23:5911672a`? · `bot/shared/handlers/image-message.handler.js:107:5911672a`? (+52)
+- table `coaching_sessions` (written by `index.js`) ← read by `bot/scripts/generate-coaching-excel.js:23:5911672a`? · `bot/shared/handlers/image-message.handler.js:107:5911672a`? (+53)
 - column `coaching_sessions.analysis_data` (written by `index.js`) ← read by `bot/scripts/generate-coaching-excel.js:35:32a5a57f` · `bot/shared/services/coaching/coaching-trend.service.js:82:8162476b` (+19)
 - table `coaching_sessions` whole row (`*`) (written by `index.js`) ← read by `bot/shared/handlers/text-message.handler.js:1267:d2b02c3e`? · `bot/shared/handlers/voice-message.handler.js:708:d2b02c3e`? (+8)
 - … 31 more → `CLAUDE.index.md`
