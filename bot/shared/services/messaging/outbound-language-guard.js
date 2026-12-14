@@ -55,16 +55,21 @@ const ENGLISH_WORDS = new Set([
 ]);
 
 // Which argument of each send method carries teacher-facing text. A number is
-// a positional argument (0 is the recipient); { arg, key } is a field of an
-// options object. Short button titles are left alone: they rarely read as
-// English to the detector and WhatsApp caps them at 20 characters.
+// a positional argument (0 is the recipient); { arg, keys, labels } names the
+// fields of an options object: `keys` are message text (translated when they
+// read as English), `labels` are short UI strings with their length cap
+// (translated outright for a teacher with a chosen non-English language).
+// Interactive button titles are sent by their callers through
+// translateLabelsFor where it matters (onboarding.service.js).
 const TEXT_ARGS = {
   sendMessage: 1,
   sendDocument: 3,
   sendImage: 2,
   sendVideo: 3,
-  sendInteractiveButtons: { arg: 1, key: 'body' },
-  sendInteractiveMessage: { arg: 1, key: 'body' },
+  sendInteractiveButtons: { arg: 1, keys: ['body'], buttons: true },
+  sendInteractiveMessage: { arg: 1, keys: ['body'] },
+  // A WhatsApp Flow's card: "Quick setup — tell us a little about you." / Get started
+  sendFlow: { arg: 1, keys: ['body'], labels: { header: 60, footer: 60, buttonText: 20 } },
 };
 
 const translations = new Map(); // `${language}\u0000${text}` -> translated text (insertion order = eviction order)
@@ -226,9 +231,28 @@ async function guardSendArgs(method, args) {
   }
 
   const options = args[spec.arg];
-  if (!options || typeof options !== 'object' || typeof options[spec.key] !== 'string') return args;
+  if (!options || typeof options !== 'object') return args;
+  const textKeys = (spec.keys || []).filter((key) => typeof options[key] === 'string');
+  const labelKeys = Object.keys(spec.labels || {}).filter((key) => typeof options[key] === 'string' && options[key].trim());
+  // Button titles still written in Latin script ("Yes, Analyze"); titles a
+  // caller already translated (onboarding's home buttons) are left alone.
+  const englishButtons = spec.buttons && Array.isArray(options.buttons)
+    && options.buttons.some((b) => typeof b?.title === 'string' && /[A-Za-z]{2,}/.test(b.title));
+  if (textKeys.length === 0 && labelKeys.length === 0 && !englishButtons) return args;
+
+  const guarded = { ...options };
+  for (const key of textKeys) {
+    guarded[key] = await ensureFor(to, options[key]);
+  }
+  for (const key of labelKeys) {
+    [guarded[key]] = await translateLabelsFor(to, [options[key]], spec.labels[key]);
+  }
+  if (englishButtons) {
+    const titles = await translateLabelsFor(to, options.buttons.map((b) => b.title), MAX_LABEL_CHARS);
+    guarded.buttons = options.buttons.map((b, i) => ({ ...b, title: titles[i] }));
+  }
   const next = [...args];
-  next[spec.arg] = { ...options, [spec.key]: await ensureFor(to, options[spec.key]) };
+  next[spec.arg] = guarded;
   return next;
 }
 
@@ -242,30 +266,80 @@ const MAX_LABEL_CHARS = 20; // WhatsApp's button title limit
  *
  * @param {string} to - Recipient identifier
  * @param {string[]} labels - English labels, emojis allowed
+ * @param {number} [maxChars] - Length cap per label (WhatsApp: 20 for a button, 24 for a list row title)
  * @returns {Promise<string[]>}
  */
-async function translateLabelsFor(to, labels) {
+async function translateLabelsFor(to, labels, maxChars = MAX_LABEL_CHARS) {
   try {
     if (!overrides.isEnabled(GUARD_FEATURE_ID) || !to || !Array.isArray(labels) || labels.length === 0) return labels;
     const language = targetLanguageFor(await lookupRecipient(to));
     if (!language) return labels;
 
-    const key = `${language}\u0001${labels.join('\u0002')}`;
+    const key = `${language}\u0001${maxChars}\u0001${labels.join('\u0002')}`;
     if (translations.has(key)) return translations.get(key);
     const raw = await translate(
       labels.join('\n'),
       language,
       `The message is a list of ${labels.length} button labels, one per line. Translate each line on its own, `
-        + `keep each under ${MAX_LABEL_CHARS} characters and its emoji, and return exactly ${labels.length} lines in the same order.`
+        + `keep each under ${maxChars} characters and its emoji, and return exactly ${labels.length} lines in the same order.`
     );
     const lines = String(raw || '').split('\n').map((line) => line.trim()).filter(Boolean);
     if (lines.length !== labels.length) return labels;
-    const translated = lines.map((line) => line.slice(0, MAX_LABEL_CHARS));
+    const translated = lines.map((line) => line.slice(0, maxChars));
     remember(key, translated);
     return translated;
   } catch (error) {
     logToFile('🌐 language guard: button labels left as written', { error: error.message });
     return labels;
+  }
+}
+
+/**
+ * A WhatsApp list message's `interactive` object in the recipient's chosen
+ * language: body text through ensureFor, and the short strings (header,
+ * footer, button, section and row titles, row descriptions) as labels within
+ * WhatsApp's length caps. For lists a driver builds itself (the feature menu),
+ * which never pass the messaging router. Unchanged for everyone else.
+ *
+ * @param {string} to - Recipient identifier
+ * @param {object} interactive - The `interactive` field of a list payload
+ * @returns {Promise<object>}
+ */
+async function localizeInteractiveList(to, interactive) {
+  try {
+    if (!interactive || typeof interactive !== 'object' || !overrides.isEnabled(GUARD_FEATURE_ID)) return interactive;
+    if (!targetLanguageFor(await lookupRecipient(to))) return interactive;
+
+    const out = JSON.parse(JSON.stringify(interactive));
+    if (out.body?.text) out.body.text = await ensureFor(to, out.body.text);
+    const short = [];
+    if (out.header?.text) short.push(['header', out.header.text]);
+    if (out.footer?.text) short.push(['footer', out.footer.text]);
+    if (out.action?.button) short.push(['button', out.action.button]);
+    if (short.length) {
+      const translated = await translateLabelsFor(to, short.map(([, text]) => text), 60);
+      short.forEach(([field], i) => {
+        if (field === 'header') out.header.text = translated[i];
+        else if (field === 'footer') out.footer.text = translated[i];
+        else out.action.button = translated[i].slice(0, MAX_LABEL_CHARS);
+      });
+    }
+    for (const section of out.action?.sections || []) {
+      const rows = section.rows || [];
+      const titles = await translateLabelsFor(to, [section.title || '', ...rows.map((r) => r.title)].filter(Boolean), 24);
+      let i = 0;
+      if (section.title) section.title = titles[i++];
+      rows.forEach((row) => { row.title = titles[i++]; });
+      const described = rows.filter((row) => row.description);
+      if (described.length) {
+        const descriptions = await translateLabelsFor(to, described.map((row) => row.description), 72);
+        described.forEach((row, j) => { row.description = descriptions[j]; });
+      }
+    }
+    return out;
+  } catch (error) {
+    logToFile('🌐 language guard: list left as written', { error: error.message });
+    return interactive;
   }
 }
 
@@ -277,6 +351,7 @@ function forget(to) {
 module.exports = {
   ensureFor,
   translateLabelsFor,
+  localizeInteractiveList,
   guardSendArgs,
   looksEnglish,
   targetLanguageFor,
