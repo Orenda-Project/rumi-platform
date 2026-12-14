@@ -1,7 +1,7 @@
 # services — Feature services of the bot: attendance, LP, coaching, quiz, reading, video, messaging
 Full index: `CLAUDE.index.md`
 
-<!-- kg:meta repo=rumi-platform dir=bot/shared/services kg=052442f8e606 gen=bbb077d0f7d1 overflow=282 rendered=2026-12-14 kg.py=1.1.0 -->
+<!-- kg:meta repo=rumi-platform dir=bot/shared/services kg=2948531d49fa gen=0cd2710ebcac overflow=282 rendered=2026-12-14 kg.py=1.1.0 -->
 
 ## Entry points
 - `whatsapp.service.js` — facade over the active messaging driver (Meta/Baileys); every send call goes through it
@@ -18,7 +18,7 @@ Full index: `CLAUDE.index.md`
 
 ## Who reads this (generated)
 - `whatsapp.service.js` ← imported by `bot/gateway/adapters/whatsapp.js:21:12642918` · `bot/shared/config/coaching-audio.js:26:0204868e` (+95)
-- table `users` (written by `feature-registration.service.js` (+1)) ← read by `bot/scripts/attendance/link-school.js:50:a67cfd10`? · `bot/scripts/generate-coaching-excel.js:52:61dfd735`? (+55)
+- table `users` (written by `feature-registration.service.js` (+1)) ← read by `bot/scripts/attendance/link-school.js:50:a67cfd10`? · `bot/scripts/generate-coaching-excel.js:52:61dfd735`? (+56)
 - … 110 more → `CLAUDE.index.md`
 
 ## Never (human)
