@@ -53,14 +53,14 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 - column `broadcast_logs.message_content` (written by `00_complete-schema.sql`) ← read by `dashboard/database/queries.js:1912:7c047fd6`
 - column `broadcast_logs.status` (written by `00_complete-schema.sql`) ← read by `dashboard/database/queries.js:1884:df477af9`
 - column `broadcast_logs.template_name` (written by `00_complete-schema.sql`) ← read by `dashboard/database/queries.js:1954:74f3f5ef`
-- column `broadcast_messages.broadcast_id` (written by `00_complete-schema.sql`) ← read by `bot/whatsapp-bot.js:148:94ad840a` · `dashboard/database/queries.js:1852:d1becd29`
-- column `broadcast_messages.id` (written by `00_complete-schema.sql`) ← read by `bot/whatsapp-bot.js:148:94ad840a` · `dashboard/database/queries.js:1867:522e00e6`
-- column `broadcast_messages.message_id` (written by `00_complete-schema.sql`) ← read by `bot/whatsapp-bot.js:149:8d350454`
+- column `broadcast_messages.broadcast_id` (written by `00_complete-schema.sql`) ← read by `bot/whatsapp-bot.js:150:94ad840a` · `dashboard/database/queries.js:1852:d1becd29`
+- column `broadcast_messages.id` (written by `00_complete-schema.sql`) ← read by `bot/whatsapp-bot.js:150:94ad840a` · `dashboard/database/queries.js:1867:522e00e6`
+- column `broadcast_messages.message_id` (written by `00_complete-schema.sql`) ← read by `bot/whatsapp-bot.js:151:8d350454`
 - column `broadcast_messages.phone_number` (written by `00_complete-schema.sql`) ← read by `dashboard/database/queries.js:1867:522e00e6`
-- column `broadcast_messages.replied_at` (written by `00_complete-schema.sql`) ← read by `bot/whatsapp-bot.js:230:4580dbde`
-- column `broadcast_messages.sent_at` (written by `00_complete-schema.sql`) ← read by `bot/whatsapp-bot.js:231:dcdfb840`
-- column `broadcast_messages.status` (written by `00_complete-schema.sql`) ← read by `bot/whatsapp-bot.js:148:94ad840a` · `dashboard/database/queries.js:1869:f2fa95b2`
-- column `broadcast_messages.user_id` (written by `00_complete-schema.sql`) ← read by `bot/whatsapp-bot.js:228:219f5683` · `dashboard/database/queries.js:1853:9437903a`
+- column `broadcast_messages.replied_at` (written by `00_complete-schema.sql`) ← read by `bot/whatsapp-bot.js:232:4580dbde`
+- column `broadcast_messages.sent_at` (written by `00_complete-schema.sql`) ← read by `bot/whatsapp-bot.js:233:dcdfb840`
+- column `broadcast_messages.status` (written by `00_complete-schema.sql`) ← read by `bot/whatsapp-bot.js:150:94ad840a` · `dashboard/database/queries.js:1869:f2fa95b2`
+- column `broadcast_messages.user_id` (written by `00_complete-schema.sql`) ← read by `bot/whatsapp-bot.js:230:219f5683` · `dashboard/database/queries.js:1853:9437903a`
 - column `byof_approval_log.action` (written by `00_complete-schema.sql`) ← read by `dashboard/services/byof.service.js:1022:e179198b`
 - column `byof_approval_log.created_at` (written by `00_complete-schema.sql`) ← read by `dashboard/services/byof.service.js:1022:e179198b`
 - column `byof_approval_log.id` (written by `00_complete-schema.sql`) ← read by `dashboard/services/byof.service.js:1022:e179198b`
@@ -122,7 +122,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 - column `coaching_sessions.voice_debrief_url` (written by `00_complete-schema.sql`) ← read by `bot/scripts/generate-coaching-excel.js:33:d03a047f` · `dashboard/index.js:1519:e56beb09`
 - column `conversations.content` (written by `00_complete-schema.sql`) ← read by `bot/shared/database/queries.js:120:830013e4` · `dashboard/services/wordcloud.service.js:65:5778b00e`
 - column `conversations.created_at` (written by `00_complete-schema.sql`) ← read by `bot/shared/database/bot-helpers.js:454:e8356999` · `bot/shared/database/queries.js:71:324e62ac` · `bot/shared/handlers/text-message.handler.js:1985:e8356999` · `bot/shared/handlers/voice-message.handler.js:1038:e8356999` (+8: `python3 kg/kg.py who-reads conversations.created_at`)
-- column `conversations.current_state` (written by `00_complete-schema.sql`) ← read by `bot/shared/handlers/text-message.handler.js:1982:25920e67` · `bot/whatsapp-bot.js:1416:6fd0e784`
+- column `conversations.current_state` (written by `00_complete-schema.sql`) ← read by `bot/shared/handlers/text-message.handler.js:1982:25920e67` · `bot/whatsapp-bot.js:1418:6fd0e784`
 - column `conversations.id` (written by `00_complete-schema.sql`) ← read by `bot/shared/database/queries.js:120:830013e4` · `bot/shared/services/menu.service.js:409:c4cc30e2` · `bot/shared/services/reading-assessment.service.js:126:c4cc30e2`
 - column `conversations.input_language` (written by `00_complete-schema.sql`) ← read by `bot/shared/services/coaching/coaching-helpers.service.js:71:a389b16c`
 - column `conversations.message_type` (written by `00_complete-schema.sql`) ← read by `bot/shared/database/queries.js:28:bd0e9309` · `dashboard/database/queries.js:703:94eac64b`
@@ -280,7 +280,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 - column `reading_assessments.comprehension_requested` (written by `00_complete-schema.sql`) ← read by `dashboard/routes/portal.routes.js:1459:6033d135`
 - column `reading_assessments.comprehension_score` (written by `00_complete-schema.sql`) ← read by `dashboard/routes/portal.routes.js:1459:6033d135`
 - column `reading_assessments.created_at` (written by `00_complete-schema.sql`) ← read by `bot/shared/handlers/voice-message.handler.js:430:eb730bf5` · `bot/shared/services/context.service.js:171:e8356999` · `bot/shared/services/feature-linker.service.js:358:095556e4` · `bot/shared/services/reading-assessment.service.js:29:491f9c89` (+3: `python3 kg/kg.py who-reads reading_assessments.created_at`)
-- column `reading_assessments.grade_level` (written by `00_complete-schema.sql`) ← read by `bot/shared/handlers/text-message.handler.js:1078:28adfbcc` · `bot/shared/handlers/voice-message.handler.js:351:d5870428` · `bot/whatsapp-bot.js:738:d5870428` · `dashboard/routes/portal.routes.js:1459:6033d135`
+- column `reading_assessments.grade_level` (written by `00_complete-schema.sql`) ← read by `bot/shared/handlers/text-message.handler.js:1078:28adfbcc` · `bot/shared/handlers/voice-message.handler.js:351:d5870428` · `bot/whatsapp-bot.js:740:d5870428` · `dashboard/routes/portal.routes.js:1459:6033d135`
 - column `reading_assessments.id` (written by `00_complete-schema.sql`) ← read by `bot/shared/handlers/text-message.handler.js:1079:79d20d1e` · `bot/shared/handlers/voice-message.handler.js:267:79d20d1e` · `bot/shared/services/reading-assessment.service.js:26:0e45f86e` · `bot/shared/services/reading/analysis.service.js:90:9ff121bf` (+6: `python3 kg/kg.py who-reads reading_assessments.id`)
 - column `reading_assessments.language` (written by `00_complete-schema.sql`) ← read by `bot/shared/handlers/text-message.handler.js:1078:28adfbcc` · `bot/shared/handlers/voice-message.handler.js:266:41c35e65` · `dashboard/routes/portal.routes.js:1459:6033d135`
 - column `reading_assessments.passage_type` (written by `00_complete-schema.sql`) ← read by `dashboard/routes/portal.routes.js:1459:6033d135`

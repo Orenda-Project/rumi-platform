@@ -16,7 +16,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 
 ## Who reads this (all, generated)
 - `lp-coaching-linker.service.js` ← imported by `bot/shared/services/observe/observe-plan.service.js:252:8f3ba366` · `bot/shared/services/coaching/lp-coaching/lp-list-selection.handler.js:45:8a1e0988`
-- `lp-list-selection.handler.js` ← imported by `bot/whatsapp-bot.js:1382:c545b31c`
+- `lp-list-selection.handler.js` ← imported by `bot/whatsapp-bot.js:1384:c545b31c`
 - `lp-selection-list.service.js` ← imported by `bot/shared/services/coaching/lp-coaching/lp-step.service.js:51:1eff0405`
 - `lp-step.service.js` ← imported by `bot/shared/handlers/image-message.handler.js:45:929722df` · `bot/shared/services/coaching/coaching-flow-buttons.js:23:b4b51525` · `bot/shared/services/observe/observe-plan.service.js:135:8bc38f23` · `bot/shared/services/coaching/lp-coaching/lp-list-selection.handler.js:15:8e892d9d`
 - `lp-text-paste.service.js` ← imported by `bot/shared/handlers/text-message.handler.js:323:1be00eda`
