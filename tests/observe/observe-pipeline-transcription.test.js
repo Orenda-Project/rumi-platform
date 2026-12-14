@@ -36,7 +36,11 @@ jest.mock('../../bot/shared/storage/r2', () => ({
   isR2Configured: () => mockR2.configured,
   uploadClassroomAudio: jest.fn(async () => { if (!mockR2.configured) throw new Error('S3Client cannot be constructed'); return 'r2://audio'; }),
 }));
-const mockLang = { getUserLanguage: jest.fn(async () => 'en'), setUserLanguage: jest.fn(async () => true) };
+const mockLang = {
+  getUserLanguage: jest.fn(async () => 'en'),
+  setUserLanguage: jest.fn(async () => true),
+  isLanguageLocked: jest.fn(async () => false),
+};
 jest.mock('../../bot/shared/utils/language-cache', () => mockLang);
 jest.mock('../../bot/shared/utils/language-detector', () => ({
   analyzeLanguage: () => ({ shouldUpdate: true, newLanguage: 'sw', reason: 'lesson language', details: { confidence: 0.9 } }),
@@ -76,6 +80,15 @@ describe('transcription on a leader observation', () => {
     expect(WhatsAppService.sendMessage).toHaveBeenCalledWith('15550100002', 'Great lesson!');
     expect(WhatsAppService.sendInteractiveButtons).toHaveBeenCalled();
     expect(mockQueue.queueCoachingJob).not.toHaveBeenCalledWith('dc-1', 'analysis', expect.anything());
+  });
+
+  test('a teacher who chose their language keeps it: the recording does not switch it', async () => {
+    mockLang.isLanguageLocked.mockResolvedValueOnce(true);
+    mockDb.tables.coaching_sessions.find((x) => x.id === 'dc-1').status = 'confirmed';
+    await TranscriptionProcessor.processTranscription('dc-1', { from: '15550100002', audioId: 'media-2' });
+    expect(mockLang.isLanguageLocked).toHaveBeenCalledWith('t-1');
+    expect(mockLang.setUserLanguage).not.toHaveBeenCalled();
+    expect(WhatsAppService.sendMessage).toHaveBeenCalledWith('15550100002', 'Great lesson!');
   });
 
   test('without object storage (R2 is optional) the recording is still transcribed and analysed', async () => {

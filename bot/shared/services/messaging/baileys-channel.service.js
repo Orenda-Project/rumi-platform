@@ -31,6 +31,7 @@
  */
 
 const fs = require('fs');
+const { autoDetectRows } = require('../../config/language-policy');
 const path = require('path');
 const { logToFile } = require('../../utils/logger');
 const { noteUploadedBytes } = require('../../utils/upload-digest');
@@ -39,6 +40,7 @@ const { downloadFromR2, extractKeyFromUrl } = require('../../storage/r2');
 const connection = require('./baileys-connection');
 const pendingOptions = require('./pending-options');
 const textFlow = require('./text-flow');
+const { audioKind } = require('./audio-kind');
 
 const META_SOURCE_PATH = path.join(__dirname, 'meta-channel.service.js');
 
@@ -418,7 +420,9 @@ async function sendDocument(to, filePath, filename, caption) {
 async function sendAudio(to, audioBuffer) {
   try {
     const sock = await getSock();
-    await sock.sendMessage(toJid(to), { audio: audioBuffer, mimetype: 'audio/mpeg', ptt: false });
+    // An Ogg Opus note is sent as a voice message (ptt); an MP3 as an audio file, as before.
+    const kind = audioKind(audioBuffer);
+    await sock.sendMessage(toJid(to), { audio: audioBuffer, mimetype: kind.mime, ptt: kind.isOgg });
     return true;
   } catch (error) {
     logToFile('❌ Baileys: error sending audio', { error: error.message });
@@ -659,7 +663,7 @@ async function resolveLanguageOptions(region = null) {
   }
 
   return [
-    { id: 'lang_auto', title: 'Auto-detect', description: 'Let me detect your language automatically' },
+    ...autoDetectRows({ id: 'lang_auto', title: 'Auto-detect', description: 'Let me detect your language automatically' }),
     ...codes.map((code) => ({
       id: `lang_${code}`,
       title: LANGUAGES[code]?.native || code,

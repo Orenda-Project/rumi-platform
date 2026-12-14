@@ -31,6 +31,8 @@ const openai = getClient();
 // Import REAL language detection utilities for command detection
 const { detectLanguageOverride } = require('../utils/language-detector');
 const { getUserLanguage, setUserLanguage } = require('../utils/language-cache');
+const { isAutoDetectEnabled, mayAutoChangeLanguage } = require('../config/language-policy');
+const RegisterLanguageGate = require('../services/register-language-gate.service');
 // Import language detection for content generation
 const { detectRequestedLanguage, parseSubjectAndGrade } = require('../utils/language-detection');
 const path = require('path');
@@ -458,8 +460,9 @@ async function handleTextMessage(message, from, messageBody, user = null) {
   const currentLanguage = user ? await getUserLanguage(user.id) : 'en';
   logToFile('Current user language preference', { language: currentLanguage, userId: user?.id });
 
-  // Check for explicit language switch command FIRST
-  const overrideLanguage = detectLanguageOverride(messageBody);
+  // Check for explicit language switch command FIRST ("speak in Urdu"). With
+  // auto-detection off, only /language changes the language.
+  const overrideLanguage = isAutoDetectEnabled() ? detectLanguageOverride(messageBody) : null;
   let responseLanguage = currentLanguage;
   let languageSwitched = false;
 
@@ -1206,16 +1209,16 @@ async function handleTextMessage(message, from, messageBody, user = null) {
   // If no explicit switch, detect language from content and use it for response
   const detectedLanguage = LanguageDetectorService.detectLanguage(messageBody);
 
-  // BUG FIX: Check if user has locked their language preference
-  // If language_locked = true, use their preferred_language instead of auto-detection
-  // This prevents auto-detection from overriding explicit user choice via /language command
-  if (user && user.language_locked === true) {
-    // Language is locked - use user's explicit preference
-    responseLanguage = user.preferred_language || currentLanguage;
+  // A locked language (chosen via /language), or a deployment with
+  // auto-detection switched off (RUMI_FEATURE_LANGUAGE_AUTODETECT=off), uses
+  // the teacher's chosen language instead of what the message looks like.
+  if (!mayAutoChangeLanguage(user)) {
+    responseLanguage = user?.preferred_language || currentLanguage;
 
     logToFile('Language preference is LOCKED - using user preference over auto-detection', {
+      autoDetectEnabled: isAutoDetectEnabled(),
       detectedLanguage: detectedLanguage,
-      userPreference: user.preferred_language,
+      userPreference: user?.preferred_language,
       using: responseLanguage
     });
   } else if (detectedLanguage && detectedLanguage !== currentLanguage) {
@@ -1501,53 +1504,12 @@ async function handleTextMessage(message, from, messageBody, user = null) {
       return;
     }
 
-    // Slack/Discord have a real modal-workaround registration form (see
-    // feature-registration.service.js#sendNameQuestion) that works fine on
-    // its own, with no need to have used a feature first — that gate below
-    // exists only for WhatsApp's plain-text fallback, where asking for a name
-    // out of nowhere reads as spam. Without this branch, a brand-new
-    // Slack/Discord user typing /register with zero feature usage fell
-    // through to that WhatsApp-flavored "try a feature first" guide message
-    // instead of ever seeing the actual registration form.
-    if (user?.id && (driverForIdentifier(from) === 'slack' || driverForIdentifier(from) === 'discord')) {
-      await FeatureRegistrationService.sendNameQuestion(user.id, from, responseLanguage, 'text');
-      return;
-    }
-
-    // Matrix has no form, but the same reasoning holds: the person opened a
-    // room with Rumi and asked to register, so the name question is not a
-    // cold message there. Ask it now, worded as the answer to their request.
-    if (user?.id && driverForIdentifier(from) === 'matrix') {
-      await FeatureRegistrationService.sendNameQuestion(user.id, from, responseLanguage, 'text', { variant: 'requested' });
-      return;
-    }
-
-    // Check if user has features but missed registration (recovery path)
-    // This handles users who used features but never got asked for name
+    // The teacher asked to register, so start now on every channel: ask for
+    // their language first unless they already chose one, then open the form
+    // (the WhatsApp Flow, or the Slack/Discord/Matrix equivalent) in it.
     if (user?.id) {
-      const featureCount = await FeatureRegistrationService.countUserFeatures(user.id);
-      logToFile('📝 Checking feature count for recovery registration', {
-        userId: user.id,
-        featureCount,
-        phoneNumber: from
-      });
-
-      if (featureCount > 0) {
-        // User has features but never got registered - trigger recovery registration
-        logToFile('📝 Triggering recovery registration for user with features', {
-          userId: user.id,
-          featureCount,
-          phoneNumber: from
-        });
-
-        await FeatureRegistrationService.sendNameQuestion(
-          user.id,
-          from,
-          responseLanguage,
-          'text'
-        );
-        return;
-      }
+      await RegisterLanguageGate.startRegister(user, from, responseLanguage);
+      return;
     }
 
     // New registration happens after first feature completion

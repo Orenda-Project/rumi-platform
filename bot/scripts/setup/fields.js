@@ -97,7 +97,7 @@ const OPTIONAL_EXTRAS = [
   {
     keys: ['SONIOX_API_KEY'],
     title: 'Understand voice notes',
-    why: 'Teachers talk more than they type. With this, Rumi transcribes voice notes in English, Urdu, Arabic and Spanish — and it is what reading assessments run on.',
+    why: 'Teachers talk more than they type. With this, Rumi transcribes voice notes in English, Urdu, Arabic and Spanish — and it is what reading assessments run on. The same key can also give Rumi its voice.',
     where: 'console.soniox.com',
     secret: true,
   },
@@ -107,6 +107,11 @@ const OPTIONAL_EXTRAS = [
     why: 'Rumi answers with a spoken message instead of text — useful for teachers who find reading on a phone slow.',
     where: 'elevenlabs.io → API Keys',
     secret: true,
+    // Shown while Soniox is Rumi's voice. Soniox does not speak Pashto, and the
+    // voice gateway falls back to this voice when Soniox fails
+    // (bot/shared/services/tts/languages.js, routing.js), so the key still has
+    // a use — but nobody needs it to get started.
+    whenSonioxSpeaks: 'Optional while Soniox speaks for Rumi. ElevenLabs then only voices Pashto, and steps in if Soniox is unavailable.',
   },
   {
     keys: ['GAMMA_API_KEY'],
@@ -123,6 +128,51 @@ const OPTIONAL_EXTRAS = [
     secret: true,
   },
 ];
+
+// ── Soniox as Rumi's voice ───────────────────────────────────────────────────
+
+/**
+ * The switch under the Soniox key: the same key that understands voice notes can
+ * also speak Rumi's replies. On by default for a fresh setup. Off keeps Rumi's
+ * voice on ElevenLabs, so it points to where the ElevenLabs key is set.
+ *
+ * It is stored as TTS_PROVIDER, the voice gateway's own switch
+ * (bot/shared/services/tts/routing.js): "soniox" or "legacy" (today's voices).
+ */
+const SONIOX_VOICE = {
+  key: 'TTS_PROVIDER',
+  on: 'soniox',
+  off: 'legacy',
+  // The ability whose card the switch sits in.
+  under: 'SONIOX_API_KEY',
+  label: "Also use Soniox for Rumi's voice",
+  hint: "One key for listening and speaking: Rumi's spoken replies come from Soniox. If Soniox can't speak a language, ElevenLabs or Uplift speaks it instead.",
+  offHint: 'Rumi will speak with ElevenLabs. Add its key so spoken replies keep working.',
+  fallback: {
+    key: 'ELEVENLABS_API_KEY',
+    label: 'ElevenLabs key',
+    where: 'elevenlabs.io → API Keys',
+    // The card that already asks for this key. The wizard and the console point
+    // to it rather than asking for the same key a second time; only the
+    // terminal setup, which has no cards, asks right under the switch.
+    card: OPTIONAL_EXTRAS.find((extra) => extra.keys[0] === 'ELEVENLABS_API_KEY').title,
+  },
+};
+
+/**
+ * Is Soniox Rumi's voice? What TTS_PROVIDER says when it is set. Before it is set
+ * the switch reads on for a fresh setup (the default), and off where a Soniox key
+ * was already saved without it — that deployment is speaking with today's voice,
+ * and the switch must not claim otherwise.
+ *
+ * @param {object} env
+ * @returns {boolean}
+ */
+function sonioxVoiceOn(env = {}) {
+  const value = String(env[SONIOX_VOICE.key] || '').trim().toLowerCase();
+  if (value) return value === SONIOX_VOICE.on;
+  return !String(env[SONIOX_VOICE.under] || '').trim();
+}
 
 // ── Slack (an additive messaging channel, not an "optional ability") ────────
 // Deliberately NOT in OPTIONAL_EXTRAS — unlike Soniox/Gamma/Azure,
@@ -176,6 +226,8 @@ module.exports = {
   META_REMAINING_STEPS,
   fieldsFor,
   OPTIONAL_EXTRAS,
+  SONIOX_VOICE,
+  sonioxVoiceOn,
   SLACK_BOT_SCOPES,
   SLACK_SLASH_COMMANDS,
   SLACK_APP_WALKTHROUGH_INTRO,

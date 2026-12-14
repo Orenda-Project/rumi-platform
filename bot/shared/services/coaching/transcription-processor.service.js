@@ -22,8 +22,9 @@ const CoachingSessionService = require('./coaching-session.service');
 const { uploadClassroomAudio, isR2Configured } = require('../../storage/r2');
 const { TEMP_DIR, LISTENING_ANIMATION_MEDIA_ID } = require('../../utils/constants');
 const { privateTempPath, removePrivateTemp } = require('../../utils/private-temp');
-const { getUserLanguage, setUserLanguage } = require('../../utils/language-cache');
+const { getUserLanguage, setUserLanguage, isLanguageLocked } = require('../../utils/language-cache');
 const { analyzeLanguage } = require('../../utils/language-detector');
+const { mayAutoChangeLanguage } = require('../../config/language-policy');
 const { getCoachingMessage } = require('../../config/coaching-messages');
 
 class TranscriptionProcessorService {
@@ -123,8 +124,11 @@ class TranscriptionProcessorService {
       );
 
       // An observation's lesson language says nothing about the coach's (or the
-      // teacher's) chosen language, so it never rewrites a preference.
-      if (!isObservation && languageAnalysis.shouldUpdate && languageAnalysis.newLanguage) {
+      // teacher's) chosen language, so it never rewrites a preference. Nor may
+      // a recording overwrite a language the teacher chose, or any language
+      // while auto-detection is switched off.
+      if (!isObservation && languageAnalysis.shouldUpdate && languageAnalysis.newLanguage
+          && mayAutoChangeLanguage({ language_locked: await isLanguageLocked(session.user_id) })) {
         const updateSuccess = await setUserLanguage(session.user_id, languageAnalysis.newLanguage);
 
         if (updateSuccess) {

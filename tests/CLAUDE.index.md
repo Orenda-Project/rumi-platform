@@ -13,29 +13,31 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 | `characterization/` | → (no door; 4 files: 2 test + 2 support) |
 | `coaching/` | Tests for coaching sessions, frameworks, hero reports and reflective debrief → `coaching/CLAUDE.md` |
 | `config/` | → (no door; 3 tests) |
-| `console/` | → (no door; 8 tests) |
+| `console/` | → (no door; 14 tests) |
 | `dashboard/` | Tests for the Express dashboard's CSP, HTML escaping, AMA routes and boot deps → `dashboard/CLAUDE.md` |
 | `database/` | → (no door; 2 tests) |
+| `db/` | Tests for the database layer: pg adapter parity, real schema, drivers, built-in DB → `db/CLAUDE.md` |
 | `edit-class/` | → (no door; 1 tests) |
 | `exam-checker/` | → (no door; 14 tests) |
 | `fixtures/` | → (no door; 13 files: 0 test + 13 support) |
 | `flow-id-validator/` | → (no door; 1 tests) |
 | `flow-response/` | → (no door; 2 tests) |
-| `gateway/` | → (no door; 10 tests) |
+| `gateway/` | → (no door; 11 tests) |
 | `homework/` | → (no door; 1 tests) |
-| `language/` | → (no door; 3 tests) |
+| `language/` | → (no door; 4 tests) |
 | `limits/` | → (no door; 7 tests) |
 | `menu/` | → (no door; 1 tests) |
 | `messaging/` | Tests for channel drivers and adapters: Baileys, Matrix, Slack, Discord, text flows → `messaging/CLAUDE.md` |
 | `nudges/` | → (no door; 9 tests) |
 | `observe/` | Tests for the /observe coach feature: capture, form, debrief, teacher report → `observe/CLAUDE.md` |
 | `pic-to-lp/` | → (no door; 11 tests) |
+| `pinokio/` | (no description yet) → `pinokio/CLAUDE.md` |
 | `portal/` | → (no door; 21 tests) |
 | `queue/` | → (no door; 7 tests) |
 | `quiz/` | Jest suites for the lesson quiz, class video quiz, figures and quiz PDFs → `quiz/CLAUDE.md` |
 | `reading/` | → (no door; 3 tests) |
 | `region/` | → (no door; 1 tests) |
-| `registration/` | → (no door; 9 tests) |
+| `registration/` | → (no door; 11 tests) |
 | `reports/` | → (no door; 7 tests) |
 | `routes/` | → (no door; 15 tests) |
 | `scripts/` | → (no door; 3 tests) |
@@ -47,6 +49,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 | `telemetry/` | → (no door; 2 tests) |
 | `testpaper/` | Tests for the /testpaper feature: conversation, generation, rendering, worker → `testpaper/CLAUDE.md` |
 | `textbook-lp-v2/` | → (no door; 5 tests) |
+| `tts/` | (no description yet) → `tts/CLAUDE.md` |
 | `unit/` | → (no door; 15 tests) |
 | `video/` | → (no door; 2 tests) |
 | `whatsapp/` | → (no door; 4 tests) |
@@ -63,4 +66,4 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 
 ## Related (all, generated)
 - skills: `qa-testing`?
-- docs: `AGENTS.md`? · `CLAUDE.md`? · `bot/console/views/CLAUDE.md`? · `bot/shared/services/cache/CLAUDE.md`? · `dashboard/CLAUDE.md`?
+- docs: `AGENTS.md`? · `CLAUDE.md`? · `bot/console/views/CLAUDE.md`? · `bot/shared/services/cache/CLAUDE.md`? · `dashboard/CLAUDE.md`? · `docs/superpowers/plans/2026-11-11-console-first-run-and-restart.md`? · `docs/superpowers/plans/2026-11-11-wizard-three-jacks-and-launch.md`?

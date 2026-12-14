@@ -1,7 +1,7 @@
 # console — Operator web console: setup, feature switches, pipeline and live activity
 Full index: `CLAUDE.index.md`
 
-<!-- kg:meta repo=rumi-platform dir=bot/console kg=17516a1d6ea9 gen=fef83a5fd784 overflow=12 rendered=2026-10-29 kg.py=1.1.0 -->
+<!-- kg:meta repo=rumi-platform dir=bot/console kg=7e22ba633e57 gen=2bd69b8bd843 overflow=26 rendered=2026-12-14 kg.py=1.1.0 -->
 
 ## Entry points
 - `index.js` — mountConsole(app) wires host guard, assets, pages and api routers at /console
@@ -15,17 +15,17 @@ Full index: `CLAUDE.index.md`
 | `assets/` | → (no door; 2 files) |
 | `routes/` | → (no door; 2 files) |
 | `views/` | EJS pages for the operator console screens → `views/CLAUDE.md` |
-| `env-catalog.js` | Groups the .env into labelled rows by joining setup-wizard copy with feature-availability; feeds the Setup page |
+| `env-catalog.js` | Groups the .env into labelled rows per DB_DRIVER and feature-availability, with cards for other databases; feeds Setup |
 | `features.js` | Builds the Features page data: configured vs switched-off vs effective state per feature |
-| `auth.js` | Decides console access: loopback token mode vs network password mode, host guard, bcrypt check, Redis session store |
-| … | 6 more → `CLAUDE.index.md` |
+| `restart.js` | (unmapped) |
+| … | 9 more → `CLAUDE.index.md` |
 
 ## Who reads this (generated)
 - `env-catalog.js` ← imported by `bot/console/routes/api.js:17:3983811d` · `bot/console/routes/pages.js:16:66a578cf`
-- `features.js` ← imported by `bot/console/routes/api.js:129:51a85b5e` · `bot/console/routes/pages.js:63:ef3851db`
-- `index.js` ← imported by `bot/whatsapp-bot.js:84:5945be51` · `bot/console/server.js:37:d5d102af`
-- `redaction.js` ← imported by `bot/console/env-catalog.js:33:20c75a3e` · `bot/console/routes/api.js:18:734b49d2`
-- … 6 more → `CLAUDE.index.md`
+- `features.js` ← imported by `bot/console/routes/api.js:144:51a85b5e` · `bot/console/routes/pages.js:72:3de1e96f`
+- `index.js` ← imported by `bot/whatsapp-bot.js:89:5945be51` · `bot/console/server.js:37:d5d102af`
+- `restart.js` ← imported by `bot/console/routes/api.js:19:ec78bead` · `bot/console/routes/pages.js:20:383ee18e`
+- … 9 more → `CLAUDE.index.md`
 
 ## Never (human)
 - Never send CORS headers: the per-process token's safety relies on it (bot/console/index.js:129, bot/console/auth.js:14)
@@ -34,9 +34,9 @@ Full index: `CLAUDE.index.md`
 <!-- read: map-read-platform-portals 2026-10-29 -->
 
 ## Tests (generated)
+- `tests/console/live-state.test.js` (env-catalog.js, features.js, live-state.js)
 - `tests/console/channel-cards.test.js` (env-catalog.js, features.js)
-- `tests/console/auth-gate.test.js` (auth.js)
-- … 2 more → `CLAUDE.index.md`
+- … 9 more → `CLAUDE.index.md`
 
 ## Related (generated)
-- docs: `bot/CLAUDE.md`? · `docs/console.md`?
+- docs: `bot/CLAUDE.md`? · `docs/console.md`? · `docs/superpowers/plans/2026-11-11-console-first-run-and-restart.md`? · `docs/superpowers/specs/2026-11-11-pinokio-onboarding-redesign.md`?

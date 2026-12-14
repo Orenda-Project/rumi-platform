@@ -1,7 +1,7 @@
 # bot — The WhatsApp bot service: web entry point, workers, services, setup CLI and tests
 Full index: `CLAUDE.index.md`
 
-<!-- kg:meta repo=rumi-platform dir=bot kg=df163ed856c1 gen=74d9bb2fd717 overflow=23 rendered=2026-10-29 kg.py=1.1.0 -->
+<!-- kg:meta repo=rumi-platform dir=bot kg=77db9486ef2c gen=fa23485ca111 overflow=23 rendered=2026-12-04 kg.py=1.1.0 -->
 
 ## Entry points
 - `whatsapp-bot.js` — Express web entry; mounts /webhook and routes every inbound message
@@ -35,5 +35,5 @@ Full index: `CLAUDE.index.md`
 
 ## Related (generated)
 - skills: `pinokio-launcher`? · `video-generation`? · `whatsapp-flows`?
-- docs: `CHANGELOG.md`? · `CLAUDE.md`? · `SECURITY.md`? · `SETUP.md`? · `TEST_READY.md`? · `bot/shared/services/CLAUDE.md`? (+15)
+- docs: `CHANGELOG.md`? · `CLAUDE.md`? · `README.md`? · `SECURITY.md`? · `TEST_READY.md`? · `bot/shared/services/CLAUDE.md`? (+15)
 - … 1 more → `CLAUDE.index.md`

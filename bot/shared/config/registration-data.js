@@ -71,10 +71,30 @@ const COUNTRY_CODES = [
 // Pre-built dropdown arrays in WhatsApp Flow {id, title} format
 // Sorted alphabetically by display name for UX
 
-const COUNTRIES_DROPDOWN = COUNTRY_CODES.map(code => ({
-  id: code,
-  title: COUNTRY_NAMES[code] || code
-})).sort((a, b) => a.title.localeCompare(b.title));
+const toCountryRow = (code) => ({ id: code, title: COUNTRY_NAMES[code] || code });
+
+/**
+ * The registration form's country dropdown.
+ *
+ * REGISTRATION_COUNTRIES (comma-separated ISO codes, e.g. "PK,IN") narrows it
+ * to those countries in the order given, so a deployment can offer only the
+ * countries it serves. Unset, or a list with no known codes, offers every
+ * country alphabetically, so a typo never leaves the form with no countries.
+ *
+ * @param {string|undefined} registrationCountries - The REGISTRATION_COUNTRIES value
+ * @returns {{id: string, title: string}[]}
+ */
+function buildCountriesDropdown(registrationCountries) {
+  const wanted = String(registrationCountries || '')
+    .split(',')
+    .map((code) => code.trim().toUpperCase())
+    .filter((code) => COUNTRY_CODES.includes(code));
+  const unique = [...new Set(wanted)];
+  if (unique.length > 0) return unique.map(toCountryRow);
+  return COUNTRY_CODES.map(toCountryRow).sort((a, b) => a.title.localeCompare(b.title));
+}
+
+const COUNTRIES_DROPDOWN = buildCountriesDropdown(process.env.REGISTRATION_COUNTRIES);
 
 const REGIONS_DROPDOWN = [
   // Pakistan
@@ -109,6 +129,24 @@ const REGIONS_DROPDOWN = [
   { id: 'in_west_bengal', title: 'West Bengal' },
   { id: 'in_jammu_kashmir', title: 'Jammu & Kashmir (India)' }
 ];
+
+// India's rows carry the 'in_' prefix; every other row is Pakistan's.
+const INDIA_REGION_PREFIX = 'in_';
+const REGIONS_BY_COUNTRY = {
+  PK: REGIONS_DROPDOWN.filter((r) => !r.id.startsWith(INDIA_REGION_PREFIX)),
+  IN: REGIONS_DROPDOWN.filter((r) => r.id.startsWith(INDIA_REGION_PREFIX)),
+};
+
+/**
+ * The state/region choices for a country, or [] when the country has none
+ * (those teachers skip the REGION_INFO screen).
+ *
+ * @param {string|undefined} countryCode - ISO code from the registration form
+ * @returns {{id: string, title: string}[]}
+ */
+function regionsForCountry(countryCode) {
+  return REGIONS_BY_COUNTRY[String(countryCode || '').toUpperCase()] || [];
+}
 
 const ORGANIZATIONS_DROPDOWN = [
   { id: 'fde', title: 'FDE' },
@@ -168,6 +206,8 @@ module.exports = {
   COUNTRY_NAMES,
   COUNTRIES_DROPDOWN,
   REGIONS_DROPDOWN,
+  buildCountriesDropdown,
+  regionsForCountry,
   ORGANIZATIONS_DROPDOWN,
   GRADES_DROPDOWN,
   SUBJECTS_DROPDOWN
