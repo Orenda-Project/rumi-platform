@@ -7,6 +7,10 @@
  * the voice table took the Latin text for English and the English voice read it.
  */
 
+jest.mock('jsonrepair', () => ({ jsonrepair: (s) => s }), { virtual: true });
+jest.mock('dotenv', () => ({ config: () => ({}) }), { virtual: true });
+jest.mock('../../bot/shared/utils/logger', () => ({ logToFile: jest.fn() }));
+
 const { resolveProfile } = require('../../bot/shared/services/coaching/reflective-questions/language-profiles');
 const { buildQuestionPrompt } = require('../../bot/shared/services/coaching/reflective-questions/question-prompt');
 const { validateQuestion, buildSafeFallback } = require('../../bot/shared/services/coaching/reflective-questions/guardrails');
