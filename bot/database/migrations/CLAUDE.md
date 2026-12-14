@@ -1,7 +1,7 @@
 # migrations — SQL migrations adding bot tables and columns, run manually against Supabase
 Full index: `CLAUDE.index.md`
 
-<!-- kg:meta repo=rumi-platform dir=bot/database/migrations kg=e75ddfc7f42d gen=386f0ff8a392 overflow=119 rendered=2026-12-14 kg.py=1.1.0 -->
+<!-- kg:meta repo=rumi-platform dir=bot/database/migrations kg=e75ddfc7f42d gen=dc1764be40a6 overflow=119 rendered=2026-12-14 kg.py=1.1.0 -->
 
 ## Entry points
 - `003_classroom_coaching.sql` — coaching_sessions plus the job-queue functions the workers call
@@ -19,7 +19,7 @@ Full index: `CLAUDE.index.md`
 | … | 28 more → `CLAUDE.index.md` |
 
 ## Who reads this (generated)
-- table `users` (written by `002_add_registration_fields.sql` (+4)) ← read by `bot/scripts/attendance/link-school.js:50:a67cfd10`? · `bot/scripts/generate-coaching-excel.js:52:61dfd735`? (+56)
+- table `users` (written by `002_add_registration_fields.sql` (+4)) ← read by `bot/scripts/attendance/link-school.js:50:a67cfd10`? · `bot/scripts/generate-coaching-excel.js:52:61dfd735`? (+57)
 - column `coaching_sessions.id` (written by `003_classroom_coaching.sql`) ← read by `bot/scripts/generate-coaching-excel.js:25:094f71c7` · `bot/shared/handlers/image-message.handler.js:108:d4e5cc64` (+45)
 - column `coaching_sessions.status` (written by `003_classroom_coaching.sql`) ← read by `bot/scripts/generate-coaching-excel.js:37:48a3661d` · `bot/shared/handlers/image-message.handler.js:110:bba4595e` (+28)
 - … 100 more → `CLAUDE.index.md`

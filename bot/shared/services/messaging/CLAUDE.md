@@ -1,7 +1,7 @@
 # messaging — Channel drivers (Meta, Baileys, Slack, Discord, Matrix) and their inbound adapters
 Full index: `CLAUDE.index.md`
 
-<!-- kg:meta repo=rumi-platform dir=bot/shared/services/messaging kg=d7edd49d3d75 gen=d98e57334726 overflow=83 rendered=2026-12-14 kg.py=1.1.0 -->
+<!-- kg:meta repo=rumi-platform dir=bot/shared/services/messaging kg=2237d9ec14ec gen=e4289926b6e9 overflow=84 rendered=2026-12-14 kg.py=1.1.0 -->
 
 ## Entry points
 - `index.js` — driver router behind whatsapp.service; picks driver by identifier prefix
@@ -17,8 +17,8 @@ Full index: `CLAUDE.index.md`
 | … | 28 more → `CLAUDE.index.md` |
 
 ## Who reads this (generated)
-- `channel-registry.js` ← imported by `bot/scripts/setup/doctor.js:41:90458071` · `bot/scripts/setup/graduate.js:45:218140d6` (+20)
-- `matrix-outbound-relay.js` ← imported by `bot/whatsapp-bot.js:1991:40b0ef8b` · `bot/workers/sqs-worker.js:43:a34259b4` (+5)
+- `channel-registry.js` ← imported by `bot/scripts/setup/doctor.js:41:90458071` · `bot/scripts/setup/graduate.js:45:218140d6` (+21)
+- `matrix-outbound-relay.js` ← imported by `bot/whatsapp-bot.js:2001:40b0ef8b` · `bot/workers/sqs-worker.js:43:a34259b4` (+5)
 - … 43 more → `CLAUDE.index.md`
 
 ## Never (human)
@@ -29,7 +29,7 @@ Full index: `CLAUDE.index.md`
 ## Tests (generated)
 - `tests/messaging/channel-driver-parity.test.js` (baileys-channel.service.js, channel-registry.js, discord-channel.service.js, matrix-channel.service.js, meta-channel.service.js, none-channel.service.js, slack-channel.service.js)
 - `tests/messaging/matrix-channel-service.test.js` (matrix-channel.service.js, matrix-outbound-relay.js, pending-options.js, text-flow.js)
-- … 42 more → `CLAUDE.index.md`
+- … 43 more → `CLAUDE.index.md`
 
 ## Related (generated)
 - skills: `setup`?
