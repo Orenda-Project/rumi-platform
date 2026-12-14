@@ -1,7 +1,7 @@
 # dashboard — Operator dashboard (Express + EJS) and teacher-portal API, one deployable
 Full index: `CLAUDE.index.md`
 
-<!-- kg:meta repo=rumi-platform dir=dashboard kg=d0f55343e1dd gen=f3590424ca51 overflow=23 rendered=2026-12-14 kg.py=1.1.0 -->
+<!-- kg:meta repo=rumi-platform dir=dashboard kg=d0f55343e1dd gen=e849b9603004 overflow=23 rendered=2026-12-14 kg.py=1.1.0 -->
 
 ## Entry points
 - `index.js` — Express app: sessions, login, CSP, every /observability route and the /api/portal mount
@@ -34,5 +34,5 @@ Full index: `CLAUDE.index.md`
 - `tests/jest.config.js`? (jest.config.js)
 
 ## Related (generated)
-- docs: `CHANGELOG.md`? · `CLAUDE.md`? · `README.md`? · `dashboard/lib/CLAUDE.md`? · `docs/android-app.md`? · `docs/architecture.md`? (+4)
+- docs: `CHANGELOG.md`? · `CLAUDE.md`? · `README.md`? · `dashboard/lib/CLAUDE.md`? · `docs/android-app.md`? · `docs/architecture.md`? (+5)
 - service: `railway.toml`

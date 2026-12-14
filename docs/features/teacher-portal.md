@@ -84,6 +84,23 @@ The portal is optional. With `PORTAL_URL` unset, no message carries a portal lin
 | `REDIS_URL` | dashboard | Optional. Shares the sign-in limit counts across workers and replicas |
 | `OBSERVE_ENABLED=true` | bot **and** dashboard | The bot's decides whether a coach's invite mentions Observations; the dashboard's shows them the view (see [Observe](observe.md)). Set it on both |
 
+   **On Railway**, run the portal as its own service from the same repository and branch as the bot, with
+   these settings (the root directory is the repository root, because the build reads both `portal/` and
+   `dashboard/`):
+
+   | Setting | Value |
+   |---|---|
+   | Root directory | `/` |
+   | Build command | `cd portal && npm ci && npm run build && rm -rf ../dashboard/portal-frontend/dist && cp -R dist ../dashboard/portal-frontend/dist && cd ../dashboard && npm ci --omit=dev` |
+   | Start command | `cd dashboard && node entrypoint.js` |
+   | Health check | `/health` |
+
+   Give it a public domain, then set on it `DB_DRIVER` and `DATABASE_URL` as the bot has them (a reference such
+   as `${{Postgres.DATABASE_URL}}`), `REDIS_URL`, `SESSION_SECRET`, `INTERNAL_API_KEY`, `MAIN_BOT_URL` (the bot's
+   public address), `PORTAL_URL` (its own address), `PORTAL_CLIENT_IP_HEADER=x-real-ip`, and `PORT` matching the
+   domain's port. On the bot **and** its worker, set `PORTAL_URL` and the same `INTERNAL_API_KEY`, then redeploy
+   them.
+
 4. **Coaches** on the observe roster can be sent their invite from the roster, on whichever channel they use:
 
 ```bash
