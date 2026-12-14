@@ -1,7 +1,7 @@
 # console — Operator web console: setup, feature switches, pipeline and live activity
 Full index: `CLAUDE.index.md`
 
-<!-- kg:meta repo=rumi-platform dir=bot/console kg=7e22ba633e57 gen=2bd69b8bd843 overflow=26 rendered=2026-12-14 kg.py=1.1.0 -->
+<!-- kg:meta repo=rumi-platform dir=bot/console kg=2cc1e925e9bc gen=ca1cf028a1f3 overflow=26 rendered=2026-12-14 kg.py=1.1.0 -->
 
 ## Entry points
 - `index.js` — mountConsole(app) wires host guard, assets, pages and api routers at /console
@@ -23,7 +23,7 @@ Full index: `CLAUDE.index.md`
 ## Who reads this (generated)
 - `env-catalog.js` ← imported by `bot/console/routes/api.js:17:3983811d` · `bot/console/routes/pages.js:16:66a578cf`
 - `features.js` ← imported by `bot/console/routes/api.js:144:51a85b5e` · `bot/console/routes/pages.js:72:3de1e96f`
-- `index.js` ← imported by `bot/whatsapp-bot.js:89:5945be51` · `bot/console/server.js:37:d5d102af`
+- `index.js` ← imported by `bot/whatsapp-bot.js:90:5945be51` · `bot/console/server.js:37:d5d102af`
 - `restart.js` ← imported by `bot/console/routes/api.js:19:ec78bead` · `bot/console/routes/pages.js:20:383ee18e`
 - … 9 more → `CLAUDE.index.md`
 

@@ -1,7 +1,7 @@
 # gateway — Channel-agnostic webhook ingress: WhatsApp and Slack adapters, queue mode
 Full index: `CLAUDE.index.md`
 
-<!-- kg:meta repo=rumi-platform dir=bot/gateway kg=8b2000159e7a gen=557ca12acc2e overflow=10 rendered=2026-12-14 kg.py=1.1.0 -->
+<!-- kg:meta repo=rumi-platform dir=bot/gateway kg=f93bcb6ffd78 gen=4432260f92b9 overflow=10 rendered=2026-12-14 kg.py=1.1.0 -->
 
 ## Entry points
 - `index.js` — exports setupGateway plus createWhatsAppRouter/createSlackRouter; whatsapp-bot.js mounts the routers directly
@@ -21,9 +21,9 @@ Full index: `CLAUDE.index.md`
 
 ## Who reads this (generated)
 - `ingress-dispatcher.js` ← imported by `bot/gateway/server.js:33:9ee24ba1` · `bot/gateway/webhook.routes.js:19:9ee24ba1`
-- `webhook.routes.js` ← imported by `bot/whatsapp-bot.js:48:0545e109` · `bot/gateway/server.js:32:6be687c9`
+- `webhook.routes.js` ← imported by `bot/whatsapp-bot.js:49:0545e109` · `bot/gateway/server.js:32:6be687c9`
 - `envelope.js` ← imported by `bot/gateway/webhook.routes.js:20:57e55739`
-- `index.js` ← imported by `bot/whatsapp-bot.js:47:e3a1735e`
+- `index.js` ← imported by `bot/whatsapp-bot.js:48:e3a1735e`
 - … 8 more → `CLAUDE.index.md`
 
 ## Never (human)
