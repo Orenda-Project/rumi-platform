@@ -627,7 +627,7 @@ async function sendInteractiveMessage(to, listData) {
 // whatsapp-bot.js's `listId.startsWith('lang_')` branch dispatches on, and
 // rememberMenu() below stores them so a numeric reply resolves to the same id
 // Meta's native list picker would have sent.
-const DEFAULT_PICKER_CODES = ['en', 'ur', 'pa-PK', 'sd-PK', 'ps-PK', 'bal-PK', 'ta-LK', 'ar', 'es'];
+const { pickerDefaultCodes } = require('../../config/supported-languages');
 
 /**
  * Resolves which language codes to offer, from `config/supported-languages.js`
@@ -647,7 +647,7 @@ async function resolveLanguageOptions(region = null) {
   // eslint-disable-next-line global-require -- lazy, matching this file's convention
   const { LANGUAGES, SUPPORTED_LANGUAGES } = require('../../config/supported-languages');
 
-  let codes = DEFAULT_PICKER_CODES;
+  let codes = pickerDefaultCodes();
   try {
     // eslint-disable-next-line global-require -- lazy: avoids a DB-backed service on module load
     const RegionFeaturesService = require('../region-features.service');

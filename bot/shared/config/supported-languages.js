@@ -105,7 +105,30 @@ function isRTL(code) {
   return RTL_LANGUAGES.includes(code);
 }
 
+// The language list offered before a teacher's country is known (first
+// contact, /register, /language for a teacher with no region). Historically
+// the Pakistan set; a deployment names its own with LANGUAGE_PICKER_DEFAULT.
+const BUILT_IN_PICKER_CODES = ['en', 'ur', 'pa-PK', 'sd-PK', 'ps-PK', 'bal-PK', 'ta-LK', 'ar', 'es'];
+
+/**
+ * The language picker's default list: LANGUAGE_PICKER_DEFAULT (comma-separated
+ * supported codes, in display order) when set, else the built-in list.
+ * Unknown codes are dropped; a list left empty falls back to the built-in one.
+ *
+ * @param {NodeJS.ProcessEnv} [env]
+ * @returns {string[]}
+ */
+function pickerDefaultCodes(env = process.env) {
+  const wanted = String(env.LANGUAGE_PICKER_DEFAULT || '')
+    .split(',')
+    .map((code) => code.trim())
+    .filter(isSupported);
+  const unique = [...new Set(wanted)];
+  return unique.length > 0 ? unique : [...BUILT_IN_PICKER_CODES];
+}
+
 module.exports = {
+  pickerDefaultCodes,
   LANGUAGES,
   SUPPORTED_LANGUAGES,
   DEFAULT_LANGUAGE,

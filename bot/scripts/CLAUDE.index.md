@@ -53,7 +53,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 - table `leader_schools` (written by `observe-roster.js`) ← read by `bot/shared/services/observe/observe-roster.service.js:23:bdb5dbab`? · `dashboard/services/coach-observations.service.js:213:bdb5dbab`?
 - table `schools` (written by `observe-roster.js`) ← read by `bot/shared/services/staff-attendance.service.js:56:e695fd4a`? · `bot/scripts/attendance/link-school.js:77:3c40a8fa`?
 - table `user_channels` (written by `observe-roster.js`) ← read by `bot/shared/database/bot-helpers.js:144:15394c4a`? · `bot/shared/services/messaging/user-identity.js:66:15394c4a`? · `bot/shared/services/nudges/address.js:86:530f5db2`? · `bot/shared/services/nudges/re-engage.kind.js:105:d651fb98`? (+2: `python3 kg/kg.py who-reads user_channels`)
-- table `users` (written by `observe-roster.js`) ← read by `bot/shared/database/bot-helpers.js:17:61dfd735`? · `bot/shared/database/queries.js:13:61dfd735`? · `bot/shared/handlers/flow-response.handler.js:635:61dfd735`? · `bot/shared/handlers/observe-command.handler.js:29:22230482`? (+53: `python3 kg/kg.py who-reads users`)
+- table `users` (written by `observe-roster.js`) ← read by `bot/shared/database/bot-helpers.js:17:61dfd735`? · `bot/shared/database/queries.js:13:61dfd735`? · `bot/shared/handlers/flow-response.handler.js:635:61dfd735`? · `bot/shared/handlers/observe-command.handler.js:29:22230482`? (+54: `python3 kg/kg.py who-reads users`)
 - env `APP_URL` read at `bot/scripts/register-attendance-flows.js:39:4b8816ad`
 - env `AWS_ACCESS_KEY_ID` read at `bot/scripts/requeue-lesson-plan.js:19:b1d05116`
 - env `AWS_REGION` read at `bot/scripts/requeue-lesson-plan.js:18:2c79605f`

@@ -547,6 +547,16 @@ async function handleWebhookPost(req, res) {
         if (await handleObserveInteractive(user, from, buttonId)) return;
       }
 
+      // Home-screen buttons (home_lesson_plan / home_coaching / home_more), sent
+      // after registration and after a finished feature (onboarding.service.js).
+      if (buttonId.startsWith('home_')) {
+        const Onboarding = require('./shared/services/onboarding.service');
+        if (await Onboarding.handleHomeButton(user, from, buttonId)) {
+          ack();
+          return;
+        }
+      }
+
       // Classroom-photo question (photo_yes_/photo_no_/photo_more_/photo_done_):
       // "No"/"Done" move the coaching session on to the lesson-plan step.
       const { handleCoachingFlowButton } = require('./shared/services/coaching/coaching-flow-buttons');

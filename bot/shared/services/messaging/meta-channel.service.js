@@ -1337,7 +1337,7 @@ class WhatsAppService {
       // Single-deployment/per-user-region: India users see Indian languages,
       // everyone else sees the default set. WhatsApp interactive lists allow at
       // most 10 rows total; we reserve one for Auto-detect, so cap codes at 9.
-      const DEFAULT_PICKER_CODES = ['en', 'ur', 'pa-PK', 'sd-PK', 'ps-PK', 'bal-PK', 'ta-LK', 'ar', 'es'];
+      const DEFAULT_PICKER_CODES = require('../../config/supported-languages').pickerDefaultCodes();
       let codes = DEFAULT_PICKER_CODES;
       try {
         const RegionFeaturesService = require('../region-features.service');

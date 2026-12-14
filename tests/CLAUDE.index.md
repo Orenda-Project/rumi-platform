@@ -24,12 +24,13 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 | `flow-response/` | → (no door; 2 tests) |
 | `gateway/` | → (no door; 11 tests) |
 | `homework/` | → (no door; 1 tests) |
-| `language/` | → (no door; 5 tests) |
+| `language/` | → (no door; 6 tests) |
 | `limits/` | → (no door; 8 tests) |
 | `menu/` | → (no door; 1 tests) |
 | `messaging/` | Tests for channel drivers and adapters: Baileys, Matrix, Slack, Discord, text flows → `messaging/CLAUDE.md` |
 | `nudges/` | → (no door; 9 tests) |
 | `observe/` | Tests for the /observe coach feature: capture, form, debrief, teacher report → `observe/CLAUDE.md` |
+| `onboarding/` | → (no door; 2 tests) |
 | `pic-to-lp/` | → (no door; 11 tests) |
 | `pinokio/` | (no description yet) → `pinokio/CLAUDE.md` |
 | `portal/` | → (no door; 21 tests) |
