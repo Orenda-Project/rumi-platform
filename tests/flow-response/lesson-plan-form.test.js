@@ -101,6 +101,13 @@ describe('lesson-plan form data', () => {
     expect(data.grades.find((g) => g.id === 'grade_4').title).toBe('हि Grade 4');
   });
 
+  it('names the topic field so it cannot translate to the same word as the subject', async () => {
+    const { LessonPlanForm } = loadForm();
+    const data = await LessonPlanForm.formData(TEACHER);
+    expect(data.topic_label).toBe('Lesson topic');
+    expect(data.topic_label).not.toBe(data.subject_label);
+  });
+
   it('shows the field labels, hints and button in the teacher\'s language, within WhatsApp\'s limits', async () => {
     const { LessonPlanForm } = loadForm({ translate: (labels) => labels.map((l) => `हि ${l}`) });
     const data = await LessonPlanForm.formData(TEACHER);

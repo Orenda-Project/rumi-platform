@@ -28,9 +28,10 @@ const TEXT_MAX = 80; // heading limit; the intro is kept short too
 
 const HEADING = 'Plan a lesson';
 // Field labels, hints and the button; WhatsApp caps a field label at 20
-// characters, a hint at 80 and the button at 35.
+// characters, a hint at 80 and the button at 35. "Lesson topic", not "Topic":
+// Hindi renders both Subject and Topic as विषय, leaving two identical labels.
 const LABELS = Object.freeze({
-  subject_label: 'Subject', grade_label: 'Grade', topic_label: 'Topic', details_label: 'Anything else',
+  subject_label: 'Subject', grade_label: 'Class', topic_label: 'Lesson topic', details_label: 'Anything else',
 });
 const HINTS = Object.freeze({
   topic_hint: 'For example: Fractions', details_hint: 'A learning goal, class size or materials',
