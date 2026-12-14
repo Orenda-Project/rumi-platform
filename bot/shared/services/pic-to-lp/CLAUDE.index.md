@@ -34,9 +34,9 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 - `kieai-prompt-builder.service.js` ← imported by `bot/workers/pic-lp-kieai.worker.js:36:071389bd`
 - `lp-handoff.service.js` ← imported by `bot/shared/routes/pic-lp-endpoint.js:18:121e5168`
 - `metadata-extractor.service.js` ← imported by `bot/shared/services/pic-to-lp/completion-handler.service.js:14:d7e2afcc`
-- `page-collector.service.js` ← imported by `bot/shared/handlers/image-message.handler.js:554:12dfb59f` · `bot/whatsapp-bot.js:875:d13dbcfe`
+- `page-collector.service.js` ← imported by `bot/shared/handlers/image-message.handler.js:554:12dfb59f` · `bot/whatsapp-bot.js:876:d13dbcfe`
 - `pic-lp-latency.service.js` ← imported by `bot/shared/services/pic-to-lp/kieai-handoff.service.js:16:3f075136`
-- `pic-lp-session.service.js` ← imported by `bot/shared/handlers/image-message.handler.js:553:8f98083e` · `bot/shared/routes/pic-lp-endpoint.js:17:8f98083e` · `bot/whatsapp-bot.js:876:865741f7` · `bot/workers/pic-lp-kieai.worker.js:34:086d2a2d` (+4: `python3 kg/kg.py who-reads pic-lp-session.service.js`)
+- `pic-lp-session.service.js` ← imported by `bot/shared/handlers/image-message.handler.js:553:8f98083e` · `bot/shared/routes/pic-lp-endpoint.js:17:8f98083e` · `bot/whatsapp-bot.js:877:865741f7` · `bot/workers/pic-lp-kieai.worker.js:34:086d2a2d` (+4: `python3 kg/kg.py who-reads pic-lp-session.service.js`)
 - `pic-lp-wait-message.service.js` ← imported by `bot/shared/services/pic-to-lp/kieai-handoff.service.js:17:0c4ba662`
 - env `COACHING_WHATSAPP_NUMBER` read at `bot/shared/services/pic-to-lp/kieai-prompt-builder.service.js:287:8ec80e8c`
 - env `GAMMA_API_KEY` read at `bot/shared/services/pic-to-lp/flow-options.js:68:1d8b26ad` · `bot/shared/services/pic-to-lp/lp-handoff.service.js:64:887ffd98`

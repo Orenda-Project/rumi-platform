@@ -16,9 +16,9 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 
 ## Who reads this (all, generated)
 - `envelope.js` ← imported by `bot/gateway/webhook.routes.js:20:57e55739`
-- `index.js` ← imported by `bot/whatsapp-bot.js:47:e3a1735e`
+- `index.js` ← imported by `bot/whatsapp-bot.js:48:e3a1735e`
 - `ingress-dispatcher.js` ← imported by `bot/gateway/server.js:33:9ee24ba1` · `bot/gateway/webhook.routes.js:19:9ee24ba1`
-- `webhook.routes.js` ← imported by `bot/whatsapp-bot.js:48:0545e109` · `bot/gateway/server.js:32:6be687c9`
+- `webhook.routes.js` ← imported by `bot/whatsapp-bot.js:49:0545e109` · `bot/gateway/server.js:32:6be687c9`
 - env `APP_SECRET` read at `bot/gateway/index.js:144:be48d63f`
 - env `GATEWAY_CORS_ORIGIN` read at `bot/gateway/server.js:28:17c840e6`
 - env `GATEWAY_PORT` read at `bot/gateway/server.js:26:c0a1238e`

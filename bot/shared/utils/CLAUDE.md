@@ -1,7 +1,7 @@
 # utils — Small shared helpers: logging, language, phone, rendering, locks
 Full index: `CLAUDE.index.md`
 
-<!-- kg:meta repo=rumi-platform dir=bot/shared/utils kg=72587ec69af9 gen=84d35f06b1b0 overflow=142 rendered=2026-12-14 kg.py=1.1.0 -->
+<!-- kg:meta repo=rumi-platform dir=bot/shared/utils kg=6c8428babd66 gen=9ffca6b0575b overflow=143 rendered=2026-12-14 kg.py=1.1.0 -->
 
 ## Entry points
 - `logger.js` — logToFile used across the bot
@@ -21,11 +21,11 @@ Full index: `CLAUDE.index.md`
 | … | 25 more → `CLAUDE.index.md` |
 
 ## Who reads this (generated)
-- `logger.js` ← imported by `bot/gateway/adapters/slack.js:21:fb807dd5` · `bot/gateway/adapters/whatsapp.js:24:fb807dd5` (+279)
+- `logger.js` ← imported by `bot/gateway/adapters/slack.js:21:fb807dd5` · `bot/gateway/adapters/whatsapp.js:24:fb807dd5` (+280)
 - `structured-logger.js` ← imported by `bot/console/routes/api.js:120:0b8a1e8e` · `bot/gateway/adapters/whatsapp.js:25:dc0b40e1` (+56)
-- table `users` (written by `language-cache.js`) ← read by `bot/scripts/attendance/link-school.js:50:a67cfd10`? · `bot/scripts/generate-coaching-excel.js:52:61dfd735`? (+54)
+- table `users` (written by `language-cache.js`) ← read by `bot/scripts/attendance/link-school.js:50:a67cfd10`? · `bot/scripts/generate-coaching-excel.js:52:61dfd735`? (+55)
 - `constants.js` ← imported by `bot/console/pipeline-map.js:148:47d4b067` · `bot/gateway/adapters/whatsapp.js:23:b4e4b38e` (+46)
-- … 91 more → `CLAUDE.index.md`
+- … 92 more → `CLAUDE.index.md`
 
 ## Never (human)
 - SDK clients must always be created lazily so a missing optional key cannot crash boot (bot/shared/utils/lazy-client.js:7)

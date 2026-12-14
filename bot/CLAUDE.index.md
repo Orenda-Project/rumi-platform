@@ -43,10 +43,10 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 - table `broadcast_messages` (written by `whatsapp-bot.js`) ← read by `dashboard/database/queries.js:1850:5e6ab800`?
 - table `coaching_sessions` (written by `whatsapp-bot.js`) ← read by `dashboard/database/queries.js:732:5911672a`? · `dashboard/index.js:1518:5911672a`? · `dashboard/routes/portal.routes.js:735:5911672a`? · `dashboard/services/coach-observations.service.js:134:5911672a`? (+49: `python3 kg/kg.py who-reads coaching_sessions`)
 - table `reading_assessments` (written by `whatsapp-bot.js`) ← read by `dashboard/database/queries.js:748:4337985e`? · `dashboard/routes/portal.routes.js:1458:4337985e`? · `bot/shared/handlers/text-message.handler.js:1080:4337985e`? · `bot/shared/handlers/voice-message.handler.js:266:4337985e`? (+10: `python3 kg/kg.py who-reads reading_assessments`)
-- env `CONSOLE_BIND` read at `bot/whatsapp-bot.js:90:9c32309b`
-- env `GATEWAY_QUEUE_MODE` read at `bot/whatsapp-bot.js:291:04305bc4`
-- env `NODE_ENV` read at `bot/whatsapp-bot.js:1922:3d55fed5`
-- env `PORT` read at `bot/whatsapp-bot.js:90:9c32309b`
+- env `CONSOLE_BIND` read at `bot/whatsapp-bot.js:91:9c32309b`
+- env `GATEWAY_QUEUE_MODE` read at `bot/whatsapp-bot.js:292:04305bc4`
+- env `NODE_ENV` read at `bot/whatsapp-bot.js:1924:3d55fed5`
+- env `PORT` read at `bot/whatsapp-bot.js:91:9c32309b`
 
 ## Tests (all, generated)
 - `jest.config.js` ← `tests/jest.config.js`?

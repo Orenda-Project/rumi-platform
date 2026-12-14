@@ -33,6 +33,7 @@ const {
 } = require('../../config/feature-availability');
 const { logToFile } = require('../../utils/logger');
 const ModelBudget = require('../limits/model-budget');
+const OutboundLanguage = require('./outbound-language-guard');
 
 async function mutedSend() {
   return false;
@@ -90,12 +91,24 @@ module.exports = new Proxy(whatsappDriver, {
     if (typeof original === 'function' && typeof prop === 'string' && prop.startsWith('send') && ModelBudget.isMuted()) {
       return mutedSend;
     }
-    if (typeof original !== 'function' || (Object.keys(additiveDrivers).length === 0 && pausedChannelNames.length === 0)) {
+    const routes = typeof original === 'function'
+      && (Object.keys(additiveDrivers).length > 0 || pausedChannelNames.length > 0);
+    // A test double installed on the driver (jest.spyOn(WhatsAppService, ...))
+    // is handed back as itself, as before the guard, so the spy stays usable.
+    const guarded = typeof original === 'function' && OutboundLanguage.GUARDED_METHODS.includes(prop)
+      && original._isMockFunction !== true;
+    if (!routes && !guarded) {
       return original;
     }
-    return function routed(to, ...args) {
-      const driverName = driverForIdentifier(to);
-      if (!driverName) return original.apply(this === receiver ? target : this, [to, ...args]);
+    // Calls made through this proxy run on the real driver, so a driver's own
+    // internal calls (this.sendImage from sendImageFromUrl) skip the proxy.
+    const ownThis = (self) => (self === receiver ? target : self);
+
+    // Picks the driver call for a recipient. Throws synchronously for a channel
+    // that is not running, exactly as before the language guard existed.
+    function sendFor(self, to) {
+      const driverName = routes ? driverForIdentifier(to) : null;
+      if (!driverName) return (args) => original.apply(ownThis(self), args);
 
       // A prefixed identifier never falls through to WhatsApp, even when its
       // channel is not running: a queued report for a Matrix teacher whose
@@ -108,7 +121,18 @@ module.exports = new Proxy(whatsappDriver, {
       if (typeof driver[prop] !== 'function') {
         throw new Error(`Channel driver "${driverName}" has no method "${String(prop)}" (identifier: ${to})`);
       }
-      return driver[prop](to, ...args);
+      return (args) => driver[prop](...args);
+    }
+
+    if (!guarded) {
+      return function routed(...args) { return sendFor(this, args[0])(args); };
+    }
+    // A teacher who chose a language never reads English: the text of this
+    // send is translated into theirs first when it reads as English
+    // (outbound-language-guard.js). Never blocks or fails the send.
+    return function languageGuarded(...args) {
+      const send = sendFor(this, args[0]);
+      return OutboundLanguage.guardSendArgs(prop, args).then(send);
     };
   },
 });

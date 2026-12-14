@@ -25,12 +25,12 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 - `attendance-flow.handler.js` ← imported by `bot/shared/routes/attendance-marking-endpoint.js:23:3587ca60` · `bot/shared/handlers/flow-response.handler.js:51:3a1c2f8f`
 - `edit-class-trigger.js` ← imported by `bot/shared/handlers/text-message.handler.js:94:b14a7b6b`
 - `exam-checker.handler.js` ← imported by `bot/whatsapp-bot.js:26:ca546162` · `bot/shared/handlers/flow-response.handler.js:131:f343c294` · `bot/shared/handlers/image-message.handler.js:217:f343c294` · `bot/shared/handlers/text-message.handler.js:357:f343c294`
-- `flow-response.handler.js` ← imported by `bot/whatsapp-bot.js:1215:edad08fd`
+- `flow-response.handler.js` ← imported by `bot/whatsapp-bot.js:1216:edad08fd`
 - `homework-trigger.js` ← imported by `bot/shared/handlers/text-message.handler.js:93:ae25a601`
 - `image-message.handler.js` ← imported by `bot/whatsapp-bot.js:25:628aef62`
 - `lesson-plan-v2.handler.js` ← imported by `bot/shared/handlers/text-message.handler.js:20:d0e3c8d0`
 - `observe-command.handler.js` ← imported by `bot/shared/handlers/text-message.handler.js:659:a40b06df`
-- `observe-interactive.handler.js` ← imported by `bot/whatsapp-bot.js:545:3b7db69d`
+- `observe-interactive.handler.js` ← imported by `bot/whatsapp-bot.js:546:3b7db69d`
 - `portal-command.handler.js` ← imported by `bot/shared/handlers/text-message.handler.js:15:625e6e99`
 - `testpaper-trigger.js` ← imported by `bot/whatsapp-bot.js:27:f7170961` · `bot/shared/handlers/text-message.handler.js:95:6393201a`
 - `text-message.handler.js` ← imported by `bot/whatsapp-bot.js:23:9dea7e4b`
@@ -59,7 +59,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 - table `chat_sessions` (written by `text-message.handler.js`, `voice-message.handler.js`) ← read by `bot/shared/database/bot-helpers.js:274:7254e10d`? · `bot/shared/services/observe/observe-audio-router.js:78:a438adbf`? · `bot/shared/services/quiz/quiz-delivery.service.js:441:7254e10d`? · `dashboard/database/queries.js:709:7254e10d`? (+4: `python3 kg/kg.py who-reads chat_sessions`)
 - table `coaching_sessions` (written by `image-message.handler.js`, `text-message.handler.js`) ← read by `bot/scripts/generate-coaching-excel.js:23:5911672a`? · `bot/shared/routes/observe-form-endpoint.js:126:5911672a`? · `bot/shared/services/coaching-orchestrator.service.js:223:5911672a`? · `bot/shared/services/coaching/analysis-processor.service.js:34:5911672a`? (+50: `python3 kg/kg.py who-reads coaching_sessions`)
 - table `reading_assessments` (written by `text-message.handler.js`, `voice-message.handler.js`) ← read by `bot/shared/routes/reading-assessment-endpoint.js:161:4337985e`? · `bot/shared/services/context.service.js:165:4337985e`? · `bot/shared/services/feature-linker.service.js:357:4337985e`? · `bot/shared/services/feature-registration.service.js:237:4337985e`? (+11: `python3 kg/kg.py who-reads reading_assessments`)
-- table `users` (written by `flow-response.handler.js`, `observe-command.handler.js`) ← read by `bot/scripts/attendance/link-school.js:50:a67cfd10`? · `bot/scripts/generate-coaching-excel.js:52:61dfd735`? · `bot/scripts/observe-roster.js:80:355943ca`? · `bot/shared/database/bot-helpers.js:17:61dfd735`? (+53: `python3 kg/kg.py who-reads users`)
+- table `users` (written by `flow-response.handler.js`, `observe-command.handler.js`) ← read by `bot/scripts/attendance/link-school.js:50:a67cfd10`? · `bot/scripts/generate-coaching-excel.js:52:61dfd735`? · `bot/scripts/observe-roster.js:80:355943ca`? · `bot/shared/database/bot-helpers.js:17:61dfd735`? (+54: `python3 kg/kg.py who-reads users`)
 - env `ATTENDANCE_MARKING_FLOW_ID` read at `bot/shared/handlers/attendance-flow.handler.js:27:e080b7be` · `bot/shared/handlers/flow-response.handler.js:68:e080b7be`
 - env `ATTENDANCE_SETUP_FLOW_ID` read at `bot/shared/handlers/attendance-flow.handler.js:26:84baca7c` · `bot/shared/handlers/flow-response.handler.js:67:84baca7c`
 - env `EDIT_CLASS_FLOW_ID` read at `bot/shared/handlers/text-message.handler.js:1730:0199769b`

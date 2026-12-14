@@ -34,6 +34,7 @@ const { setUserLanguage, setLanguageLock } = require('./shared/utils/language-ca
 const { isAutoDetectEnabled } = require('./shared/config/language-policy');
 const { getUserLanguageRegion } = require('./shared/utils/region');
 const RegisterLanguageGate = require('./shared/services/register-language-gate.service');
+const OutboundLanguage = require('./shared/services/messaging/outbound-language-guard');
 
 // Import Database helpers
 const { getOrCreateUser, getOrCreateUserByChannel, trackChatStart } = require('./shared/database/bot-helpers');
@@ -1577,6 +1578,7 @@ async function handleWebhookPost(req, res) {
             const confirmMessage = confirmMessages[languageCode] || `✅ Language set to ${languageCode}.`;
             await WhatsAppService.sendMessage(from, confirmMessage);
             logToFile('✅ Language preference updated', { userId: user.id, languageCode, locked: true });
+            OutboundLanguage.forget(from); // the language guard uses the new language from the next send
 
             // If this choice answers /register's language question, open the form now.
             await RegisterLanguageGate.continueIfPending(user, from, languageCode);
