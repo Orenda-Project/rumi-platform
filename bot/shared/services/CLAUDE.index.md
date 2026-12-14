@@ -211,6 +211,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 - `attendance-generator.service.js` ← `bot/tests/services/attendance-generator.test.js` · `tests/attendance/class-register-generator.test.js`
 - `attendance-register.service.js` ← `tests/attendance/monthly-register.test.js`
 - `audio.service.js` ← `bot/tests/services/audio.service.test.js` · `tests/coaching/fidelity/diarization-contract.test.js` · `tests/coaching/fidelity/review-guards.test.js` · `tests/language/french-stt.test.js` · `tests/reading/audio-without-object-storage.test.js` · `tests/services/inbound-audio-temp-collision.test.js`
+- `coaching-orchestrator.service.js` ← `tests/coaching/coaching-skip-confirm-after-tap.test.js`
 - `content.service.js` ← `bot/tests/unit/lesson-plan-worker.test.js` · `tests/services/content-download-pdf.test.js` · `tests/services/gamma-status-not-logged.test.js`
 - `context.service.js` ← `tests/coaching/teacher-facing-reads-ignore-observations.test.js`
 - `demo-reset.service.js` ← `tests/onboarding/demo-reset.test.js`
