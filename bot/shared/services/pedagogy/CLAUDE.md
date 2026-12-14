@@ -1,6 +1,6 @@
 # pedagogy — Grade-band and cultural-context rules injected into lesson-plan prompts
 
-<!-- kg:meta repo=rumi-platform dir=bot/shared/services/pedagogy kg=24abb5809b5f gen=278d2a34707b overflow=0 rendered=2026-10-29 kg.py=1.1.0 -->
+<!-- kg:meta repo=rumi-platform dir=bot/shared/services/pedagogy kg=b38d0233c4bd gen=34afb19128a3 overflow=0 rendered=2026-12-14 kg.py=1.1.0 -->
 
 ## Entry points
 - `grade-calibration.service.js` — 15-axis grade band rubric rendered as a prompt block (renderCalibrationBlock)
@@ -24,6 +24,7 @@
 ## Tests (generated)
 - `tests/language/french-language.test.js` (lp-localization.service.js)
 - `tests/language/indian-languages.test.js` (lp-localization.service.js)
+- `tests/language/portuguese-language.test.js` (lp-localization.service.js)
 
 ## Related (generated)
 - docs: `bot/shared/services/CLAUDE.md`?

@@ -1,5 +1,5 @@
 /**
- * Continent-ish buckets over registration-data.js's 164-country COUNTRIES_DROPDOWN,
+ * Continent-ish buckets over registration-data.js's 198-country COUNTRIES_DROPDOWN,
  * for Discord's 2-step country picker (pick a region bucket, then pick a
  * country within it) — Discord's StringSelectMenuBuilder caps at 25 options
  * (Slack's static_select caps at 100, so this chunking has no Slack
@@ -24,7 +24,7 @@ const COUNTRY_REGION_BUCKETS = [
   {
     id: 'middle_east',
     title: 'Middle East',
-    countryCodes: ['AE', 'SA', 'QA', 'KW', 'BH', 'OM', 'TR', 'IQ', 'SY', 'JO', 'LB', 'PS', 'YE', 'IR', 'CY'],
+    countryCodes: ['AE', 'SA', 'QA', 'KW', 'BH', 'OM', 'TR', 'IQ', 'SY', 'JO', 'LB', 'PS', 'YE', 'IR', 'CY', 'IL'],
   },
   {
     id: 'europe',
@@ -47,7 +47,7 @@ const COUNTRY_REGION_BUCKETS = [
     title: 'East & Southeast Asia',
     countryCodes: [
       'MY', 'ID', 'TH', 'VN', 'PH', 'SG', 'MM', 'KH', 'LA', 'CN', 'JP', 'KR',
-      'TW', 'HK', 'MN', 'BN', 'TL',
+      'TW', 'HK', 'MN', 'BN', 'TL', 'KP',
     ],
   },
   {
@@ -58,22 +58,30 @@ const COUNTRY_REGION_BUCKETS = [
   {
     id: 'africa_north_west',
     title: 'Africa (North & West)',
-    countryCodes: ['EG', 'MA', 'TN', 'DZ', 'LY', 'SD', 'NG', 'GH', 'SN', 'CI', 'CM'],
+    countryCodes: [
+      'EG', 'MA', 'TN', 'DZ', 'LY', 'SD', 'NG', 'GH', 'SN', 'CI', 'CM',
+      'BJ', 'BF', 'CV', 'GM', 'GN', 'GW', 'LR', 'ML', 'MR', 'NE', 'SL', 'TG',
+    ],
   },
   {
     id: 'africa_east_south',
     title: 'Africa (East & South)',
     countryCodes: [
       'ZA', 'KE', 'ET', 'TZ', 'UG', 'RW', 'CD', 'AO', 'MZ', 'ZW', 'MW', 'ZM',
-      'BW', 'NA', 'MG', 'MU', 'SC',
+      'BW', 'NA', 'MG', 'MU', 'SC', 'KM', 'DJ', 'ER', 'SZ', 'LS', 'SO', 'SS',
     ],
+  },
+  {
+    id: 'africa_central',
+    title: 'Africa (Central)',
+    countryCodes: ['CF', 'CG', 'GA', 'GQ', 'ST', 'TD', 'BI'],
   },
   {
     id: 'americas_north',
     title: 'Americas (North & Central)',
     countryCodes: [
       'US', 'CA', 'MX', 'CR', 'PA', 'GT', 'HN', 'SV', 'NI', 'CU', 'DO', 'HT',
-      'JM', 'TT', 'BB', 'BS', 'BZ',
+      'JM', 'TT', 'BB', 'BS', 'BZ', 'AG', 'DM', 'GD', 'KN', 'LC', 'VC',
     ],
   },
   {

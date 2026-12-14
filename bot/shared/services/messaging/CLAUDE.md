@@ -1,7 +1,7 @@
 # messaging — Channel drivers (Meta, Baileys, Slack, Discord, Matrix) and their inbound adapters
 Full index: `CLAUDE.index.md`
 
-<!-- kg:meta repo=rumi-platform dir=bot/shared/services/messaging kg=b3185116a1d6 gen=8105aa0c1ef9 overflow=84 rendered=2026-12-14 kg.py=1.1.0 -->
+<!-- kg:meta repo=rumi-platform dir=bot/shared/services/messaging kg=d21aa8e303d7 gen=8105aa0c1ef9 overflow=84 rendered=2026-12-14 kg.py=1.1.0 -->
 
 ## Entry points
 - `index.js` — driver router behind whatsapp.service; picks driver by identifier prefix

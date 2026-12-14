@@ -109,6 +109,17 @@ const LANGUAGE_PROFILES = {
     avoid_hint: '',
     gender_hint: "French adjectives and past participles are gendered — use 'vous' with verbs and nouns, never one that needs the teacher's gender.",
   },
+  'pt-BR': {
+    language: 'Brazilian Portuguese',
+    script: 'Latin',
+    region: 'Brazil',
+    avoid_hint: " Use Brazilian forms ('você', 'ônibus', 'tela'), never European Portuguese ('tu fazes', 'autocarro', 'ecrã') or Spanish words.",
+    gender_hint:
+      "Portuguese is gendered (adjectives and participles agree: 'obrigado/obrigada', 'cansado/cansada') — address the teacher with 'você' and restructure around verbs or nouns so no adjective or participle refers to the teacher ('O que você notou?' not 'Você ficou satisfeito?'). Reflexive and emphatic forms are gendered too: never 'a si mesma/mesmo', 'sozinha/sozinho', 'você mesma/mesmo' — say 'o que você quer se perguntar' instead of 'perguntar a si mesma'.",
+    // Brazilian teachers don't code-switch to English, and the question is read aloud by a Brazilian voice.
+    subject_terms_rule:
+      'SUBJECT-MATTER TERMS IN PORTUGUESE — use the Portuguese terms the teacher used (fotossíntese, valor posicional, fração, substantivo próprio); never switch to English.',
+  },
 };
 
 // Region-tagged codes the teacher's language can carry ('ta-IN', 'hi-IN') use the base language's profile.

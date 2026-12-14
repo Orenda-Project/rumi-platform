@@ -1,7 +1,7 @@
 # supabase — Canonical schema (00), RLS (01), seed (02), verify script and migrations
 Full index: `CLAUDE.index.md`
 
-<!-- kg:meta repo=rumi-platform dir=infrastructure/supabase kg=7718c78c43e3 gen=1c55d05cf00e overflow=444 rendered=2026-12-14 kg.py=1.1.0 -->
+<!-- kg:meta repo=rumi-platform dir=infrastructure/supabase kg=180d02a151f8 gen=58fd223af580 overflow=444 rendered=2026-12-14 kg.py=1.1.0 -->
 
 ## Entry points
 - `00_complete-schema.sql` — idempotent full schema
@@ -19,9 +19,9 @@ Full index: `CLAUDE.index.md`
 | `verify-schema.sql` | Post-setup checks that expected tables exist (count >= 55) and each returns PASS/FAIL |
 
 ## Who reads this (generated)
-- column `users.id` (written by `00_complete-schema.sql`) ← read by `bot/scripts/attendance/link-school.js:50:a67cfd10` · `bot/scripts/generate-coaching-excel.js:53:8bbdcecd` (+53)
+- column `users.id` (written by `00_complete-schema.sql`) ← read by `bot/scripts/attendance/link-school.js:50:a67cfd10` · `bot/scripts/generate-coaching-excel.js:53:8bbdcecd` (+57)
 - column `coaching_sessions.id` (written by `00_complete-schema.sql`) ← read by `bot/scripts/generate-coaching-excel.js:25:094f71c7` · `bot/shared/handlers/image-message.handler.js:108:d4e5cc64` (+47)
-- column `users.phone_number` (written by `00_complete-schema.sql`) ← read by `bot/scripts/attendance/link-school.js:50:a67cfd10` · `bot/scripts/generate-coaching-excel.js:53:8bbdcecd` (+36)
+- column `users.phone_number` (written by `00_complete-schema.sql`) ← read by `bot/scripts/attendance/link-school.js:50:a67cfd10` · `bot/scripts/generate-coaching-excel.js:53:8bbdcecd` (+38)
 - column `coaching_sessions.status` (written by `00_complete-schema.sql`) ← read by `bot/scripts/generate-coaching-excel.js:37:48a3661d` · `bot/shared/handlers/image-message.handler.js:110:bba4595e` (+29)
 - … 444 more → `CLAUDE.index.md`
 

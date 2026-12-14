@@ -47,7 +47,8 @@ const COUNTRY_NAMES = {
   NZ: 'New Zealand', FJ: 'Fiji', PG: 'Papua New Guinea', WS: 'Samoa', TO: 'Tonga',
   VU: 'Vanuatu', SB: 'Solomon Islands', KI: 'Kiribati', MH: 'Marshall Islands',
   FM: 'Micronesia', PW: 'Palau', NR: 'Nauru', TV: 'Tuvalu', MV: 'Maldives',
-  BN: 'Brunei', TL: 'Timor-Leste', BT: 'Bhutan'
+  BN: 'Brunei', TL: 'Timor-Leste', BT: 'Bhutan',
+  AG: 'Antigua & Barbuda', BJ: 'Benin', BF: 'Burkina Faso', BI: 'Burundi', CV: 'Cabo Verde', CF: 'Central African Republic', TD: 'Chad', KM: 'Comoros', CG: 'Congo', DJ: 'Djibouti', DM: 'Dominica', GQ: 'Equatorial Guinea', ER: 'Eritrea', SZ: 'Eswatini', GA: 'Gabon', GM: 'Gambia', GD: 'Grenada', GN: 'Guinea', GW: 'Guinea-Bissau', IL: 'Israel', KP: 'North Korea', LS: 'Lesotho', LR: 'Liberia', ML: 'Mali', MR: 'Mauritania', NE: 'Niger', KN: 'Saint Kitts & Nevis', LC: 'Saint Lucia', VC: 'Saint Vincent & the Grenadines', ST: 'Sao Tome & Principe', SL: 'Sierra Leone', SO: 'Somalia', SS: 'South Sudan', TG: 'Togo'
 };
 
 // Country codes in priority order: Pakistan first, then regional, then alphabetical
@@ -65,7 +66,8 @@ const COUNTRY_CODES = [
   'BR', 'MX', 'AR', 'CO', 'CL', 'PE', 'VE', 'EC', 'BO', 'PY', 'UY', 'CR',
   'PA', 'GT', 'HN', 'SV', 'NI', 'CU', 'DO', 'HT', 'JM', 'TT', 'BB', 'BS',
   'GY', 'SR', 'BZ', 'NZ', 'FJ', 'PG', 'WS', 'TO', 'VU', 'SB', 'KI', 'MH',
-  'FM', 'PW', 'NR', 'TV', 'MV', 'BN', 'TL', 'BT'
+  'FM', 'PW', 'NR', 'TV', 'MV', 'BN', 'TL', 'BT',
+  'AG', 'BJ', 'BF', 'BI', 'CV', 'CF', 'TD', 'KM', 'CG', 'DJ', 'DM', 'GQ', 'ER', 'SZ', 'GA', 'GM', 'GD', 'GN', 'GW', 'IL', 'KP', 'LS', 'LR', 'ML', 'MR', 'NE', 'KN', 'LC', 'VC', 'ST', 'SL', 'SO', 'SS', 'TG'
 ];
 
 // Pre-built dropdown arrays in WhatsApp Flow {id, title} format
@@ -78,20 +80,27 @@ const toCountryRow = (code) => ({ id: code, title: COUNTRY_NAMES[code] || code }
  *
  * REGISTRATION_COUNTRIES (comma-separated ISO codes, e.g. "PK,IN") narrows it
  * to those countries in the order given, so a deployment can offer only the
- * countries it serves. Unset, or a list with no known codes, offers every
- * country alphabetically, so a typo never leaves the form with no countries.
+ * countries it serves. A "*" entry ("IN,PK,*") keeps the named countries at
+ * the top and then offers every other country alphabetically. Unset, or a
+ * list with no known codes, offers every country alphabetically, so a typo
+ * never leaves the form with no countries.
  *
  * @param {string|undefined} registrationCountries - The REGISTRATION_COUNTRIES value
  * @returns {{id: string, title: string}[]}
  */
 function buildCountriesDropdown(registrationCountries) {
-  const wanted = String(registrationCountries || '')
+  const entries = String(registrationCountries || '')
     .split(',')
-    .map((code) => code.trim().toUpperCase())
-    .filter((code) => COUNTRY_CODES.includes(code));
-  const unique = [...new Set(wanted)];
-  if (unique.length > 0) return unique.map(toCountryRow);
-  return COUNTRY_CODES.map(toCountryRow).sort((a, b) => a.title.localeCompare(b.title));
+    .map((code) => code.trim().toUpperCase());
+  const unique = [...new Set(entries.filter((code) => COUNTRY_CODES.includes(code)))];
+  const alphabetical = (codes) => codes.map(toCountryRow).sort((a, b) => a.title.localeCompare(b.title));
+
+  if (unique.length === 0) return alphabetical(COUNTRY_CODES);
+  if (!entries.includes('*')) return unique.map(toCountryRow);
+  return [
+    ...unique.map(toCountryRow),
+    ...alphabetical(COUNTRY_CODES.filter((code) => !unique.includes(code))),
+  ];
 }
 
 const COUNTRIES_DROPDOWN = buildCountriesDropdown(process.env.REGISTRATION_COUNTRIES);

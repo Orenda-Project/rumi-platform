@@ -39,6 +39,15 @@ const ARABIC_ROW = Object.freeze({
   keycaps: Object.freeze(['صفر', 'واحد', 'اثنان', 'ثلاثة', 'أربعة', 'خمسة', 'ستة', 'سبعة', 'ثمانية', 'تسعة', 'عشرة']),
 });
 
+const PORTUGUESE_ROW = Object.freeze({
+  stop: '.',
+  or: 'ou',
+  then: ', depois',
+  plus: 'mais',
+  to: 'a',
+  keycaps: Object.freeze(['zero', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez']),
+});
+
 const HINDI_ROW = Object.freeze({
   stop: '।',
   or: 'या',
@@ -76,6 +85,9 @@ const LANGUAGES = Object.freeze({
   kn: row({ script: 'Kannada', sonioxCode: 'kn', voice: 'Ishita' }),
   es: row({ script: 'Latin', sonioxCode: 'es', voice: 'Grace' }),
   fr: row({ script: 'Latin', sonioxCode: 'fr', voice: 'Grace' }),
+  // Brazilian Portuguese: Soniox speaks `pt`. Thiago was chosen for Nova Escola; override
+  // with SONIOX_TTS_VOICE_PT_BR.
+  'pt-BR': row({ script: 'Latin', sonioxCode: 'pt', voice: 'Thiago', symbols: PORTUGUESE_ROW }),
 });
 
 // Loaded on first use, so a note in a language with no number rule never loads one.

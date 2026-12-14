@@ -45,6 +45,10 @@ const LANGUAGES = {
   ar: { native: 'العربية', english: 'Arabic' },
   es: { native: 'Español', english: 'Spanish' },
   fr: { native: 'Français', english: 'French' },
+
+  // Brazil (conversation only). `pt-BR` is exactly 5 chars, so it also fits the
+  // VARCHAR(5) reading-assessment language columns.
+  'pt-BR': { native: 'Português (Brasil)', english: 'Portuguese (Brazil)' },
 };
 
 const SUPPORTED_LANGUAGES = Object.keys(LANGUAGES);

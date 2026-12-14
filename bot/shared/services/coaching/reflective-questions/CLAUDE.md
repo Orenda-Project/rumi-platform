@@ -1,7 +1,7 @@
 # reflective-questions — Prompts, guardrails and LLM failover for the 3-question reflective chat
 Full index: `CLAUDE.index.md`
 
-<!-- kg:meta repo=rumi-platform dir=bot/shared/services/coaching/reflective-questions kg=d35ed69bb4d9 gen=0c593a33a4d5 overflow=2 rendered=2026-12-14 kg.py=1.1.0 -->
+<!-- kg:meta repo=rumi-platform dir=bot/shared/services/coaching/reflective-questions kg=7b45b0608c9c gen=2d370fd1c8ee overflow=3 rendered=2026-12-14 kg.py=1.1.0 -->
 
 ## Entry points
 - `question-prompt.js` — builds one question's prompt from corpus and prior answers
@@ -32,6 +32,7 @@ Full index: `CLAUDE.index.md`
 ## Tests (generated)
 - `tests/coaching/reflective-question-indic-script.test.js` (guardrails.js, language-profiles.js, question-prompt.js)
 - `tests/coaching/reflective-v12-question-chain.test.js` (guardrails.js, language-profiles.js)
+- … 1 more → `CLAUDE.index.md`
 
 ## Related (generated)
 - docs: `bot/shared/services/coaching/CLAUDE.md`? · `docs/customization.md`?

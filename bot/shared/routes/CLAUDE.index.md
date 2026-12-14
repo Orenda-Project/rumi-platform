@@ -16,6 +16,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 | `exam-confirm-endpoint.js` | Exam "confirm students" Flow endpoint: lists detected students, saves the teacher's confirmed selection |
 | `flow-endpoint.routes.js` | Express router for encrypted WhatsApp Flow endpoints (POST /api/flows/*): attendance, registration, observe etc. |
 | `homework-request-endpoint.js` | Homework Flow endpoint: grade, subject and chapter picks, then enqueues homework_bundle_generation jobs |
+| `language-endpoint.js` | (unmapped) |
 | `lesson-plan-endpoint.js` | (unmapped) |
 | `observe-form-endpoint.js` | data_exchange endpoint for the coach's editable observation form (Meta Flow only) |
 | `pic-lp-endpoint.js` | Pic-to-LP confirmation Flow endpoint: reads grade/subject/topic and starts lesson-plan generation from a textbook photo |
@@ -37,12 +38,13 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 - `discord-modal-interactions.handler.js` ← imported by `bot/shared/services/messaging/inbound/discord-events.adapter.js:304:a2fcce24`
 - `edit-class-endpoint.js` ← imported by `bot/shared/routes/flow-endpoint.routes.js:62:b2049111`
 - `exam-confirm-endpoint.js` ← imported by `bot/shared/routes/discord-flow-registry.js:163:36d22210` · `bot/shared/routes/flow-endpoint.routes.js:72:f65ee467` · `bot/shared/routes/slack-flow-registry.js:169:36d22210`
-- `flow-endpoint.routes.js` ← imported by `bot/whatsapp-bot.js:44:d7fbe472`
+- `flow-endpoint.routes.js` ← imported by `bot/whatsapp-bot.js:39:d7fbe472`
 - `homework-request-endpoint.js` ← imported by `bot/shared/routes/flow-endpoint.routes.js:57:25e6b28a`
+- `language-endpoint.js` ← imported by `bot/shared/routes/flow-endpoint.routes.js:703:34dc9078`
 - `lesson-plan-endpoint.js` ← imported by `bot/shared/routes/flow-endpoint.routes.js:74:7383d633`
 - `observe-form-endpoint.js` ← imported by `bot/shared/routes/flow-endpoint.routes.js:73:13401a25`
 - `pic-lp-endpoint.js` ← imported by `bot/shared/routes/flow-endpoint.routes.js:37:f8b78a5b`
-- `portal-internal-endpoint.js` ← imported by `bot/whatsapp-bot.js:45:09571ae3`
+- `portal-internal-endpoint.js` ← imported by `bot/whatsapp-bot.js:40:09571ae3`
 - `quiz-flow-endpoint.js` ← imported by `bot/shared/routes/flow-endpoint.routes.js:67:bad578f0`
 - `reading-assessment-endpoint.js` ← imported by `bot/shared/handlers/flow-response.handler.js:53:773bed62` · `bot/shared/routes/discord-flow-registry.js:191:a6bac785`
 - `registration-endpoint.js` ← imported by `bot/shared/routes/discord-flow-registry.js:33:12034085` · `bot/shared/routes/flow-endpoint.routes.js:32:86ecb70b` · `bot/shared/routes/slack-flow-registry.js:29:12034085`
@@ -51,13 +53,13 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 - `slack-modal-interactions.handler.js` ← imported by `bot/gateway/adapters/slack.js:23:473109b3` · `bot/shared/routes/slack-interactions.routes.js:30:bdff1f38`
 - `status-flow-endpoint.js` ← imported by `bot/shared/routes/flow-endpoint.routes.js:47:4be5d08d`
 - `student-videos-endpoint.js` ← imported by `bot/shared/services/messaging/text-flow-definitions.js:49:cc03c759` · `bot/shared/routes/flow-endpoint.routes.js:52:5e16580d`
-- column `conversations.current_state` (written by `reading-assessment-endpoint.js`) ← read by `bot/shared/handlers/text-message.handler.js:1954:25920e67` · `bot/shared/services/coaching/coaching-intent.js:52:f954a493` · `bot/whatsapp-bot.js:1445:6fd0e784`
+- column `conversations.current_state` (written by `reading-assessment-endpoint.js`) ← read by `bot/shared/handlers/text-message.handler.js:1954:25920e67` · `bot/shared/services/coaching/coaching-intent.js:52:f954a493` · `bot/whatsapp-bot.js:1453:6fd0e784`
 - column `lesson_plan_requests.status` (written by `homework-request-endpoint.js`) ← read by `bot/shared/services/lesson-plan-queue.service.js:190:184894e4` · `bot/shared/services/teacher-state.service.js:61:28233e00`
 - column `lesson_plan_requests.topic` (written by `homework-request-endpoint.js`) ← read by `bot/shared/services/teacher-state.service.js:202:6012f2a7`
 - column `lesson_plan_requests.user_id` (written by `homework-request-endpoint.js`) ← read by `bot/shared/services/teacher-state.service.js:62:219f5683`
 - column `reading_assessments.comprehension_requested` (written by `reading-assessment-endpoint.js`) ← read by `dashboard/routes/portal.routes.js:1459:6033d135`
 - column `reading_assessments.created_at` (written by `reading-assessment-endpoint.js`) ← read by `bot/shared/handlers/voice-message.handler.js:431:eb730bf5` · `bot/shared/services/context.service.js:171:e8356999` · `bot/shared/services/feature-linker.service.js:358:095556e4` · `bot/shared/services/reading-assessment.service.js:29:491f9c89` (+3: `python3 kg/kg.py who-reads reading_assessments.created_at`)
-- column `reading_assessments.grade_level` (written by `reading-assessment-endpoint.js`) ← read by `bot/shared/handlers/text-message.handler.js:1083:28adfbcc` · `bot/shared/handlers/voice-message.handler.js:352:d5870428` · `bot/whatsapp-bot.js:754:d5870428` · `dashboard/routes/portal.routes.js:1459:6033d135`
+- column `reading_assessments.grade_level` (written by `reading-assessment-endpoint.js`) ← read by `bot/shared/handlers/text-message.handler.js:1083:28adfbcc` · `bot/shared/handlers/voice-message.handler.js:352:d5870428` · `bot/whatsapp-bot.js:749:d5870428` · `dashboard/routes/portal.routes.js:1459:6033d135`
 - column `reading_assessments.language` (written by `reading-assessment-endpoint.js`) ← read by `bot/shared/handlers/text-message.handler.js:1083:28adfbcc` · `bot/shared/handlers/voice-message.handler.js:267:41c35e65` · `dashboard/routes/portal.routes.js:1459:6033d135`
 - column `reading_assessments.passage_type` (written by `reading-assessment-endpoint.js`) ← read by `dashboard/routes/portal.routes.js:1459:6033d135`
 - column `reading_assessments.status` (written by `reading-assessment-endpoint.js`) ← read by `bot/shared/handlers/voice-message.handler.js:428:1099729a` · `bot/shared/services/context.service.js:170:a69ef692` · `bot/shared/services/reading-assessment.service.js:28:a9e5e72d` · `bot/shared/services/redis-comprehension.service.js:80:64fad2d6` (+3: `python3 kg/kg.py who-reads reading_assessments.status`)
@@ -71,7 +73,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 - column `students.roll_number` (written by `attendance-setup-endpoint.js`, `edit-class-endpoint.js`) ← read by `bot/shared/services/attendance-delivery.service.js:187:60a975f7` · `bot/shared/services/student-list.service.js:342:5c923d68` · `bot/shared/routes/attendance-setup-endpoint.js:166:7d44b6c4` · `bot/shared/routes/edit-class-endpoint.js:99:7d44b6c4` (+1: `python3 kg/kg.py who-reads students.roll_number`)
 - column `students.student_name` (written by `attendance-setup-endpoint.js`, `edit-class-endpoint.js`) ← read by `bot/shared/services/attendance-delivery.service.js:187:60a975f7` · `bot/shared/services/quiz/quiz-delivery.service.js:81:73567c4a` · `bot/shared/services/quiz/student-identity.service.js:87:92f6f5aa` · `bot/shared/services/quiz/video-quiz-invite.service.js:162:e95ba03c` (+3: `python3 kg/kg.py who-reads students.student_name`)
 - column `users.preferences` (written by `settings-endpoint.js`) ← read by `bot/shared/services/coaching/frameworks/framework-selector.js:46:ff3cc75a`
-- column `users.preferred_language` (written by `settings-endpoint.js`) ← read by `bot/scripts/observe-roster.js:81:44b70a83` · `bot/shared/services/coaching/coaching-session.service.js:145:cd922948` · `bot/shared/services/lesson-plan-form.service.js:58:72726a8c` · `bot/shared/services/messaging/outbound-language-guard.js:156:6505fa79` (+18: `python3 kg/kg.py who-reads users.preferred_language`)
+- column `users.preferred_language` (written by `settings-endpoint.js`) ← read by `bot/scripts/observe-roster.js:81:44b70a83` · `bot/shared/handlers/language-flow.handler.js:25:9608db8d` · `bot/shared/services/coaching/coaching-session.service.js:145:cd922948` · `bot/shared/services/lesson-plan-form.service.js:58:72726a8c` (+20: `python3 kg/kg.py who-reads users.preferred_language`)
 - table `conversations` whole row (`*`) (written by `reading-assessment-endpoint.js`) ← read by `bot/shared/database/bot-helpers.js:452:d2b02c3e`? · `bot/shared/database/queries.js:26:7a0c163a`? · `dashboard/database/queries.js:694:7a0c163a`?
 - table `lesson_plan_requests` whole row (`*`) (written by `homework-request-endpoint.js`) ← read by `bot/shared/services/lesson-plan-queue.service.js:168:d2b02c3e`? · `bot/scripts/requeue-lesson-plan.js:38:d2b02c3e`?
 - table `reading_assessments` whole row (`*`) (written by `reading-assessment-endpoint.js`) ← read by `bot/shared/handlers/voice-message.handler.js:455:d2b02c3e`? · `bot/shared/services/feature-registration.service.js:238:7a0c163a`? · `bot/shared/services/reading/analysis.service.js:95:d2b02c3e`? · `bot/shared/services/reading/auto-level-orchestrator.service.js:167:d2b02c3e`? (+2: `python3 kg/kg.py who-reads reading_assessments`)
@@ -83,7 +85,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 - table `reading_assessments` (written by `reading-assessment-endpoint.js`) ← read by `bot/shared/handlers/text-message.handler.js:1082:4337985e`? · `bot/shared/handlers/voice-message.handler.js:266:4337985e`? · `bot/shared/services/context.service.js:165:4337985e`? · `bot/shared/services/feature-linker.service.js:357:4337985e`? (+10: `python3 kg/kg.py who-reads reading_assessments`)
 - table `student_lists` (written by `attendance-setup-endpoint.js`) ← read by `bot/shared/handlers/text-message.handler.js:1747:8479d615`? · `bot/shared/services/attendance-delivery.service.js:308:8479d615`? · `bot/shared/services/coaching/report-generator.service.js:1543:8479d615`? · `bot/shared/services/quiz/quiz-orchestrator.service.js:38:8479d615`? (+8: `python3 kg/kg.py who-reads student_lists`)
 - table `students` (written by `attendance-setup-endpoint.js`, `edit-class-endpoint.js`) ← read by `bot/shared/services/attendance-delivery.service.js:186:2f35b0c2`? · `bot/shared/services/coaching/report-generator.service.js:1554:2f35b0c2`? · `bot/shared/services/quiz/quiz-delivery.service.js:80:2f35b0c2`? · `bot/shared/services/quiz/quiz-orchestrator.service.js:119:2f35b0c2`? (+8: `python3 kg/kg.py who-reads students`)
-- table `users` (written by `settings-endpoint.js`) ← read by `bot/scripts/attendance/link-school.js:50:a67cfd10`? · `bot/scripts/generate-coaching-excel.js:52:61dfd735`? · `bot/scripts/observe-roster.js:80:355943ca`? · `bot/shared/database/bot-helpers.js:17:61dfd735`? (+55: `python3 kg/kg.py who-reads users`)
+- table `users` (written by `settings-endpoint.js`) ← read by `bot/scripts/attendance/link-school.js:50:a67cfd10`? · `bot/scripts/generate-coaching-excel.js:52:61dfd735`? · `bot/scripts/observe-roster.js:80:355943ca`? · `bot/shared/database/bot-helpers.js:17:61dfd735`? (+59: `python3 kg/kg.py who-reads users`)
 - table `video_quiz_deliveries` (written by `student-videos-endpoint.js`) ← read by `bot/shared/services/quiz/video-quiz.service.js:201:46908910`?
 - env `INTERNAL_API_KEY` read at `bot/shared/routes/portal-internal-endpoint.js:26:1b3e4b05`
 
@@ -96,6 +98,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 - `exam-confirm-endpoint.js` ← `tests/exam-checker/confirm-students-flow.test.js` · `tests/routes/discord-flow-registry.test.js` · `tests/routes/slack-flow-registry.test.js`
 - `flow-endpoint.routes.js` ← `tests/attendance/meta-flow-marking.test.js` · `tests/observe/observe-form-flow-completion.test.js`
 - `homework-request-endpoint.js` ← `tests/homework/homework-flow.test.js`
+- `language-endpoint.js` ← `tests/language/language-form.test.js`
 - `lesson-plan-endpoint.js` ← `tests/flow-response/lesson-plan-form.test.js`
 - `observe-form-endpoint.js` ← `tests/observe/observe-form-endpoint.test.js`
 - `portal-internal-endpoint.js` ← `tests/portal/portal-reset-code-channel.test.js`

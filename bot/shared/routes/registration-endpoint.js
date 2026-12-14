@@ -85,8 +85,26 @@ async function handleRegistrationInit(userId) {
 
   return {
     screen: 'PERSONAL_INFO',
-    data: personalInfoData()
+    data: { ...personalInfoData(), ...(await savedCountryInit(userId)) }
   };
+}
+
+/**
+ * The country the teacher already gave (the language form saves it), as the
+ * form's pre-selected country; empty when there is none or it isn't offered.
+ */
+async function savedCountryInit(userId) {
+  if (!userId) return {};
+  try {
+    const supabase = require('../config/supabase');
+    const { data, error } = await supabase.from('users').select('country').eq('id', userId).maybeSingle();
+    if (error) throw new Error(error.message);
+    const country = String(data?.country || '').toUpperCase();
+    return COUNTRIES_DROPDOWN.some((row) => row.id === country) ? { init_country: country } : {};
+  } catch (error) {
+    logToFile('⚠️ Registration INIT: saved country lookup failed', { userId, error: error.message });
+    return {};
+  }
 }
 
 /**

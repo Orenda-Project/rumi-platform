@@ -691,6 +691,29 @@ async function handleSettingsRequest(data) {
 }
 
 // ============================================================
+// LANGUAGE FLOW ENDPOINT — country, then that country's languages
+// ============================================================
+
+router.post('/language', async (req, res) => {
+  try {
+    if (!FlowEncryptionService.isConfigured()) {
+      logToFile('Flow encryption not configured', { endpoint: 'language' });
+      return res.status(500).json({ error: 'Flow encryption not configured' });
+    }
+    const { handleLanguageRequest } = require('./language-endpoint');
+    const encryptedResponse = await FlowEncryptionService.processEncryptedRequest(
+      req.body,
+      async (decryptedData) => await handleLanguageRequest(decryptedData)
+    );
+    res.set('Content-Type', 'text/plain');
+    res.send(encryptedResponse);
+  } catch (error) {
+    logToFile('Flow endpoint error', { endpoint: 'language', error: error.message, stack: error.stack });
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// ============================================================
 // STATUS FLOW ENDPOINT — cross-feature snapshot + cancel
 // ============================================================
 

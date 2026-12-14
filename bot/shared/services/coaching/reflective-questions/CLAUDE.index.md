@@ -21,7 +21,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 
 ## Tests (all, generated)
 - `guardrails.js` ← `tests/coaching/reflective-question-indic-script.test.js` · `tests/coaching/reflective-v12-question-chain.test.js`
-- `language-profiles.js` ← `tests/coaching/reflective-question-indic-script.test.js` · `tests/coaching/reflective-v12-question-chain.test.js`
+- `language-profiles.js` ← `tests/coaching/reflective-question-indic-script.test.js` · `tests/coaching/reflective-v12-question-chain.test.js` · `tests/language/portuguese-language.test.js`
 - `question-prompt.js` ← `tests/coaching/reflective-question-indic-script.test.js`
 
 ## Related (all, generated)

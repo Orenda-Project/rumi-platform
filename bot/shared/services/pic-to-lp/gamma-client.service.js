@@ -38,6 +38,11 @@ function buildLanguageOverrides(language) {
         gammaLang: 'ur', // Gamma falls back; we coerce via prompt instructions below.
         extraInstructions: ' Write the lesson plan body in Sindhi (سنڌي), using Sindhi-Arabic Naskh script. Keep technical/educational terms in English (e.g., fraction, lesson plan). Where useful, gloss new terms in English first then Sindhi in parentheses.',
       };
+    case 'pt-BR':
+      return {
+        gammaLang: 'pt-br',
+        extraInstructions: ' Write the lesson plan in Brazilian Portuguese (português do Brasil), never European Portuguese, using Brazilian school vocabulary.',
+      };
     case 'en':
     default:
       return {

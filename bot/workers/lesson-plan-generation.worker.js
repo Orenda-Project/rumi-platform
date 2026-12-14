@@ -95,6 +95,12 @@ const MESSAGES = {
     successWithoutPdf: (topic, gammaUrl) => `✅ Votre plan de leçon sur « ${topic} » est prêt !\n\nConsultez-le ici : ${gammaUrl}`,
     apology: "Désolé, un problème est survenu lors de la création de votre plan de leçon. Veuillez renvoyer votre demande.",
     error: "Désolé, une erreur est survenue lors de la création du plan de leçon. Veuillez réessayer."
+  },
+  'pt-BR': {
+    successWithPdf: (topic) => `✅ Seu plano de aula está pronto!\n\nTema: ${topic}\n\nEle já está pronto para usar com a sua turma.`,
+    successWithoutPdf: (topic, gammaUrl) => `✅ Seu plano de aula sobre "${topic}" está pronto!\n\nVeja aqui: ${gammaUrl}`,
+    apology: "Desculpe, houve um problema ao criar o seu plano de aula. Tente de novo enviando o seu pedido mais uma vez.",
+    error: "Desculpe, houve um erro ao criar o plano de aula. Tente de novo, por favor."
   }
 };
 

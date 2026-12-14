@@ -104,6 +104,10 @@ function buildCompleteState(overrides = {}) {
         flowId: 'flow_lp_16', status: 'PUBLISHED', envVar: 'LESSON_PLAN_FLOW_ID',
         type: 'endpoint', endpointPath: '/api/flows/lesson-plan', registeredAt: now,
       },
+      'Language': {
+        flowId: 'flow_lang_17', status: 'PUBLISHED', envVar: 'LANGUAGE_FLOW_ID',
+        type: 'endpoint', endpointPath: '/api/flows/language', registeredAt: now,
+      },
     },
     templates: {
       welcome_message: { templateId: 'tpl_1', status: 'APPROVED', registeredAt: now },

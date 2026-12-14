@@ -30,11 +30,6 @@ const { routeTestPaperSelection, routeTestPaperDocument } = require('./shared/ha
 const { logToFile, LOGS_DIR } = require('./shared/utils/logger');
 const validators = require('./shared/utils/validators');
 const constants = require('./shared/utils/constants');
-const { setUserLanguage, setLanguageLock } = require('./shared/utils/language-cache');
-const { isAutoDetectEnabled } = require('./shared/config/language-policy');
-const { getUserLanguageRegion } = require('./shared/utils/region');
-const RegisterLanguageGate = require('./shared/services/register-language-gate.service');
-const OutboundLanguage = require('./shared/services/messaging/outbound-language-guard');
 
 // Import Database helpers
 const { getOrCreateUser, getOrCreateUserByChannel, trackChatStart } = require('./shared/database/bot-helpers');
@@ -1191,6 +1186,19 @@ async function handleWebhookPost(req, res) {
         }
       }
 
+      // The language form (/register, /language): country, then language.
+      // Routed on its "<userId>:language:<time>" token, before the detector.
+      if (typeof vqToken === 'string' && vqToken.split(':')[1] === 'language') {
+        try {
+          const { handleLanguageFlow } = require('./shared/handlers/language-flow.handler');
+          if (await handleLanguageFlow(message, from, user?.id)) return;
+        } catch (langFormErr) {
+          logToFile('❌ language form reply failed', { from, error: langFormErr.message });
+        }
+        await WhatsAppService.sendMessage(from, 'Sorry, I could not save that language. Please try again with /language');
+        return;
+      }
+
       // A picture-question answer comes back as a Flow submission.
       if (typeof vqToken === 'string' && vqToken.startsWith('vq:')) {
         try {
@@ -1543,69 +1551,7 @@ async function handleWebhookPost(req, res) {
         logToFile('🌐 Language preference selection', { listId, languageCode, userId: user?.id });
 
         try {
-          if (languageCode === 'auto' && !isAutoDetectEnabled()) {
-            // A tap on an old list's Auto-detect row after the deployment
-            // switched detection off: ask for a real choice instead.
-            await WhatsAppService.sendLanguageSelectionList(from, user?.preferred_language || 'en', getUserLanguageRegion(user));
-          } else if (languageCode === 'auto') {
-            // Auto-detect mode: unlock language (uses consolidated language-cache function)
-            const success = await setLanguageLock(user.id, false);
-
-            if (!success) {
-              logToFile('❌ Failed to update language preference', { userId: user.id });
-              await WhatsAppService.sendMessage(from, 'Sorry, there was an error updating your language preference. Please try again.');
-              return;
-            }
-
-            // Send confirmation in user's current language
-            const confirmMessage = user.preferred_language === 'ur'
-              ? '✅ آٹو ڈیٹیکٹ فعال ہو گیا۔ اب میں خودکار طور پر آپ کی زبان پہچانوں گا۔'
-              : '✅ Auto-detect enabled. I will now automatically detect your language.';
-
-            await WhatsAppService.sendMessage(from, confirmMessage);
-            logToFile('✅ Language set to auto-detect', { userId: user.id });
-
-            // Auto-detect also answers /register's language question.
-            await RegisterLanguageGate.continueIfPending(user, from, user.preferred_language || 'en');
-          } else {
-            // Specific language selected: set language and lock it (uses consolidated language-cache function)
-            const success = await setUserLanguage(user.id, languageCode, true);
-
-            if (!success) {
-              logToFile('❌ Failed to update language preference', { userId: user.id, languageCode });
-              await WhatsAppService.sendMessage(from, 'Sorry, there was an error updating your language preference. Please try again.');
-              return;
-            }
-
-            // Send confirmation in the newly selected language
-            // IMPORTANT: Pakistani languages use Perso-Arabic/Shahmukhi scripts, NOT Gurmukhi/Devanagari
-            const confirmMessages = {
-              'en': '✅ Language set to English. I will now respond in English.',
-              'ur': '✅ زبان اردو میں تبدیل ہو گئی۔ اب میں اردو میں جواب دوں گا۔',
-              'ar': '✅ تم تغيير اللغة إلى العربية. سأرد الآن بالعربية.',
-              'es': '✅ Idioma cambiado a español. Ahora responderé en español.',
-              'pa-PK': '✅ زبان پنجابی تے سیٹ ہو گئی۔ ہن میں پنجابی وچ جواب دیاں گا۔',  // Shahmukhi script
-              'sd-PK': '✅ ٻولي سنڌي تي سيٽ ٿي وئي۔ هاڻي مان سنڌي ۾ جواب ڏيندس۔',  // Arabic-Sindhi script
-              'ps-PK': '✅ ژبه پښتو ته ټاکل شوه۔ اوس به زه په پښتو ځواب ورکوم۔',  // Pashto script
-              'bal-PK': '✅ زبان بلوچی ءَ سیٹ بوت۔ انچو من بلوچی ءَ جواب دیان۔',  // Balochi script
-              'ta-LK': '✅ மொழி தமிழ் என்று அமைக்கப்பட்டது. இனி நான் தமிழில் பதிலளிப்பேன்.',  // Sri Lankan Tamil
-              // India market (Brahmic scripts, LTR)
-              'hi': '✅ भाषा हिंदी पर सेट हो गई। अब मैं हिंदी में जवाब दूँगा।',
-              'bn': '✅ ভাষা বাংলায় সেট হয়েছে। এখন আমি বাংলায় উত্তর দেব।',
-              'mr': '✅ भाषा मराठीवर सेट झाली. आता मी मराठीत उत्तर देईन.',
-              'te': '✅ భాష తెలుగుకు సెట్ అయ్యింది. ఇప్పుడు నేను తెలుగులో సమాధానం ఇస్తాను.',
-              'ta-IN': '✅ மொழி தமிழ் என அமைக்கப்பட்டது. இனி நான் தமிழில் பதிலளிப்பேன்.',
-              'kn': '✅ ಭಾಷೆ ಕನ್ನಡಕ್ಕೆ ಸೆಟ್ ಆಗಿದೆ. ಇನ್ನು ನಾನು ಕನ್ನಡದಲ್ಲಿ ಉತ್ತರಿಸುತ್ತೇನೆ.'
-            };
-
-            const confirmMessage = confirmMessages[languageCode] || `✅ Language set to ${languageCode}.`;
-            await WhatsAppService.sendMessage(from, confirmMessage);
-            logToFile('✅ Language preference updated', { userId: user.id, languageCode, locked: true });
-            OutboundLanguage.forget(from); // the language guard uses the new language from the next send
-
-            // If this choice answers /register's language question, open the form now.
-            await RegisterLanguageGate.continueIfPending(user, from, languageCode);
-          }
+          await require('./shared/services/language-choice.service').applyLanguageChoice(user, from, languageCode);
         } catch (error) {
           logToFile('❌ Error processing language selection', {
             userId: user?.id,
