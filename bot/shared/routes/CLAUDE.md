@@ -1,7 +1,7 @@
 # routes — HTTP routes: encrypted WhatsApp Flow endpoints and Slack/Discord equivalents
 Full index: `CLAUDE.index.md`
 
-<!-- kg:meta repo=rumi-platform dir=bot/shared/routes kg=274307d396da gen=3c173b36ad57 overflow=92 rendered=2026-11-02 kg.py=1.1.0 -->
+<!-- kg:meta repo=rumi-platform dir=bot/shared/routes kg=c3423fc3a625 gen=2407f95be9e0 overflow=93 rendered=2026-12-14 kg.py=1.1.0 -->
 
 ## Entry points
 - `flow-endpoint.routes.js` — POST /api/flows/* router, mounted at whatsapp-bot.js:67
@@ -30,7 +30,7 @@ Full index: `CLAUDE.index.md`
 ## Tests (generated)
 - `tests/routes/discord-flow-registry.test.js` (attendance-marking-endpoint.js, attendance-setup-endpoint.js, discord-flow-registry.js, exam-confirm-endpoint.js, reading-assessment-endpoint.js, registration-endpoint.js)
 - `tests/routes/slack-flow-registry.test.js` (attendance-marking-endpoint.js, attendance-setup-endpoint.js, exam-confirm-endpoint.js, registration-endpoint.js, slack-flow-registry.js)
-- … 23 more → `CLAUDE.index.md`
+- … 24 more → `CLAUDE.index.md`
 
 ## Related (generated)
 - docs: `bot/shared/CLAUDE.md`? · `docs/features/observe.md`? · `docs/features/video-quizzes.md`?

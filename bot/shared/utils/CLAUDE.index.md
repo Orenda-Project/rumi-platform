@@ -43,30 +43,30 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 - `canvas-loader.js` ← imported by `bot/shared/services/reading/passage-generation.service.js:19:0c7a3bb1` · `bot/shared/utils/alphabet-grid-generator.js:15:8bc89b5c` · `bot/shared/utils/word-grid-generator.js:20:8bc89b5c`
 - `constants.js` ← imported by `bot/console/pipeline-map.js:148:47d4b067` · `bot/gateway/adapters/whatsapp.js:23:b4e4b38e` · `bot/shared/handlers/text-message.handler.js:27:ccf4b2d5` · `bot/shared/handlers/voice-message.handler.js:18:9ab52fc1` (+44: `python3 kg/kg.py who-reads constants.js`)
 - `display-name.js` ← imported by `bot/shared/services/coaching/report-generator.service.js:22:dc1f8dc1` · `bot/shared/services/reading/analysis.service.js:35:dc1f8dc1` · `bot/workers/stale-session.worker.js:28:3a8d8340`
-- `flow-type-detector.js` ← imported by `bot/whatsapp-bot.js:1202:5409f3d6`
+- `flow-type-detector.js` ← imported by `bot/whatsapp-bot.js:1205:5409f3d6`
 - `html-to-pdf.js` ← imported by `bot/shared/services/coaching/coaching-card/card-image.service.js:148:e9f99754` · `bot/shared/services/coaching/report-v2/hero-report.service.js:16:e9f99754` · `bot/shared/services/observe/observe-coach-card.js:179:028135b7` · `bot/shared/services/pdf-report.service.js:1247:48ea689c` (+8: `python3 kg/kg.py who-reads html-to-pdf.js`)
 - `json-tex-backslashes.js` ← imported by `bot/shared/services/quiz/transcript-quiz-llm.js:25:6aa16317`
 - `language-cache.js` ← imported by `bot/shared/handlers/image-message.handler.js:29:9cfbe857` · `bot/shared/handlers/testpaper-trigger.js:63:9cfbe857` · `bot/shared/handlers/text-message.handler.js:33:7832b484` · `bot/shared/handlers/voice-message.handler.js:32:7832b484` (+6: `python3 kg/kg.py who-reads language-cache.js`)
-- `language-detection.js` ← imported by `bot/shared/handlers/text-message.handler.js:35:dedee3d4` · `bot/shared/handlers/voice-message.handler.js:30:77508d07`
-- `language-detector.js` ← imported by `bot/shared/handlers/text-message.handler.js:32:26938c7e` · `bot/shared/handlers/voice-message.handler.js:923:26938c7e` · `bot/shared/services/coaching/transcription-processor.service.js:26:c4974a5b`
+- `language-detection.js` ← imported by `bot/shared/handlers/text-message.handler.js:37:dedee3d4` · `bot/shared/handlers/voice-message.handler.js:30:77508d07`
+- `language-detector.js` ← imported by `bot/shared/handlers/text-message.handler.js:32:26938c7e` · `bot/shared/handlers/voice-message.handler.js:924:26938c7e` · `bot/shared/services/coaching/transcription-processor.service.js:26:c4974a5b`
 - `lazy-client.js` ← imported by `bot/shared/services/aws-textract.service.js:3:cefd900d` · `bot/shared/services/coaching/reflective-questions/llm-router.service.js:45:ce0c2ed9` · `bot/shared/services/reading/vocabulary-image.service.js:20:0f3248c3` · `bot/shared/storage/r2.js:10:cefd900d`
 - `letter-name-mapping.js` ← imported by `bot/shared/services/reading/fluency.service.js:26:8cdbddc5`
-- `logger.js` ← imported by `bot/gateway/adapters/slack.js:21:fb807dd5` · `bot/gateway/adapters/whatsapp.js:24:fb807dd5` · `bot/gateway/ingress-dispatcher.js:11:ec72845d` · `bot/gateway/webhook.routes.js:22:ec72845d` (+276: `python3 kg/kg.py who-reads logger.js`)
+- `logger.js` ← imported by `bot/gateway/adapters/slack.js:21:fb807dd5` · `bot/gateway/adapters/whatsapp.js:24:fb807dd5` · `bot/gateway/ingress-dispatcher.js:11:ec72845d` · `bot/gateway/webhook.routes.js:22:ec72845d` (+277: `python3 kg/kg.py who-reads logger.js`)
 - `phone-validation.js` ← imported by `bot/shared/routes/edit-class-endpoint.js:20:75960717`
 - `private-temp.js` ← imported by `bot/shared/handlers/voice-message.handler.js:17:18ed7c80` · `bot/shared/services/attendance-register-delivery.service.js:18:18ed7c80` · `bot/shared/services/audio.service.js:17:18ed7c80` · `bot/shared/services/coaching/report-generator.service.js:33:43fd1c80` (+14: `python3 kg/kg.py who-reads private-temp.js`)
 - `redact-url.js` ← imported by `bot/shared/handlers/exam-checker.handler.js:14:8f6a3ee5` · `bot/shared/handlers/image-message.handler.js:27:8f6a3ee5` · `bot/shared/handlers/voice-message.handler.js:16:8f6a3ee5` · `bot/shared/routes/student-videos-endpoint.js:22:8f6a3ee5` (+25: `python3 kg/kg.py who-reads redact-url.js`)
-- `region.js` ← imported by `bot/shared/handlers/text-message.handler.js:22:ccc8d66f` · `bot/shared/routes/pic-lp-endpoint.js:26:342576fb` · `bot/shared/services/pic-to-lp/completion-handler.service.js:22:5883247a` · `bot/shared/services/quiz/video-quiz-share.service.js:400:5883247a` (+2: `python3 kg/kg.py who-reads region.js`)
-- `setup-validator.js` ← imported by `bot/whatsapp-bot.js:2161:6cad87bc`
+- `region.js` ← imported by `bot/shared/handlers/text-message.handler.js:22:ccc8d66f` · `bot/shared/routes/pic-lp-endpoint.js:26:342576fb` · `bot/shared/services/pic-to-lp/completion-handler.service.js:22:5883247a` · `bot/shared/services/quiz/video-quiz-share.service.js:400:5883247a` (+4: `python3 kg/kg.py who-reads region.js`)
+- `setup-validator.js` ← imported by `bot/whatsapp-bot.js:2174:6cad87bc`
 - `structured-logger.js` ← imported by `bot/console/routes/api.js:120:0b8a1e8e` · `bot/gateway/adapters/whatsapp.js:25:dc0b40e1` · `bot/gateway/webhook.routes.js:21:86f8bff9` · `bot/shared/handlers/exam-checker.handler.js:15:6565d9d3` (+54: `python3 kg/kg.py who-reads structured-logger.js`)
-- `telemetry.js` ← imported by `bot/scripts/setup/telemetry-consent.js:98:4493c478` · `bot/whatsapp-bot.js:2181:2d4cdc11`
+- `telemetry.js` ← imported by `bot/scripts/setup/telemetry-consent.js:98:4493c478` · `bot/whatsapp-bot.js:2194:2d4cdc11`
 - `tex-to-unicode.js` ← imported by `bot/shared/services/quiz/quiz-math.js:37:9e842b49`
 - `text-format.js` ← imported by `bot/shared/services/quiz/video-quiz-report.service.js:28:b6cab053` · `bot/shared/templates/video-quiz-report.template.js:30:15111072`
 - `tts-preprocessor.js` ← imported by `bot/shared/services/video/video-script.service.js:8:fed97c92`
-- `upload-digest.js` ← imported by `bot/shared/services/attendance-register-delivery.service.js:19:3c2e8d7f` · `bot/shared/services/messaging/baileys-channel.service.js:36:599175bb` · `bot/shared/services/messaging/discord-channel.service.js:65:599175bb` · `bot/shared/services/messaging/matrix-channel.service.js:46:599175bb` (+2: `python3 kg/kg.py who-reads upload-digest.js`)
+- `upload-digest.js` ← imported by `bot/shared/services/attendance-register-delivery.service.js:19:3c2e8d7f` · `bot/shared/services/messaging/baileys-channel.service.js:37:599175bb` · `bot/shared/services/messaging/discord-channel.service.js:66:599175bb` · `bot/shared/services/messaging/matrix-channel.service.js:47:599175bb` (+2: `python3 kg/kg.py who-reads upload-digest.js`)
 - `validators.js` ← imported by `bot/gateway/adapters/whatsapp.js:22:630238f1` · `bot/gateway/envelope.js:77:bcbb07a1` · `bot/whatsapp-bot.js:31:d625b49d`
-- `version-check.js` ← imported by `bot/whatsapp-bot.js:2171:7e4b5ef2`
-- `version.js` ← imported by `bot/console/routes/pages.js:159:af1dd056` · `bot/whatsapp-bot.js:1894:02c3f8b7`
-- `webhook-instructions.js` ← imported by `bot/whatsapp-bot.js:2127:468ce402`
+- `version-check.js` ← imported by `bot/whatsapp-bot.js:2184:7e4b5ef2`
+- `version.js` ← imported by `bot/console/routes/pages.js:159:af1dd056` · `bot/whatsapp-bot.js:1907:02c3f8b7`
+- `webhook-instructions.js` ← imported by `bot/whatsapp-bot.js:2140:468ce402`
 - `word-grid-generator.js` ← imported by `bot/shared/services/reading/passage-generation.service.js:29:ab676e5c`
 - column `users.preferred_language` (written by `language-cache.js`) ← read by `bot/scripts/observe-roster.js:81:44b70a83` · `bot/shared/routes/quiz-flow-endpoint.js:380:2f976336` · `bot/shared/routes/settings-endpoint.js:46:f26864bf` · `bot/shared/routes/student-videos-endpoint.js:303:cd922948` (+16: `python3 kg/kg.py who-reads users.preferred_language`)
 - table `users` whole row (`*`) (written by `language-cache.js`) ← read by `bot/shared/database/bot-helpers.js:18:d2b02c3e`? · `bot/shared/database/queries.js:14:77bc023b`? · `dashboard/database/queries.js:687:7a0c163a`? · `dashboard/routes/portal.routes.js:160:d2b02c3e`? (+2: `python3 kg/kg.py who-reads users`)
