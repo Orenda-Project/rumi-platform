@@ -148,20 +148,32 @@ class ReflectiveConversationService {
         questionLength: question.length
       });
 
-      // Generate voice from question text
-      const voice = await tts.synthesize({
-        text: question, language: languageCode, useCase: 'coaching', site: 'question',
-        legacy: () => ElevenLabsService.generateSpeechForLanguage(question, languageCode),
-      });
+      // Generate voice from question text. The teacher must hear or read the
+      // question to answer it, so when no voice provider can speak it (no key
+      // for the language's fallback vendor, a provider error) the question goes
+      // as text and the session carries on, as the closing message already does.
+      let voice = null;
+      try {
+        voice = await tts.synthesize({
+          text: question, language: languageCode, useCase: 'coaching', site: 'question',
+          legacy: () => ElevenLabsService.generateSpeechForLanguage(question, languageCode),
+        });
+      } catch (voiceError) {
+        logToFile('⚠️ Reflective question voice failed — sending text', {
+          coachingSessionId, questionNumber, languageCode, error: voiceError.message,
+        });
+        await WhatsAppService.sendMessage(from, question);
+      }
 
       // Send voice question to teacher
-      const sendQuestion = (buf) => WhatsAppService.sendAudio(from, buf, TEMP_DIR);
-      const questionSent = await deliverTts(voice, { sendOgg: sendQuestion, legacySend: sendQuestion });
-      // The teacher must hear or read the question to answer it, so a Soniox note that did not arrive goes
-      // as text. Today's voice keeps today's behaviour.
-      if (voice.provider === 'soniox' && questionSent === false) {
-        logToFile('⚠️ Soniox reflective question not sent — sending text', { coachingSessionId, questionNumber });
-        await WhatsAppService.sendMessage(from, question);
+      if (voice) {
+        const sendQuestion = (buf) => WhatsAppService.sendAudio(from, buf, TEMP_DIR);
+        const questionSent = await deliverTts(voice, { sendOgg: sendQuestion, legacySend: sendQuestion });
+        // A Soniox note that did not arrive goes as text. Today's voice keeps today's behaviour.
+        if (voice.provider === 'soniox' && questionSent === false) {
+          logToFile('⚠️ Soniox reflective question not sent — sending text', { coachingSessionId, questionNumber });
+          await WhatsAppService.sendMessage(from, question);
+        }
       }
 
       // Update conversation state - STORE THE QUESTION
