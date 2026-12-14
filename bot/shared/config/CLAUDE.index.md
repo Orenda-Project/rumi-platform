@@ -86,7 +86,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 - `discord-country-regions.js` ← `tests/config/discord-country-regions.test.js` · `tests/routes/slack-views.test.js`
 - `feature-availability.js` ← `tests/coaching/fidelity/fidelity-feature-entry.test.js` · `tests/console/channel-cards.test.js` · `tests/console/feature-overrides.test.js` · `tests/console/first-run.test.js` · `tests/console/live-state.test.js` · `tests/console/pages-live-env.test.js` (+19: `python3 kg/kg.py who-reads bot/shared/config/feature-availability.js`)
 - `feature-overrides.js` ← `tests/coaching/fidelity/fidelity-feature-entry.test.js` · `tests/console/feature-overrides.test.js` · `tests/language/language-autodetect-switch.test.js` · `tests/messaging/outbound-language-guard.test.js` · `tests/observe/observe-gate.test.js` · `tests/observe/observe-portal-coach.service.test.js` (+1: `python3 kg/kg.py who-reads bot/shared/config/feature-overrides.js`)
-- `gamma-languages.config.js` ← `tests/language/french-language.test.js` · `tests/language/indian-languages.test.js`
+- `gamma-languages.config.js` ← `tests/language/french-language.test.js` · `tests/language/indian-languages.test.js` · `tests/language/lesson-plan-language.test.js`
 - `inline-worker.js` ← `tests/messaging/baileys-inline-worker.test.js`
 - `language-config.js` ← `tests/coaching/coaching-debrief-config.test.js`
 - `language-policy.js` ← `tests/language/language-autodetect-switch.test.js`
