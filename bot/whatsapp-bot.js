@@ -31,6 +31,9 @@ const { logToFile, LOGS_DIR } = require('./shared/utils/logger');
 const validators = require('./shared/utils/validators');
 const constants = require('./shared/utils/constants');
 const { setUserLanguage, setLanguageLock } = require('./shared/utils/language-cache');
+const { isAutoDetectEnabled } = require('./shared/config/language-policy');
+const { getUserLanguageRegion } = require('./shared/utils/region');
+const RegisterLanguageGate = require('./shared/services/register-language-gate.service');
 
 // Import Database helpers
 const { getOrCreateUser, getOrCreateUserByChannel, trackChatStart } = require('./shared/database/bot-helpers');
@@ -1516,7 +1519,11 @@ async function handleWebhookPost(req, res) {
         logToFile('🌐 Language preference selection', { listId, languageCode, userId: user?.id });
 
         try {
-          if (languageCode === 'auto') {
+          if (languageCode === 'auto' && !isAutoDetectEnabled()) {
+            // A tap on an old list's Auto-detect row after the deployment
+            // switched detection off: ask for a real choice instead.
+            await WhatsAppService.sendLanguageSelectionList(from, user?.preferred_language || 'en', getUserLanguageRegion(user));
+          } else if (languageCode === 'auto') {
             // Auto-detect mode: unlock language (uses consolidated language-cache function)
             const success = await setLanguageLock(user.id, false);
 
@@ -1533,6 +1540,9 @@ async function handleWebhookPost(req, res) {
 
             await WhatsAppService.sendMessage(from, confirmMessage);
             logToFile('✅ Language set to auto-detect', { userId: user.id });
+
+            // Auto-detect also answers /register's language question.
+            await RegisterLanguageGate.continueIfPending(user, from, user.preferred_language || 'en');
           } else {
             // Specific language selected: set language and lock it (uses consolidated language-cache function)
             const success = await setUserLanguage(user.id, languageCode, true);
@@ -1567,6 +1577,9 @@ async function handleWebhookPost(req, res) {
             const confirmMessage = confirmMessages[languageCode] || `✅ Language set to ${languageCode}.`;
             await WhatsAppService.sendMessage(from, confirmMessage);
             logToFile('✅ Language preference updated', { userId: user.id, languageCode, locked: true });
+
+            // If this choice answers /register's language question, open the form now.
+            await RegisterLanguageGate.continueIfPending(user, from, languageCode);
           }
         } catch (error) {
           logToFile('❌ Error processing language selection', {
