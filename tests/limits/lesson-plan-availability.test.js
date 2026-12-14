@@ -107,10 +107,11 @@ describe('the lesson-plan intro offer (FeatureKeywordDetectorService.detectAndOf
     expect(WA.sendInteractiveButtons).not.toHaveBeenCalled();
   });
 
-  it('with GAMMA_API_KEY: offered as before', async () => {
+  it('with GAMMA_API_KEY: a question about lesson plans is offered the intro as before', async () => {
     process.env.GAMMA_API_KEY = 'test-gamma-key';
     const { WA, Detector } = loadDetector();
-    expect(await Detector.detectAndOfferVideo('Please make me a lesson plan on fractions for grade 4', USER_ID, FROM, 'en')).toBe(true);
+    // A request that already names its topic skips the offer (lesson-plan-intro-offer.test.js).
+    expect(await Detector.detectAndOfferVideo('Can you make me a lesson plan?', USER_ID, FROM, 'en')).toBe(true);
     expect(WA.sendInteractiveButtons).toHaveBeenCalledWith(FROM, expect.objectContaining({ body: expect.stringMatching(/lesson plans/) }));
   });
 });
