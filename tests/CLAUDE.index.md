@@ -21,12 +21,12 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 | `exam-checker/` | → (no door; 14 tests) |
 | `fixtures/` | → (no door; 13 files: 0 test + 13 support) |
 | `flow-id-validator/` | → (no door; 1 tests) |
-| `flow-response/` | → (no door; 2 tests) |
+| `flow-response/` | → (no door; 3 tests) |
 | `gateway/` | → (no door; 11 tests) |
 | `homework/` | → (no door; 1 tests) |
 | `language/` | → (no door; 6 tests) |
 | `limits/` | → (no door; 8 tests) |
-| `menu/` | → (no door; 1 tests) |
+| `menu/` | → (no door; 2 tests) |
 | `messaging/` | Tests for channel drivers and adapters: Baileys, Matrix, Slack, Discord, text flows → `messaging/CLAUDE.md` |
 | `nudges/` | → (no door; 9 tests) |
 | `observe/` | Tests for the /observe coach feature: capture, form, debrief, teacher report → `observe/CLAUDE.md` |

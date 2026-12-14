@@ -1178,6 +1178,19 @@ async function handleWebhookPost(req, res) {
         }
       }
 
+      // The lesson-plan form (menu > Lesson plan): subject, grade and topic.
+      // Routed on its own "lpform_<userId>" token, before the detector.
+      if (typeof vqToken === 'string' && vqToken.startsWith('lpform_')) {
+        try {
+          const FlowResponseHandler = require('./shared/handlers/flow-response.handler');
+          if (await FlowResponseHandler.handleLessonPlanFormFlow(message, from, user?.id)) return;
+        } catch (lpFormErr) {
+          logToFile('❌ lesson plan form reply failed', { from, error: lpFormErr.message });
+          await WhatsAppService.sendMessage(from, 'Sorry, I could not start that lesson plan. Please tell me the subject, topic and grade.');
+          return;
+        }
+      }
+
       // A picture-question answer comes back as a Flow submission.
       if (typeof vqToken === 'string' && vqToken.startsWith('vq:')) {
         try {

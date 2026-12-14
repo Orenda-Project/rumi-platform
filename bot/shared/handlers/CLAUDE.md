@@ -1,7 +1,7 @@
 # handlers — Inbound message routers: text, voice, image, Flow replies, /observe, /portal
 Full index: `CLAUDE.index.md`
 
-<!-- kg:meta repo=rumi-platform dir=bot/shared/handlers kg=0cb4357a5fac gen=1878336a9637 overflow=86 rendered=2026-12-14 kg.py=1.1.0 -->
+<!-- kg:meta repo=rumi-platform dir=bot/shared/handlers kg=8a3d321baf7d gen=1d6874ef8771 overflow=90 rendered=2026-12-14 kg.py=1.1.0 -->
 
 ## Entry points
 - `text-message.handler.js` — main text router, called at whatsapp-bot.js:523
@@ -19,10 +19,10 @@ Full index: `CLAUDE.index.md`
 | … | 10 more → `CLAUDE.index.md` |
 
 ## Who reads this (generated)
-- table `users` (written by `flow-response.handler.js` (+1)) ← read by `bot/scripts/attendance/link-school.js:50:a67cfd10`? · `bot/scripts/generate-coaching-excel.js:52:61dfd735`? (+57)
+- table `users` (written by `flow-response.handler.js` (+1)) ← read by `bot/scripts/attendance/link-school.js:50:a67cfd10`? · `bot/scripts/generate-coaching-excel.js:52:61dfd735`? (+58)
 - table `coaching_sessions` (written by `image-message.handler.js` (+1)) ← read by `bot/scripts/generate-coaching-excel.js:23:5911672a`? · `bot/shared/routes/observe-form-endpoint.js:126:5911672a`? (+54)
 - column `coaching_sessions.status` (written by `text-message.handler.js`) ← read by `bot/scripts/generate-coaching-excel.js:37:48a3661d` · `bot/shared/services/coaching/coaching-flow-buttons.js:30:d2932917` (+28)
-- … 46 more → `CLAUDE.index.md`
+- … 49 more → `CLAUDE.index.md`
 
 ## Never (human)
 _None found in code comments, tests or git log for this directory._
@@ -31,7 +31,7 @@ _None found in code comments, tests or git log for this directory._
 ## Tests (generated)
 - `tests/coaching/fidelity/review-guards.test.js` (image-message.handler.js, voice-message.handler.js)
 - `tests/exam-checker/exam-cancel-name-pending.test.js` (exam-checker.handler.js, text-message.handler.js)
-- … 40 more → `CLAUDE.index.md`
+- … 41 more → `CLAUDE.index.md`
 
 ## Related (generated)
 - skills: `reading-assessment`? · `registration`? · `whatsapp-flows`?

@@ -48,7 +48,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 - `coach-directory.js` ← imported by `bot/scripts/observe-roster.js:217:c827f44f` · `bot/shared/services/observe/observe-calendar.service.js:25:91756517`
 - `debrief-retry-sweep.js` ← imported by `bot/workers/sqs-worker.js:1086:25c334bd` · `bot/shared/services/observe/observe-debrief.service.js:607:4582991a`
 - `google-calendar.client.js` ← imported by `bot/shared/services/observe/observe-calendar.service.js:24:d5a0c5f6`
-- `observe-audio-router.js` ← imported by `bot/shared/handlers/voice-message.handler.js:75:b196c45a` · `bot/whatsapp-bot.js:1785:332f7a6f`
+- `observe-audio-router.js` ← imported by `bot/shared/handlers/voice-message.handler.js:75:b196c45a` · `bot/whatsapp-bot.js:1798:332f7a6f`
 - `observe-binding.service.js` ← imported by `bot/shared/handlers/observe-interactive.handler.js:70:498d5c9e` · `bot/shared/services/observe/observe-audio-router.js:68:14e01d9c` · `bot/shared/services/observe/observe-visit.service.js:156:14e01d9c`
 - `observe-brief-card.js` ← imported by `bot/shared/services/observe/observe-visit.service.js:138:389ba50f`
 - `observe-calendar.service.js` ← imported by `bot/shared/services/observe/observe-schedule.service.js:27:7640e2b6`
@@ -59,7 +59,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 - `observe-completion.js` ← imported by `bot/shared/services/observe/observe-debrief.service.js:544:89b4b2f7`
 - `observe-debrief-guide.js` ← imported by `bot/shared/services/observe/observe-debrief.service.js:34:fa955b63`
 - `observe-debrief.service.js` ← imported by `bot/shared/handlers/observe-interactive.handler.js:45:798d1300` · `bot/workers/sqs-worker.js:451:57f25115` · `bot/shared/services/observe/observe-audio-router.js:134:f35a91d8` · `bot/shared/services/observe/observe-binding.service.js:44:7722fa38` (+3: `python3 kg/kg.py who-reads observe-debrief.service.js`)
-- `observe-draft.service.js` ← imported by `bot/shared/routes/observe-form-endpoint.js:30:e04fd636` · `bot/shared/services/coaching/analysis-processor.service.js:251:39ab9166` · `bot/whatsapp-bot.js:1206:fd16a11e`
+- `observe-draft.service.js` ← imported by `bot/shared/routes/observe-form-endpoint.js:30:e04fd636` · `bot/shared/services/coaching/analysis-processor.service.js:251:39ab9166` · `bot/whatsapp-bot.js:1219:fd16a11e`
 - `observe-edits.service.js` ← imported by `bot/shared/routes/observe-form-endpoint.js:31:0b98aa24` · `bot/shared/services/observe/observe-draft.service.js:38:1a5871cd` · `bot/shared/services/observe/observe-form.service.js:46:1af4ff0c`
 - `observe-form.service.js` ← imported by `bot/shared/handlers/observe-command.handler.js:97:1ebc7340` · `bot/shared/handlers/observe-interactive.handler.js:39:3ef207bc` · `bot/shared/services/observe/observe-draft.service.js:135:71aa66b6` · `bot/shared/services/observe/observe-resume.service.js:79:1a37a421`
 - `observe-framework.js` ← imported by `bot/scripts/generate-observe-flow-json.js:32:8cd71675` · `bot/shared/routes/observe-form-endpoint.js:32:458ce089` · `bot/shared/services/observe/observe-draft.service.js:30:1cd75b0e` · `bot/shared/services/observe/observe-edits.service.js:17:1cd75b0e` (+3: `python3 kg/kg.py who-reads observe-framework.js`)

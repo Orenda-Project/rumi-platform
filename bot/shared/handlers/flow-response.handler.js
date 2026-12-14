@@ -696,8 +696,51 @@ async function handleRegistrationFlow(message, phoneNumber, userId) {
   }
 }
 
+/**
+ * Lesson plan form submitted: build the request from the answers and start the
+ * plan the way a typed topic does (MenuService's awaiting-topic state is
+ * cleared so a later message is not read as a second topic).
+ *
+ * @returns {Promise<boolean>} whether the submission was handled
+ */
+async function handleLessonPlanFormFlow(message, phoneNumber, userId) {
+  let answers = {};
+  try {
+    answers = JSON.parse(message.interactive?.nfm_reply?.response_json || '{}');
+  } catch (error) {
+    logToFile('⚠️ Lesson plan form: unreadable response', { userId, error: error.message });
+  }
+
+  const topic = String(answers.topic || '').trim();
+  if (!userId || !topic) {
+    logToFile('⚠️ Lesson plan form: no topic in the submission', { userId });
+    await WhatsAppService.sendMessage(phoneNumber, 'I did not get a topic. Please tell me the subject, topic and grade.');
+    return true;
+  }
+
+  const { data: user, error } = await supabase.from('users').select('*').eq('id', userId).maybeSingle();
+  if (error || !user) {
+    logToFile('❌ Lesson plan form: teacher not found', { userId, error: error?.message });
+    return false;
+  }
+
+  const MenuService = require('../services/menu.service');
+  const waiting = await MenuService.checkAwaitingLessonPlanTopic(userId).catch(() => null);
+  await MenuService.clearAwaitingLessonPlanTopic(userId).catch(() => {});
+
+  const LessonPlanForm = require('../services/lesson-plan-form.service');
+  const request = LessonPlanForm.requestText(answers, user.country);
+  const language = waiting?.language || user.preferred_language || 'en';
+  logToFile('📝 Lesson plan form submitted', { userId, subject: answers.subject, grade: answers.grade });
+
+  const { startLessonPlanFromForm } = require('./text-message.handler');
+  await startLessonPlanFromForm(phoneNumber, request, user, waiting?.sessionId || null, language);
+  return true;
+}
+
 module.exports = {
   handleFlowResponse,
+  handleLessonPlanFormFlow,
   handleReadingAssessmentFlow,
   handleAttendanceSetupFlow,
   handleAttendanceMarkingFlow,

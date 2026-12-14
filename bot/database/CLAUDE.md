@@ -1,7 +1,7 @@
 # database — Reference SQL for a bot database: an old base schema plus hand-run migrations
 Full index: `CLAUDE.index.md`
 
-<!-- kg:meta repo=rumi-platform dir=bot/database kg=06e5b3ebf44c gen=0c5f790a45ca overflow=21 rendered=2026-12-14 kg.py=1.1.0 -->
+<!-- kg:meta repo=rumi-platform dir=bot/database kg=06e5b3ebf44c gen=3e49bfb2e39d overflow=21 rendered=2026-12-14 kg.py=1.1.0 -->
 
 ## Entry points
 - `migrations/` — numbered and unnumbered .sql files, applied by hand in the SQL editor
@@ -17,8 +17,8 @@ Full index: `CLAUDE.index.md`
 | `schema.sql` | Original v3.0 base schema (users, conversations, etc.) from Nov 2025; superseded by the canonical infrastructure schema |
 
 ## Who reads this (generated)
-- column `users.id` (written by `schema.sql`) ← read by `bot/scripts/attendance/link-school.js:50:a67cfd10` · `bot/scripts/generate-coaching-excel.js:53:8bbdcecd` (+52)
-- column `users.phone_number` (written by `schema.sql`) ← read by `bot/scripts/attendance/link-school.js:50:a67cfd10` · `bot/scripts/generate-coaching-excel.js:53:8bbdcecd` (+35)
+- column `users.id` (written by `schema.sql`) ← read by `bot/scripts/attendance/link-school.js:50:a67cfd10` · `bot/scripts/generate-coaching-excel.js:53:8bbdcecd` (+53)
+- column `users.phone_number` (written by `schema.sql`) ← read by `bot/scripts/attendance/link-school.js:50:a67cfd10` · `bot/scripts/generate-coaching-excel.js:53:8bbdcecd` (+36)
 - column `lesson_plans.id` (written by `schema.sql`) ← read by `bot/shared/database/bot-helpers.js:554:5950c690` · `bot/shared/routes/quiz-flow-endpoint.js:159:d69ad1fa` (+15)
 - column `users.name` (written by `schema.sql`) ← read by `bot/scripts/attendance/link-school.js:50:a67cfd10` · `bot/scripts/observe-roster.js:81:44b70a83` (+15)
 - column `lesson_plans.created_at` (written by `schema.sql`) ← read by `bot/shared/database/bot-helpers.js:554:5950c690` · `bot/shared/routes/quiz-flow-endpoint.js:159:d69ad1fa` (+12)
