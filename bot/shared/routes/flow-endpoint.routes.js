@@ -71,6 +71,7 @@ const {
   handleExamConfirmBack
 } = require('./exam-confirm-endpoint');
 const { handleObserveFormRequest } = require('./observe-form-endpoint');
+const { handleLessonPlanFlowRequest } = require('./lesson-plan-endpoint');
 
 /**
  * Handle attendance marking flow data requests
@@ -931,6 +932,30 @@ router.post('/observe-form', async (req, res) => {
     res.send(encryptedResponse);
   } catch (error) {
     logToFile('Flow endpoint error', { endpoint: 'observe-form', error: error.message, stack: error.stack });
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// ============================================================
+// LESSON PLAN FORM ENDPOINT — subject, grade and topic for a new lesson plan
+// (the menu's Lesson plan choice, Meta only). flow_token is "lpform_<userId>";
+// the form completes in chat (flow-response.handler.js).
+// ============================================================
+
+router.post('/lesson-plan', async (req, res) => {
+  try {
+    if (!FlowEncryptionService.isConfigured()) {
+      logToFile('Flow encryption not configured', { endpoint: 'lesson-plan' });
+      return res.status(500).json({ error: 'Flow encryption not configured' });
+    }
+    const encryptedResponse = await FlowEncryptionService.processEncryptedRequest(
+      req.body,
+      async (decryptedData) => await handleLessonPlanFlowRequest(decryptedData)
+    );
+    res.set('Content-Type', 'text/plain');
+    res.send(encryptedResponse);
+  } catch (error) {
+    logToFile('Flow endpoint error', { endpoint: 'lesson-plan', error: error.message, stack: error.stack });
     res.status(500).json({ error: error.message });
   }
 });

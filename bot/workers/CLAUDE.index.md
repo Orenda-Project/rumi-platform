@@ -29,7 +29,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 - `lesson-plan-generation.worker.js` ← imported by `bot/workers/sqs-worker.js:55:da59a648`
 - `pic-lp-kieai.worker.js` ← imported by `bot/workers/sqs-worker.js:373:06f0c297`
 - `quiz-job-handler.js` ← imported by `bot/workers/sqs-worker.js:398:7c80559f`
-- `sqs-worker.js` ← imported by `bot/whatsapp-bot.js:2125:c9761363`
+- `sqs-worker.js` ← imported by `bot/whatsapp-bot.js:2138:c9761363`
 - `testpaper.worker.js` ← imported by `bot/workers/sqs-worker.js:471:808ff62a`
 - `video-generation.worker.js` ← imported by `bot/workers/sqs-worker.js:56:68faed42`
 - column `coaching_sessions.conversation_state` (written by `stale-session.worker.js`) ← read by `bot/scripts/generate-coaching-excel.js:36:950960b9` · `bot/shared/handlers/image-message.handler.js:108:d4e5cc64` · `bot/shared/handlers/text-message.handler.js:1336:a619795a` · `bot/shared/services/coaching/coaching-flow-buttons.js:30:d2932917` (+4: `python3 kg/kg.py who-reads coaching_sessions.conversation_state`)

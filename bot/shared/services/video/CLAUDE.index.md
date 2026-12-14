@@ -20,7 +20,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 - `video-assembly.service.js` ← imported by `bot/workers/video-generation.worker.js:22:4d7ea422`
 - `video-image.service.js` ← imported by `bot/workers/video-generation.worker.js:20:180cc7e7`
 - `video-job-queue.service.js` ← imported by `bot/shared/services/video/video-orchestrator.service.js:11:d8787dd6`
-- `video-orchestrator.service.js` ← imported by `bot/shared/handlers/text-message.handler.js:23:f0074ff4` · `bot/shared/handlers/voice-message.handler.js:12:f0074ff4` · `bot/shared/services/menu.service.js:360:36b15dd1` · `bot/whatsapp-bot.js:827:fcc016b3`
+- `video-orchestrator.service.js` ← imported by `bot/shared/handlers/text-message.handler.js:23:f0074ff4` · `bot/shared/handlers/voice-message.handler.js:12:f0074ff4` · `bot/shared/services/menu.service.js:365:36b15dd1` · `bot/whatsapp-bot.js:827:fcc016b3`
 - `video-script.service.js` ← imported by `bot/workers/video-generation.worker.js:19:6c0be82d`
 - `video-session.service.js` ← imported by `bot/workers/video-generation.worker.js:18:fab5e61f` · `bot/shared/services/video/video-assembly.service.js:59:9a8bf4ba` · `bot/shared/services/video/video-orchestrator.service.js:10:9a8bf4ba`
 - `video-watermark.service.js` ← imported by `bot/shared/services/video/video-assembly.service.js:113:a14408b1`

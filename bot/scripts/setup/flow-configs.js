@@ -176,6 +176,14 @@ const FLOW_CONFIGS = [
     envVar: 'OBSERVE_FORM_FLOW_ID',
     categories: ['OTHER'],
   },
+  {
+    name: 'Lesson Plan Request',
+    jsonPath: path.join(FLOWS_DIR, 'lesson-plan-request-flow.json'),
+    type: 'endpoint',
+    endpointPath: '/api/flows/lesson-plan',
+    envVar: 'LESSON_PLAN_FLOW_ID',
+    categories: ['OTHER'],
+  },
 ];
 
 /** The flow names that a complete setup must have registered. */

@@ -2654,7 +2654,25 @@ function parseStyleFromButtonId(buttonId) {
   return 'infographic'; // Default for invalid IDs
 }
 
+/**
+ * Start a lesson plan from the lesson-plan form (flow-response.handler.js):
+ * the same path a typed topic takes after the menu's Lesson plan choice
+ * (curriculum intercept, then the queued Gamma plan).
+ *
+ * @param {string} from - The teacher's channel identifier
+ * @param {string} requestText - "Topic: X. Subject: Y. Grade: Z." built from the form
+ * @param {object} user - users row
+ * @param {string|null} sessionId
+ * @param {string} language - The teacher's language
+ */
+async function startLessonPlanFromForm(from, requestText, user, sessionId, language) {
+  const noTyping = { stop: () => {} };
+  if (await tryCurriculumLessonPlanServe(from, requestText, user, language)) return;
+  await handleLessonPlanRequest(from, requestText, user, sessionId, language, noTyping);
+}
+
 module.exports = {
+  startLessonPlanFromForm,
   handleTextMessage,
   parseStyleFromButtonId,
   evaluateHomeworkTrigger, // exported for trigger unit tests

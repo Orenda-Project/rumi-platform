@@ -45,7 +45,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 - table `reading_assessments` (written by `whatsapp-bot.js`) ← read by `dashboard/database/queries.js:748:4337985e`? · `dashboard/routes/portal.routes.js:1458:4337985e`? · `bot/shared/handlers/text-message.handler.js:1082:4337985e`? · `bot/shared/handlers/voice-message.handler.js:266:4337985e`? (+10: `python3 kg/kg.py who-reads reading_assessments`)
 - env `CONSOLE_BIND` read at `bot/whatsapp-bot.js:91:9c32309b`
 - env `GATEWAY_QUEUE_MODE` read at `bot/whatsapp-bot.js:292:04305bc4`
-- env `NODE_ENV` read at `bot/whatsapp-bot.js:1934:3d55fed5`
+- env `NODE_ENV` read at `bot/whatsapp-bot.js:1947:3d55fed5`
 - env `PORT` read at `bot/whatsapp-bot.js:91:9c32309b`
 
 ## Tests (all, generated)

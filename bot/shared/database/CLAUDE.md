@@ -1,7 +1,7 @@
 # database — Supabase helpers, dashboard analytics queries and base schema
 Full index: `CLAUDE.index.md`
 
-<!-- kg:meta repo=rumi-platform dir=bot/shared/database kg=adde4c8e171a gen=5cf2399f4888 overflow=49 rendered=2026-12-14 kg.py=1.1.0 -->
+<!-- kg:meta repo=rumi-platform dir=bot/shared/database kg=7d5249721f00 gen=c36ce1b59a3b overflow=49 rendered=2026-12-14 kg.py=1.1.0 -->
 
 ## Entry points
 - `bot-helpers.js` — users, channel identities, send targets and sessions
@@ -17,9 +17,9 @@ Full index: `CLAUDE.index.md`
 | `schema.sql` | Base Supabase schema (users, conversations, audio_sessions, lesson_plans, teacher_progress, teacher_facts, videos) |
 
 ## Who reads this (generated)
-- table `users` (written by `bot-helpers.js`) ← read by `bot/scripts/attendance/link-school.js:50:a67cfd10`? · `bot/scripts/generate-coaching-excel.js:52:61dfd735`? (+56)
-- column `users.id` (written by `schema.sql`) ← read by `bot/scripts/attendance/link-school.js:50:a67cfd10` · `bot/scripts/generate-coaching-excel.js:53:8bbdcecd` (+52)
-- column `users.phone_number` (written by `bot-helpers.js` (+1)) ← read by `bot/scripts/attendance/link-school.js:50:a67cfd10` · `bot/scripts/generate-coaching-excel.js:53:8bbdcecd` (+35)
+- table `users` (written by `bot-helpers.js`) ← read by `bot/scripts/attendance/link-school.js:50:a67cfd10`? · `bot/scripts/generate-coaching-excel.js:52:61dfd735`? (+57)
+- column `users.id` (written by `schema.sql`) ← read by `bot/scripts/attendance/link-school.js:50:a67cfd10` · `bot/scripts/generate-coaching-excel.js:53:8bbdcecd` (+53)
+- column `users.phone_number` (written by `bot-helpers.js` (+1)) ← read by `bot/scripts/attendance/link-school.js:50:a67cfd10` · `bot/scripts/generate-coaching-excel.js:53:8bbdcecd` (+36)
 - table `lesson_plans` (written by `bot-helpers.js`) ← read by `bot/shared/routes/quiz-flow-endpoint.js:158:611f2601`? · `bot/shared/services/coaching/fidelity/fidelity-session.js:56:58e633e9`? (+19)
 - column `lesson_plans.id` (written by `schema.sql`) ← read by `bot/shared/routes/quiz-flow-endpoint.js:159:d69ad1fa` · `bot/shared/services/coaching/fidelity/fidelity-session.js:56:58e633e9` (+15)
 - … 42 more → `CLAUDE.index.md`

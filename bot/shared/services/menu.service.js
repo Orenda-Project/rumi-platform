@@ -303,9 +303,14 @@ class MenuService {
   static async _handleLessonPlanningChoice(userId, sessionId, from, language) {
     const redis = redisService.redis;
 
-    const message = require('./onboarding-copy').lessonPlanPrompt(language);
-
-    await WhatsAppService.sendMessage(from, message);
+    // The form (subject, grade, topic) where this channel draws Flows and one
+    // is configured; otherwise the typed prompt. The awaiting-topic state below
+    // is set either way, so typing the topic still works with the form open.
+    const formSent = await require('./lesson-plan-form.service').sendForm(from, userId);
+    if (!formSent) {
+      const message = require('./onboarding-copy').lessonPlanPrompt(language);
+      await WhatsAppService.sendMessage(from, message);
+    }
 
     // Issue #57 FIX: Store in Redis (like video flow does) so topic reply is processed correctly
     const stateKey = `user:${userId}:awaiting_lesson_plan_topic`;

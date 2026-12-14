@@ -1,7 +1,7 @@
 # messaging — Channel drivers (Meta, Baileys, Slack, Discord, Matrix) and their inbound adapters
 Full index: `CLAUDE.index.md`
 
-<!-- kg:meta repo=rumi-platform dir=bot/shared/services/messaging kg=2237d9ec14ec gen=e4289926b6e9 overflow=84 rendered=2026-12-14 kg.py=1.1.0 -->
+<!-- kg:meta repo=rumi-platform dir=bot/shared/services/messaging kg=b3185116a1d6 gen=8105aa0c1ef9 overflow=84 rendered=2026-12-14 kg.py=1.1.0 -->
 
 ## Entry points
 - `index.js` — driver router behind whatsapp.service; picks driver by identifier prefix
@@ -18,7 +18,7 @@ Full index: `CLAUDE.index.md`
 
 ## Who reads this (generated)
 - `channel-registry.js` ← imported by `bot/scripts/setup/doctor.js:41:90458071` · `bot/scripts/setup/graduate.js:45:218140d6` (+21)
-- `matrix-outbound-relay.js` ← imported by `bot/whatsapp-bot.js:2001:40b0ef8b` · `bot/workers/sqs-worker.js:43:a34259b4` (+5)
+- `channel-capabilities.js` ← imported by `bot/shared/handlers/text-message.handler.js:54:073ea19e` · `bot/shared/services/exam-checker/exam-checker.orchestrator.js:15:27b40de4` (+5)
 - … 43 more → `CLAUDE.index.md`
 
 ## Never (human)
