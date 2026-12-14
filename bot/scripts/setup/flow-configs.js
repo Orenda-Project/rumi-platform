@@ -188,7 +188,7 @@ const FLOW_CONFIGS = [
     categories: ['OTHER'],
   },
   {
-    name: 'Lesson Plan Request',
+    name: 'Lesson Plan Request v2',
     jsonPath: path.join(FLOWS_DIR, 'lesson-plan-request-flow.json'),
     type: 'endpoint',
     endpointPath: '/api/flows/lesson-plan',

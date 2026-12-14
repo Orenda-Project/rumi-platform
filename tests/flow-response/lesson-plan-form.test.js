@@ -101,6 +101,15 @@ describe('lesson-plan form data', () => {
     expect(data.grades.find((g) => g.id === 'grade_4').title).toBe('हि Grade 4');
   });
 
+  it('shows the field labels, hints and button in the teacher\'s language, within WhatsApp\'s limits', async () => {
+    const { LessonPlanForm } = loadForm({ translate: (labels) => labels.map((l) => `हि ${l}`) });
+    const data = await LessonPlanForm.formData(TEACHER);
+    ['subject_label', 'grade_label', 'topic_label', 'details_label', 'topic_hint', 'details_hint', 'button']
+      .forEach((key) => expect(data[key]).toMatch(/^हि /));
+    ['subject_label', 'grade_label', 'topic_label', 'details_label']
+      .forEach((key) => expect([...data[key]].length).toBeLessThanOrEqual(20));
+  });
+
   it('reads saved grades written as an array, JSON text or comma text', () => {
     const { LessonPlanForm } = loadForm();
     const { savedValues } = LessonPlanForm._internal;

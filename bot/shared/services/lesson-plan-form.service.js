@@ -8,10 +8,9 @@
  * path stays live while the form is open (the awaiting-topic state is still
  * set), so a teacher who types instead of tapping still gets a plan.
  *
- * The form's heading, intro and dropdown titles are translated into the
- * teacher's chosen language through the outbound language guard; field labels
- * and the button stay English in the Flow JSON (Meta's labels are static
- * strings there).
+ * The form's heading, intro, field labels, hints, button and dropdown titles
+ * are translated into the teacher's chosen language through the outbound
+ * language guard (the Flow JSON reads every one of them from data).
  *
  * Flow: docs/flows/lesson-plan-request-flow.json, endpoint /api/flows/lesson-plan
  * (lesson-plan-endpoint.js serves INIT), completion in flow-response.handler.js.
@@ -28,6 +27,18 @@ const OPTION_TITLE_MAX = 30; // Dropdown option title limit
 const TEXT_MAX = 80; // heading limit; the intro is kept short too
 
 const HEADING = 'Plan a lesson';
+// Field labels, hints and the button; WhatsApp caps a field label at 20
+// characters, a hint at 80 and the button at 35.
+const LABELS = Object.freeze({
+  subject_label: 'Subject', grade_label: 'Grade', topic_label: 'Topic', details_label: 'Anything else',
+});
+const HINTS = Object.freeze({
+  topic_hint: 'For example: Fractions', details_hint: 'A learning goal, class size or materials',
+});
+const BUTTON = 'Create lesson plan';
+const LABEL_MAX = 20;
+const HINT_MAX = 80;
+const BUTTON_MAX = 35;
 const INTRO = 'Pick the subject and grade, and tell me the topic. Your plan arrives in about 2 minutes.';
 
 // Lazy: these pull in large graphs (DB client, the language guard's LLM client).
@@ -86,6 +97,16 @@ function withTimeout(promise, ms, fallback) {
   return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
 }
 
+/** A set of English strings in the teacher's language, each capped (unchanged on failure or timeout). */
+async function translateSet(to, strings, max) {
+  const keys = Object.keys(strings);
+  const english = keys.map((k) => strings[k]);
+  const translated = await withTimeout(
+    languageGuard().translateLabelsFor(to, english, max), TRANSLATE_TIMEOUT_MS, english,
+  );
+  return Object.fromEntries(keys.map((k, i) => [k, String(translated[i] || strings[k]).slice(0, max)]));
+}
+
 /** Option titles in the teacher's language (unchanged on any failure or timeout). */
 async function translateOptions(to, options) {
   const titles = options.map((o) => o.title);
@@ -105,8 +126,11 @@ async function translateOptions(to, options) {
 async function formData(teacher) {
   const to = teacher?.phone_number || '';
   const subjects = subjectsForCountry(teacher?.country);
-  const [copy, subjectOptions, gradeOptions] = await Promise.all([
+  const [copy, labels, hints, button, subjectOptions, gradeOptions] = await Promise.all([
     withTimeout(languageGuard().translateLabelsFor(to, [HEADING, INTRO], TEXT_MAX * 2), TRANSLATE_TIMEOUT_MS, [HEADING, INTRO]),
+    translateSet(to, LABELS, LABEL_MAX),
+    translateSet(to, HINTS, HINT_MAX),
+    translateSet(to, { button: BUTTON }, BUTTON_MAX),
     translateOptions(to, subjects),
     translateOptions(to, GRADES_DROPDOWN),
   ]);
@@ -114,6 +138,9 @@ async function formData(teacher) {
   const data = {
     heading: String(copy[0] || HEADING).slice(0, TEXT_MAX),
     intro: copy[1] || INTRO,
+    ...labels,
+    ...hints,
+    ...button,
     subjects: subjectOptions,
     grades: gradeOptions,
   };

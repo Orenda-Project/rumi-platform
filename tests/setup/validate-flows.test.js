@@ -100,7 +100,7 @@ function buildCompleteState(overrides = {}) {
         flowId: 'flow_of_15', status: 'PUBLISHED', envVar: 'OBSERVE_FORM_FLOW_ID',
         type: 'endpoint', endpointPath: '/api/flows/observe-form', registeredAt: now,
       },
-      'Lesson Plan Request': {
+      'Lesson Plan Request v2': {
         flowId: 'flow_lp_16', status: 'PUBLISHED', envVar: 'LESSON_PLAN_FLOW_ID',
         type: 'endpoint', endpointPath: '/api/flows/lesson-plan', registeredAt: now,
       },
