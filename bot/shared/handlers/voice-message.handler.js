@@ -30,6 +30,7 @@ const supabase = require('../config/supabase');
 const { detectRequestedLanguage } = require('../utils/language-detection');
 // Language cache for ASR routing based on user preference
 const { getUserLanguage, setUserLanguage } = require('../utils/language-cache');
+const { isAutoDetectEnabled, mayAutoChangeLanguage } = require('../config/language-policy');
 const tts = require('../services/tts'); // the voice gateway: TTS_PROVIDER* decides who speaks; unset = today's voice
 const { deliverTts } = require('../services/tts/deliver');
 
@@ -925,16 +926,17 @@ async function handleVoiceMessage(message, from, user = null) {
     // Get current language preference using user ID
     const currentUserLanguage = user ? await getUserLanguage(user.id) : 'en';
 
-    // BUG FIX: Check if user has locked their language preference
-    // If language_locked = true, use their preferred_language instead of GPT detection
-    // This prevents auto-detection from overriding explicit user choice
-    if (user && user.language_locked === true) {
+    // A locked language, or a deployment with auto-detection switched off
+    // (RUMI_FEATURE_LANGUAGE_AUTODETECT=off), uses the teacher's chosen
+    // language instead of what GPT detected in the voice note.
+    if (!mayAutoChangeLanguage(user)) {
       logToFile('Language preference is LOCKED - using user preference over GPT detection', {
+        autoDetectEnabled: isAutoDetectEnabled(),
         gptDetected: detectedLanguage,
-        userPreference: user.preferred_language,
-        using: user.preferred_language
+        userPreference: user?.preferred_language,
+        using: user?.preferred_language || currentUserLanguage
       });
-      detectedLanguage = user.preferred_language || currentUserLanguage;
+      detectedLanguage = user?.preferred_language || currentUserLanguage;
     } else {
       // Auto-detect mode: GPT detection is used (detectedLanguage already set above)
       logToFile('Language preference is UNLOCKED - using GPT detection', {
@@ -944,8 +946,9 @@ async function handleVoiceMessage(message, from, user = null) {
       });
     }
 
-    // Check if user said a language switch command
-    const overrideLanguage = detectLanguageOverride(transcription);
+    // Check if user said a language switch command ("speak in Urdu"). With
+    // auto-detection off, only /language changes the language.
+    const overrideLanguage = isAutoDetectEnabled() ? detectLanguageOverride(transcription) : null;
     if (overrideLanguage && overrideLanguage !== currentUserLanguage) {
       // Update user's language preference using user ID
       if (user) {

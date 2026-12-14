@@ -20,7 +20,8 @@ const CoachingSessionService = require('./coaching-session.service');
 const ElevenLabsService = require('../elevenlabs.service');
 const tts = require('../tts'); // the voice gateway: TTS_PROVIDER* decides who speaks; unset = today's voice
 const { deliverTts } = require('../tts/deliver');
-const { getUserLanguage, setUserLanguage } = require('../../utils/language-cache');
+const { getUserLanguage, setUserLanguage, isLanguageLocked } = require('../../utils/language-cache');
+const { mayAutoChangeLanguage } = require('../../config/language-policy');
 const { TEMP_DIR } = require('../../utils/constants');
 const { NUM_REFLECTIVE_QUESTIONS } = require('../../config/coaching-debrief.config');
 const { getCoachingMessage } = require('../../config/coaching-messages');
@@ -269,7 +270,11 @@ class ReflectiveConversationService {
       // Check if language changed and update immediately
       let newConversationLanguage = session.conversation_state.conversation_language;
 
-      if (language && language !== session.conversation_state.conversation_language) {
+      // A reply in another language switches the conversation (and the
+      // teacher's preference) only when Rumi may change languages on its own:
+      // never for a language the teacher chose, never with auto-detection off.
+      if (language && language !== session.conversation_state.conversation_language
+          && mayAutoChangeLanguage({ language_locked: await isLanguageLocked(session.user_id) })) {
         logToFile('🔄 Language change detected in response', {
           coachingSessionId,
           previousLanguage: session.conversation_state.conversation_language,

@@ -27,7 +27,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 - `env-catalog.js` ← imported by `bot/console/routes/api.js:17:3983811d` · `bot/console/routes/pages.js:16:66a578cf`
 - `features.js` ← imported by `bot/console/routes/api.js:144:51a85b5e` · `bot/console/routes/pages.js:72:3de1e96f`
 - `first-run.js` ← imported by `bot/console/routes/pages.js:17:6461d651`
-- `index.js` ← imported by `bot/whatsapp-bot.js:86:5945be51` · `bot/console/server.js:37:d5d102af`
+- `index.js` ← imported by `bot/whatsapp-bot.js:89:5945be51` · `bot/console/server.js:37:d5d102af`
 - `live-state.js` ← imported by `bot/console/features.js:23:fc5d243f`
 - `pipeline-map.js` ← imported by `bot/console/routes/pages.js:18:d1379d95`
 - `redaction.js` ← imported by `bot/console/routes/api.js:18:734b49d2`

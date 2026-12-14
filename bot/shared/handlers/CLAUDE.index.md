@@ -23,16 +23,16 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 
 ## Who reads this (all, generated)
 - `attendance-flow.handler.js` ← imported by `bot/shared/routes/attendance-marking-endpoint.js:23:3587ca60` · `bot/shared/handlers/flow-response.handler.js:51:3a1c2f8f`
-- `edit-class-trigger.js` ← imported by `bot/shared/handlers/text-message.handler.js:92:b14a7b6b`
-- `exam-checker.handler.js` ← imported by `bot/whatsapp-bot.js:26:ca546162` · `bot/shared/handlers/flow-response.handler.js:131:f343c294` · `bot/shared/handlers/image-message.handler.js:217:f343c294` · `bot/shared/handlers/text-message.handler.js:355:f343c294`
-- `flow-response.handler.js` ← imported by `bot/whatsapp-bot.js:1212:edad08fd`
-- `homework-trigger.js` ← imported by `bot/shared/handlers/text-message.handler.js:91:ae25a601`
+- `edit-class-trigger.js` ← imported by `bot/shared/handlers/text-message.handler.js:94:b14a7b6b`
+- `exam-checker.handler.js` ← imported by `bot/whatsapp-bot.js:26:ca546162` · `bot/shared/handlers/flow-response.handler.js:131:f343c294` · `bot/shared/handlers/image-message.handler.js:217:f343c294` · `bot/shared/handlers/text-message.handler.js:357:f343c294`
+- `flow-response.handler.js` ← imported by `bot/whatsapp-bot.js:1215:edad08fd`
+- `homework-trigger.js` ← imported by `bot/shared/handlers/text-message.handler.js:93:ae25a601`
 - `image-message.handler.js` ← imported by `bot/whatsapp-bot.js:25:628aef62`
 - `lesson-plan-v2.handler.js` ← imported by `bot/shared/handlers/text-message.handler.js:20:d0e3c8d0`
-- `observe-command.handler.js` ← imported by `bot/shared/handlers/text-message.handler.js:656:a40b06df`
-- `observe-interactive.handler.js` ← imported by `bot/whatsapp-bot.js:542:3b7db69d`
+- `observe-command.handler.js` ← imported by `bot/shared/handlers/text-message.handler.js:659:a40b06df`
+- `observe-interactive.handler.js` ← imported by `bot/whatsapp-bot.js:545:3b7db69d`
 - `portal-command.handler.js` ← imported by `bot/shared/handlers/text-message.handler.js:15:625e6e99`
-- `testpaper-trigger.js` ← imported by `bot/whatsapp-bot.js:27:f7170961` · `bot/shared/handlers/text-message.handler.js:93:6393201a`
+- `testpaper-trigger.js` ← imported by `bot/whatsapp-bot.js:27:f7170961` · `bot/shared/handlers/text-message.handler.js:95:6393201a`
 - `text-message.handler.js` ← imported by `bot/whatsapp-bot.js:23:9dea7e4b`
 - `voice-message.handler.js` ← imported by `bot/whatsapp-bot.js:24:bedba29b`
 - column `chat_sessions.conversation_state` (written by `text-message.handler.js`, `voice-message.handler.js`) ← read by `bot/shared/services/observe/observe-audio-router.js:78:a438adbf`
@@ -62,15 +62,15 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 - table `users` (written by `flow-response.handler.js`, `observe-command.handler.js`) ← read by `bot/scripts/attendance/link-school.js:50:a67cfd10`? · `bot/scripts/generate-coaching-excel.js:52:61dfd735`? · `bot/scripts/observe-roster.js:80:355943ca`? · `bot/shared/database/bot-helpers.js:17:61dfd735`? (+53: `python3 kg/kg.py who-reads users`)
 - env `ATTENDANCE_MARKING_FLOW_ID` read at `bot/shared/handlers/attendance-flow.handler.js:27:e080b7be` · `bot/shared/handlers/flow-response.handler.js:68:e080b7be`
 - env `ATTENDANCE_SETUP_FLOW_ID` read at `bot/shared/handlers/attendance-flow.handler.js:26:84baca7c` · `bot/shared/handlers/flow-response.handler.js:67:84baca7c`
-- env `EDIT_CLASS_FLOW_ID` read at `bot/shared/handlers/text-message.handler.js:1768:0199769b`
+- env `EDIT_CLASS_FLOW_ID` read at `bot/shared/handlers/text-message.handler.js:1730:0199769b`
 - env `EXAM_CHECKER_ENABLED` read at `bot/shared/handlers/exam-checker.handler.js:138:199f59e2`
 - env `EXAM_CHECKER_STUDENTS_FLOW_ID` read at `bot/shared/handlers/exam-checker.handler.js:498:2a981122` · `bot/shared/handlers/flow-response.handler.js:129:4263f443`
-- env `HOMEWORK_FLOW_ID` read at `bot/shared/handlers/text-message.handler.js:1731:67c42c85`
-- env `READING_ASSESSMENT_FLOW_ID` read at `bot/shared/handlers/flow-response.handler.js:62:bd405b9f` · `bot/shared/handlers/text-message.handler.js:715:59967b0b`
+- env `HOMEWORK_FLOW_ID` read at `bot/shared/handlers/text-message.handler.js:1693:67c42c85`
+- env `READING_ASSESSMENT_FLOW_ID` read at `bot/shared/handlers/flow-response.handler.js:62:bd405b9f` · `bot/shared/handlers/text-message.handler.js:718:59967b0b`
 - env `REGISTRATION_FLOW_ID` read at `bot/shared/handlers/flow-response.handler.js:88:99a2307f`
-- env `SETTINGS_FLOW_ID` read at `bot/shared/handlers/text-message.handler.js:1647:c90109a7`
-- env `STATUS_FLOW_ID` read at `bot/shared/handlers/text-message.handler.js:1698:2a13f672`
-- env `STUDENT_VIDEOS_FLOW_ID` read at `bot/shared/handlers/text-message.handler.js:906:c4b23c5c`
+- env `SETTINGS_FLOW_ID` read at `bot/shared/handlers/text-message.handler.js:1609:c90109a7`
+- env `STATUS_FLOW_ID` read at `bot/shared/handlers/text-message.handler.js:1660:2a13f672`
+- env `STUDENT_VIDEOS_FLOW_ID` read at `bot/shared/handlers/text-message.handler.js:909:c4b23c5c`
 
 ## Tests (all, generated)
 - `attendance-flow.handler.js` ← `bot/tests/handlers/attendance-flow.test.js` · `tests/attendance/review-hardening.test.js`

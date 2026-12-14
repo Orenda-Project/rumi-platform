@@ -5,16 +5,16 @@
  * Uses data_api_version 3.0 with encrypted data exchange.
  *
  * Flow screens (split-screen + conditional org):
- *   PERSONAL_INFO → REGION_INFO (if PK) → PROFESSIONAL_INFO → SUCCESS (if org != "other")
- *   PERSONAL_INFO → REGION_INFO (if PK) → PROFESSIONAL_INFO → ORG_DETAILS → SUCCESS (if org == "other")
- *   PERSONAL_INFO → PROFESSIONAL_INFO (if not PK) → SUCCESS
- *   PERSONAL_INFO → PROFESSIONAL_INFO (if not PK) → ORG_DETAILS → SUCCESS (if org == "other")
+ *   PERSONAL_INFO → REGION_INFO (if the country has regions) → PROFESSIONAL_INFO → SUCCESS (if org != "other")
+ *   PERSONAL_INFO → REGION_INFO (if the country has regions) → PROFESSIONAL_INFO → ORG_DETAILS → SUCCESS (if org == "other")
+ *   PERSONAL_INFO → PROFESSIONAL_INFO (no regions) → SUCCESS
+ *   PERSONAL_INFO → PROFESSIONAL_INFO (no regions) → ORG_DETAILS → SUCCESS (if org == "other")
  *
  * PERSONAL_INFO: full_name, country
- *   Endpoint provides: countries (dropdown data-source)
+ *   Endpoint provides: countries (dropdown data-source; REGISTRATION_COUNTRIES narrows it)
  *
- * REGION_INFO: region (only for Pakistan users)
- *   Endpoint provides: regions (dropdown data-source)
+ * REGION_INFO: region (countries with a region list: Pakistan, India)
+ *   Endpoint provides: regions (that country's regions only)
  *
  * PROFESSIONAL_INFO: organization, organization_other, school_name, grade, subjects
  *   Endpoint provides: organizations, grades, subjects (dropdown data-sources)
@@ -36,7 +36,7 @@ const { logToFile } = require('../utils/logger');
 const redisService = require('../services/cache/railway-redis.service');
 const {
   COUNTRIES_DROPDOWN,
-  REGIONS_DROPDOWN,
+  regionsForCountry,
   ORGANIZATIONS_DROPDOWN,
   GRADES_DROPDOWN,
   SUBJECTS_DROPDOWN
@@ -107,7 +107,7 @@ async function handleRegistrationDataExchange(userId, screen, screenData, flowTo
 
 /**
  * Handle PERSONAL_INFO screen submission
- * Split-screen routing - PK goes to REGION_INFO, others skip to PROFESSIONAL_INFO
+ * Split-screen routing - a country with regions goes to REGION_INFO, others skip to PROFESSIONAL_INFO
  */
 async function handlePersonalInfoSubmit(userId, screenData, flowToken) {
   const fullName = (screenData.full_name || '').trim();
@@ -129,24 +129,24 @@ async function handlePersonalInfoSubmit(userId, screenData, flowToken) {
   };
   await storeRegData(flowToken, regData);
 
-  // Route based on country
-  if (country === 'PK') {
-    // Pakistan users → REGION_INFO screen
+  // Route based on country: a country with a region list asks for the region
+  const regions = regionsForCountry(country);
+  if (regions.length > 0) {
     const response = {
       screen: 'REGION_INFO',
       data: {
-        regions: REGIONS_DROPDOWN
+        regions
       }
     };
 
-    logToFile('📤 PERSONAL_INFO → REGION_INFO (PK user)', {
+    logToFile('📤 PERSONAL_INFO → REGION_INFO', {
       userId, country, response: JSON.stringify(response)
     });
 
     return response;
   }
 
-  // Non-PK users → skip directly to PROFESSIONAL_INFO
+  // No region list for this country → skip directly to PROFESSIONAL_INFO
   const response = {
     screen: 'PROFESSIONAL_INFO',
     data: {
@@ -156,7 +156,7 @@ async function handlePersonalInfoSubmit(userId, screenData, flowToken) {
     }
   };
 
-  logToFile('📤 PERSONAL_INFO → PROFESSIONAL_INFO (non-PK, skipping region)', {
+  logToFile('📤 PERSONAL_INFO → PROFESSIONAL_INFO (no regions, skipping region)', {
     userId, country, response: JSON.stringify(response)
   });
 
@@ -164,7 +164,7 @@ async function handlePersonalInfoSubmit(userId, screenData, flowToken) {
 }
 
 /**
- * Handle REGION_INFO screen submission (new screen for PK users)
+ * Handle REGION_INFO screen submission (countries with a region list)
  * Updates Redis with selected region, navigates to PROFESSIONAL_INFO
  */
 async function handleRegionInfoSubmit(userId, screenData, flowToken) {
@@ -336,19 +336,20 @@ async function handleRegistrationBack(userId, screen, flowToken) {
   }
 
   if (screen === 'PROFESSIONAL_INFO') {
-    // Check if user is PK → go back to REGION_INFO, else → PERSONAL_INFO
+    // A country with regions → back to REGION_INFO, else → PERSONAL_INFO
     const stored = await getRegData(flowToken);
+    const regions = regionsForCountry(stored.country);
 
-    if (stored.country === 'PK') {
+    if (regions.length > 0) {
       return {
         screen: 'REGION_INFO',
         data: {
-          regions: REGIONS_DROPDOWN
+          regions
         }
       };
     }
 
-    // Non-PK user → back to PERSONAL_INFO
+    // No region list → back to PERSONAL_INFO
     return {
       screen: 'PERSONAL_INFO',
       data: {

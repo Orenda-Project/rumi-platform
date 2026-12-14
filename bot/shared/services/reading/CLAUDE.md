@@ -1,7 +1,7 @@
 # reading — Reading assessment pipeline: passage, audio, fluency, pronunciation, report, feedback
 Full index: `CLAUDE.index.md`
 
-<!-- kg:meta repo=rumi-platform dir=bot/shared/services/reading kg=a90f1ca95a7f gen=466e9e4f71bd overflow=31 rendered=2026-11-16 kg.py=1.1.0 -->
+<!-- kg:meta repo=rumi-platform dir=bot/shared/services/reading kg=8cd669a63b4d gen=76ec4f8a9de2 overflow=31 rendered=2026-12-14 kg.py=1.1.0 -->
 
 ## Entry points
 - `analysis.service.js` — orchestrates the analysis pipeline and writes results to reading_assessments
@@ -19,8 +19,8 @@ Full index: `CLAUDE.index.md`
 | … | 7 more → `CLAUDE.index.md` |
 
 ## Who reads this (generated)
-- table `reading_assessments` (written by `analysis.service.js` (+2)) ← read by `bot/shared/handlers/text-message.handler.js:1077:4337985e`? · `bot/shared/handlers/voice-message.handler.js:265:4337985e`? (+13)
-- column `reading_assessments.status` (written by `analysis.service.js` (+2)) ← read by `bot/shared/handlers/voice-message.handler.js:427:1099729a` · `bot/shared/services/context.service.js:170:a69ef692` (+5)
+- table `reading_assessments` (written by `analysis.service.js` (+2)) ← read by `bot/shared/handlers/text-message.handler.js:1080:4337985e`? · `bot/shared/handlers/voice-message.handler.js:266:4337985e`? (+13)
+- column `reading_assessments.status` (written by `analysis.service.js` (+2)) ← read by `bot/shared/handlers/voice-message.handler.js:428:1099729a` · `bot/shared/services/context.service.js:170:a69ef692` (+5)
 - … 27 more → `CLAUDE.index.md`
 
 ## Never (human)

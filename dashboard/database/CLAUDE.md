@@ -1,6 +1,6 @@
 # database — SQL layer: analytics queries, migration runner and migration files
 
-<!-- kg:meta repo=rumi-platform dir=dashboard/database kg=e0142f7f20b1 gen=69d36e20ea87 overflow=0 rendered=2026-12-14 kg.py=1.1.0 -->
+<!-- kg:meta repo=rumi-platform dir=dashboard/database kg=e0142f7f20b1 gen=00894e3b31b2 overflow=0 rendered=2026-12-14 kg.py=1.1.0 -->
 
 ## Entry points
 - `queries.js` — all dashboard analytics queries; take the RLS client (req.dbClient) as first argument
@@ -20,11 +20,11 @@
 
 ## Who reads this (generated)
 - `queries.js` ← imported by `dashboard/index.js:49:4830149d` · `dashboard/services/whatsapp-broadcast.service.js:12:dfc14022`
-- column `broadcast_messages.broadcast_id` (written by `queries.js`) ← read by `bot/whatsapp-bot.js:150:94ad840a`
-- column `broadcast_messages.sent_at` (written by `queries.js`) ← read by `bot/whatsapp-bot.js:233:dcdfb840`
-- column `broadcast_messages.status` (written by `queries.js`) ← read by `bot/whatsapp-bot.js:150:94ad840a`
-- column `broadcast_messages.user_id` (written by `queries.js`) ← read by `bot/whatsapp-bot.js:230:219f5683`
-- table `broadcast_messages` (written by `queries.js`) ← read by `bot/whatsapp-bot.js:149:5e6ab800`?
+- column `broadcast_messages.broadcast_id` (written by `queries.js`) ← read by `bot/whatsapp-bot.js:153:94ad840a`
+- column `broadcast_messages.sent_at` (written by `queries.js`) ← read by `bot/whatsapp-bot.js:236:dcdfb840`
+- column `broadcast_messages.status` (written by `queries.js`) ← read by `bot/whatsapp-bot.js:153:94ad840a`
+- column `broadcast_messages.user_id` (written by `queries.js`) ← read by `bot/whatsapp-bot.js:233:219f5683`
+- table `broadcast_messages` (written by `queries.js`) ← read by `bot/whatsapp-bot.js:152:5e6ab800`?
 
 ## Never (human)
 - Never query with the service-role client; use the request client (req.dbClient) so RLS applies (queries.js:5)
