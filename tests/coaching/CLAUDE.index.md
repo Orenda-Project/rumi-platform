@@ -34,6 +34,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 | `own-coaching-missing-column.test.js` | Pins one-time probing of coaching_sessions.observation_type so pre-migration deployments skip the filter |
 | `reflective-conversation-v12-wiring.test.js` | Source-level guard that reflective-conversation.service uses reflective_corpus and the v12 question generator |
 | `reflective-corpus-extraction.test.js` | Pins extractReflectiveCorpus output shape and that enhanceAnalysisWithReflections re-attaches the corpus |
+| `reflective-question-indic-script.test.js` | (unmapped) |
 | `reflective-question-voice-fallback.test.js` | (unmapped) |
 | `reflective-v12-question-chain.test.js` | Pins the v12 Q1/Q2/Q3 reflective chain: corpus-only Q1, guardrail retry, safe fallback, TTS script gates |
 | `render-commitment-card-image.test.js` | Pins buildCardHtml script, direction, highlight wrapping and bidi spans for the commitment card, no browser needed |
