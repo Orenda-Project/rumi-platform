@@ -148,6 +148,22 @@ function regionsForCountry(countryCode) {
   return REGIONS_BY_COUNTRY[String(countryCode || '').toUpperCase()] || [];
 }
 
+// What the region screen asks, in each country's own terms.
+const REGION_PROMPTS = {
+  PK: 'Please select your region or province.',
+  IN: 'Please select your state or union territory.',
+};
+
+/**
+ * The region screen's prompt for a country (registration Flow v4).
+ *
+ * @param {string|undefined} countryCode
+ * @returns {string}
+ */
+function regionPromptFor(countryCode) {
+  return REGION_PROMPTS[String(countryCode || '').toUpperCase()] || 'Please select your region.';
+}
+
 const ORGANIZATIONS_DROPDOWN = [
   { id: 'fde', title: 'FDE' },
   { id: 'aga_khan', title: 'Aga Khan Foundation' },
@@ -208,6 +224,7 @@ module.exports = {
   REGIONS_DROPDOWN,
   buildCountriesDropdown,
   regionsForCountry,
+  regionPromptFor,
   ORGANIZATIONS_DROPDOWN,
   GRADES_DROPDOWN,
   SUBJECTS_DROPDOWN

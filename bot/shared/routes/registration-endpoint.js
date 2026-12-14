@@ -11,10 +11,11 @@
  *   PERSONAL_INFO → PROFESSIONAL_INFO (no regions) → ORG_DETAILS → SUCCESS (if org == "other")
  *
  * PERSONAL_INFO: full_name, country
- *   Endpoint provides: countries (dropdown data-source; REGISTRATION_COUNTRIES narrows it)
+ *   Endpoint provides: countries (dropdown data-source; REGISTRATION_COUNTRIES narrows it),
+ *   welcome_title and welcome_body (Flow v4: the heading carries BOT_NAME)
  *
  * REGION_INFO: region (countries with a region list: Pakistan, India)
- *   Endpoint provides: regions (that country's regions only)
+ *   Endpoint provides: regions (that country's regions only) and region_prompt (Flow v4)
  *
  * PROFESSIONAL_INFO: organization, organization_other, school_name, grade, subjects
  *   Endpoint provides: organizations, grades, subjects (dropdown data-sources)
@@ -37,10 +38,28 @@ const redisService = require('../services/cache/railway-redis.service');
 const {
   COUNTRIES_DROPDOWN,
   regionsForCountry,
+  regionPromptFor,
   ORGANIZATIONS_DROPDOWN,
   GRADES_DROPDOWN,
   SUBJECTS_DROPDOWN
 } = require('../config/registration-data');
+
+// PERSONAL_INFO's data: the countries and the welcome text (Flow v4 reads the
+// heading from here so it carries the deployment's BOT_NAME). Every response
+// that shows the screen sends all of it.
+function personalInfoData() {
+  const { botName } = require('../config/branding');
+  return {
+    countries: COUNTRIES_DROPDOWN,
+    welcome_title: `Welcome to ${botName}!`,
+    welcome_body: 'Please register to get started with your AI teaching assistant.',
+  };
+}
+
+// REGION_INFO's data for a country: its regions and its prompt.
+function regionInfoData(country) {
+  return { regions: regionsForCountry(country), region_prompt: regionPromptFor(country) };
+}
 
 const REDIS_PREFIX = 'reg_flow:';
 const REDIS_TTL = 3600; // 1 hour
@@ -68,9 +87,7 @@ async function handleRegistrationInit(userId) {
 
   return {
     screen: 'PERSONAL_INFO',
-    data: {
-      countries: COUNTRIES_DROPDOWN
-    }
+    data: personalInfoData()
   };
 }
 
@@ -130,13 +147,10 @@ async function handlePersonalInfoSubmit(userId, screenData, flowToken) {
   await storeRegData(flowToken, regData);
 
   // Route based on country: a country with a region list asks for the region
-  const regions = regionsForCountry(country);
-  if (regions.length > 0) {
+  if (regionsForCountry(country).length > 0) {
     const response = {
       screen: 'REGION_INFO',
-      data: {
-        regions
-      }
+      data: regionInfoData(country)
     };
 
     logToFile('📤 PERSONAL_INFO → REGION_INFO', {
@@ -329,41 +343,31 @@ async function handleRegistrationBack(userId, screen, flowToken) {
     // REGION_INFO → back to PERSONAL_INFO (countries only, no regions)
     return {
       screen: 'PERSONAL_INFO',
-      data: {
-        countries: COUNTRIES_DROPDOWN
-      }
+      data: personalInfoData()
     };
   }
 
   if (screen === 'PROFESSIONAL_INFO') {
     // A country with regions → back to REGION_INFO, else → PERSONAL_INFO
     const stored = await getRegData(flowToken);
-    const regions = regionsForCountry(stored.country);
-
-    if (regions.length > 0) {
+    if (regionsForCountry(stored.country).length > 0) {
       return {
         screen: 'REGION_INFO',
-        data: {
-          regions
-        }
+        data: regionInfoData(stored.country)
       };
     }
 
     // No region list → back to PERSONAL_INFO
     return {
       screen: 'PERSONAL_INFO',
-      data: {
-        countries: COUNTRIES_DROPDOWN
-      }
+      data: personalInfoData()
     };
   }
 
   // Default: go to PERSONAL_INFO
   return {
     screen: 'PERSONAL_INFO',
-    data: {
-      countries: COUNTRIES_DROPDOWN
-    }
+    data: personalInfoData()
   };
 }
 

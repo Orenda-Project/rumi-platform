@@ -112,3 +112,40 @@ describe('registration endpoint routing by country', () => {
     expect(result.data.regions.every((r) => r.id.startsWith('in_'))).toBe(true);
   });
 });
+
+describe('registration Flow v4 (no brand or country written into the form)', () => {
+  const fs = require('fs');
+  const path = require('path');
+  const { handleRegistrationInit } = require('../../bot/shared/routes/registration-endpoint');
+  const { regionPromptFor } = require('../../bot/shared/config/registration-data');
+
+  test('the form itself names no brand, country or country-specific school code', () => {
+    const json = JSON.parse(fs.readFileSync(path.join(__dirname, '../../docs/flows/registration-flow-v4.json'), 'utf8'));
+    const visible = [];
+    const walk = (node) => {
+      if (Array.isArray(node)) node.forEach(walk);
+      else if (node && typeof node === 'object') {
+        ['text', 'label', 'helper-text'].forEach((k) => { if (typeof node[k] === 'string') visible.push(node[k]); });
+        Object.entries(node).forEach(([k, v]) => { if (k !== 'data') walk(v); });
+      }
+    };
+    walk(json.screens);
+    expect(visible.join(' | ')).not.toMatch(/Pakistan|EMIS|Rumi/);
+    expect(visible).toContain('${data.welcome_title}');
+    expect(visible).toContain('${data.region_prompt}');
+  });
+
+  test('INIT supplies the welcome heading with the deployment name', async () => {
+    const result = await handleRegistrationInit('user-1');
+    expect(result.data.welcome_title).toMatch(/^Welcome to .+!$/);
+    expect(result.data.welcome_body).toEqual(expect.any(String));
+  });
+
+  test('the region screen asks in each country\'s own terms', async () => {
+    const india = await handleRegistrationDataExchange('user-1', 'PERSONAL_INFO', { full_name: 'Priya', country: 'IN' }, 'tok-v4-in');
+    expect(india.data.region_prompt).toMatch(/state/i);
+    const pakistan = await handleRegistrationDataExchange('user-2', 'PERSONAL_INFO', { full_name: 'Ali', country: 'PK' }, 'tok-v4-pk');
+    expect(pakistan.data.region_prompt).toMatch(/province/i);
+    expect(regionPromptFor('KE')).toBe('Please select your region.');
+  });
+});
