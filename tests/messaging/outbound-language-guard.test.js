@@ -248,3 +248,12 @@ test('ensureFor translates the step-2 progress message for a Hindi teacher', asy
   expect(await guard.ensureFor('919812345678', '🔄 Step 2/5: Analyzing your teaching using research-based pedagogical frameworks...')).toBe(HINDI);
   expect(create).toHaveBeenCalledTimes(1);
 });
+
+test('romanised Hindi is caught and the model is told to write it in Devanagari', async () => {
+  const { guard, create } = load();
+  const roman = "Agli baar jab aap fractions sikhate hue kisi student ko confused dekhenge, aage badhne se pehle khud se kya puchenge?";
+  expect(await guard.ensureFor('919812345678', roman)).toBe(HINDI);
+  const system = create.mock.calls[0][0].messages[0].content;
+  expect(system).toMatch(/in its usual script/);
+  expect(system).toMatch(/Latin letters/);
+});

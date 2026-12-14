@@ -167,7 +167,8 @@ function systemPrompt(language) {
   const name = entry ? `${entry.english} (${entry.native})` : language;
   return [
     `You translate chat messages that a teaching assistant sends to a teacher into ${name}, written in its usual script.`,
-    `Translate every English part. Leave any part already in ${name} exactly as it is.`,
+    `Translate every English part. Leave any part already in ${name} and in its usual script exactly as it is.`,
+    `Rewrite any ${name} written in another script (for example in Latin letters, "aap kaise hain") into its usual script.`,
     'Keep the formatting exactly: line breaks, emojis, *bold* and _italic_ markers, numbered options, numbers, '
       + 'dates, names, URLs and file names.',
     `Keep these command words in English, unchanged: ${COMMAND_WORDS.join(', ')}.`,
