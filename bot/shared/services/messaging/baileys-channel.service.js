@@ -31,6 +31,7 @@
  */
 
 const fs = require('fs');
+const { autoDetectRows } = require('../../config/language-policy');
 const path = require('path');
 const { logToFile } = require('../../utils/logger');
 const { noteUploadedBytes } = require('../../utils/upload-digest');
@@ -662,7 +663,7 @@ async function resolveLanguageOptions(region = null) {
   }
 
   return [
-    { id: 'lang_auto', title: 'Auto-detect', description: 'Let me detect your language automatically' },
+    ...autoDetectRows({ id: 'lang_auto', title: 'Auto-detect', description: 'Let me detect your language automatically' }),
     ...codes.map((code) => ({
       id: `lang_${code}`,
       title: LANGUAGES[code]?.native || code,
