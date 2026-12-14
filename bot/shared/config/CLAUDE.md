@@ -1,7 +1,7 @@
 # config — Env-driven config, language data and feature gating
 Full index: `CLAUDE.index.md`
 
-<!-- kg:meta repo=rumi-platform dir=bot/shared/config kg=821d32035255 gen=27fdec67abbb overflow=168 rendered=2026-12-14 kg.py=1.1.0 -->
+<!-- kg:meta repo=rumi-platform dir=bot/shared/config kg=6fe98bfbeb3e gen=677c01b812ba overflow=171 rendered=2026-12-14 kg.py=1.1.0 -->
 
 ## Entry points
 - `feature-availability.js` — which features are live, by env key presence
@@ -16,13 +16,13 @@ Full index: `CLAUDE.index.md`
 | `supabase.js` | The bot's database client, kept at this path for its ~150 importers; re-exports services/db (exits 78 on missing DB env) |
 | `feature-availability.js` | Single source of which features are live: presence of env keys, channel driver resolution, operator switch overlay |
 | `ux-strings.js` | Quiz fixed-copy catalogue (en/ur) plus the language clamp; resolveUx(key, {user, language, params}) renders it |
-| … | 25 more → `CLAUDE.index.md` |
+| … | 26 more → `CLAUDE.index.md` |
 
 ## Who reads this (generated)
-- `supabase.js` ← imported by `bot/scripts/attendance/link-school.js:25:50ccc192` · `bot/scripts/generate-coaching-excel.js:15:bdc9e340` (+146)
+- `supabase.js` ← imported by `bot/scripts/attendance/link-school.js:25:50ccc192` · `bot/scripts/generate-coaching-excel.js:15:bdc9e340` (+150)
 - `feature-availability.js` ← imported by `bot/console/features.js:20:9962bd10` · `bot/console/live-state.js:11:32a14f1b` (+26)
 - `ux-strings.js` ← imported by `bot/shared/services/lesson-plan-availability.js:16:90174631` · `bot/shared/services/quiz/providers/lp-generated.provider.js:27:25374c99` (+24)
-- … 37 more → `CLAUDE.index.md`
+- … 38 more → `CLAUDE.index.md`
 
 ## Never (human)
 - Missing Supabase credentials must always exit with code 78 at require time (bot/shared/config/supabase.js:48)
@@ -32,7 +32,7 @@ Full index: `CLAUDE.index.md`
 ## Tests (generated)
 - `tests/language/french-language.test.js` (gamma-languages.config.js, language-prompts.js, supported-languages.js, tts-voices.js)
 - `tests/language/indian-languages.test.js` (gamma-languages.config.js, language-prompts.js, supported-languages.js, tts-voices.js)
-- … 123 more → `CLAUDE.index.md`
+- … 125 more → `CLAUDE.index.md`
 
 ## Related (generated)
 - skills: `digital-coach`? · `setup`?

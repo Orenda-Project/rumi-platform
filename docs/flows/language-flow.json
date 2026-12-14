@@ -1,0 +1,153 @@
+{
+  "version": "6.3",
+  "data_api_version": "3.0",
+  "routing_model": {
+    "LANGUAGE": []
+  },
+  "screens": [
+    {
+      "id": "LANGUAGE",
+      "title": "Language",
+      "terminal": true,
+      "success": true,
+      "data": {
+        "heading": {
+          "type": "string",
+          "__example__": "Choose your language"
+        },
+        "body": {
+          "type": "string",
+          "__example__": "Pick your country, then your language. I will talk with you in it. You can change it anytime with /language."
+        },
+        "country_label": {
+          "type": "string",
+          "__example__": "Country"
+        },
+        "language_label": {
+          "type": "string",
+          "__example__": "Language"
+        },
+        "button": {
+          "type": "string",
+          "__example__": "Continue"
+        },
+        "countries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              }
+            }
+          },
+          "__example__": [
+            {
+              "id": "IN",
+              "title": "India"
+            },
+            {
+              "id": "PK",
+              "title": "Pakistan"
+            }
+          ]
+        },
+        "languages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              }
+            }
+          },
+          "__example__": [
+            {
+              "id": "hi",
+              "title": "हिन्दी",
+              "description": "Hindi"
+            },
+            {
+              "id": "en",
+              "title": "English",
+              "description": "English"
+            }
+          ]
+        },
+        "init_country": {
+          "type": "string",
+          "__example__": "IN"
+        },
+        "init_language": {
+          "type": "string",
+          "__example__": "hi"
+        }
+      },
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          {
+            "type": "Form",
+            "name": "language_form",
+            "init-values": {
+              "country": "${data.init_country}",
+              "language": "${data.init_language}"
+            },
+            "children": [
+              {
+                "type": "TextHeading",
+                "text": "${data.heading}"
+              },
+              {
+                "type": "TextBody",
+                "text": "${data.body}"
+              },
+              {
+                "type": "Dropdown",
+                "name": "country",
+                "label": "${data.country_label}",
+                "required": true,
+                "data-source": "${data.countries}",
+                "on-select-action": {
+                  "name": "data_exchange",
+                  "payload": {
+                    "trigger": "country_selected",
+                    "country": "${form.country}"
+                  }
+                }
+              },
+              {
+                "type": "Dropdown",
+                "name": "language",
+                "label": "${data.language_label}",
+                "required": true,
+                "data-source": "${data.languages}"
+              },
+              {
+                "type": "Footer",
+                "label": "${data.button}",
+                "on-click-action": {
+                  "name": "complete",
+                  "payload": {
+                    "country": "${form.country}",
+                    "language": "${form.language}"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

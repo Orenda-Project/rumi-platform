@@ -1329,6 +1329,10 @@ class WhatsAppService {
    */
   static async sendLanguageSelectionList(to, currentLanguage = 'en', region = null) {
     try {
+      // The language form (every country, every language) when configured.
+      const { sendLanguageForm } = require('../language-form.service');
+      if (await sendLanguageForm(to, (flowData) => this.sendFlow(to, flowData))) return true;
+
       logToFile('Sending language selection list', { to, currentLanguage, region });
 
       const { LANGUAGES, SUPPORTED_LANGUAGES } = require('../../config/supported-languages');

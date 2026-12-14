@@ -109,6 +109,10 @@ const ELEVENLABS_KANNADA_VOICE_ID = process.env.ELEVENLABS_VOICE_ID_KN || ELEVEN
 // shared multilingual voice, override via env with a native-verified voice.
 const ELEVENLABS_FRENCH_VOICE_ID = process.env.ELEVENLABS_VOICE_ID_FR || ELEVENLABS_VOICE_ID;
 
+// Brazil voice ID. eleven_v3 covers Brazilian Portuguese natively; defaults to the
+// shared multilingual voice, override via env with a native-verified pt-BR voice.
+const ELEVENLABS_PORTUGUESE_BR_VOICE_ID = process.env.ELEVENLABS_VOICE_ID_PT_BR || ELEVENLABS_VOICE_ID;
+
 // Voice Model Routing Configuration
 // Tier 1: Full support (coaching + reading assessment)
 // Tier 2: Coaching only (no reading assessment)
@@ -136,7 +140,9 @@ const VOICE_MODELS = {
   kn: { provider: 'elevenlabs', voiceId: ELEVENLABS_KANNADA_VOICE_ID, supportsEmotionTags: true, tier: 2 }, // Kannada
 
   // Francophone (conversation only) — eleven_v3 covers French; OpenAI tts-1 auto-fallback.
-  fr: { provider: 'elevenlabs', voiceId: ELEVENLABS_FRENCH_VOICE_ID, supportsEmotionTags: true, tier: 2 } // French
+  fr: { provider: 'elevenlabs', voiceId: ELEVENLABS_FRENCH_VOICE_ID, supportsEmotionTags: true, tier: 2 }, // French
+  // Brazil (conversation only) — eleven_v3 covers pt-BR; OpenAI tts-1 auto-fallback.
+  'pt-BR': { provider: 'elevenlabs', voiceId: ELEVENLABS_PORTUGUESE_BR_VOICE_ID, supportsEmotionTags: true, tier: 2 } // Brazilian Portuguese
 };
 
 // Message Limits

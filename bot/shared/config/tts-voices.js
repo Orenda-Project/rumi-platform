@@ -129,6 +129,16 @@ const TTS_VOICES = {
     notes: 'ElevenLabs eleven_v3 supports French well. Supports emotion tags.',
     testPhrases: ['bonjour', 'comment allez-vous', 'préparez un plan de leçon'],
     scriptGuidance: 'Use standard French orthography (accents included), Western numerals'
+  },
+
+  // ── Brazil (conversation only) ──
+  // eleven_v3 covers Brazilian Portuguese natively; OpenAI tts-1 is the automatic fallback.
+  'pt-BR': {
+    provider: 'elevenlabs',
+    voice: 'portuguese-br-female',
+    notes: 'ElevenLabs eleven_v3 supports Brazilian Portuguese. Supports emotion tags. Set ELEVENLABS_VOICE_ID_PT_BR to a native Brazilian voice.',
+    testPhrases: ['olá, tudo bem?', 'seu plano de aula está pronto', 'que legal, muito bem!'],
+    scriptGuidance: 'Use standard Brazilian spelling (accents included), Western numerals'
   }
 };
 

@@ -61,6 +61,10 @@ const REQUEST_TRIGGERS = [
   {
     code: 'fr',
     triggers: ['in french', 'en français', 'en francais', 'french version']
+  },
+  {
+    code: 'pt-BR',
+    triggers: ['in portuguese', 'em português', 'em portugues', 'portuguese version']
   }
 ];
 

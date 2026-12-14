@@ -175,6 +175,17 @@ const FLOW_CONFIGS = [
     endpointPath: '/api/flows/observe-form',
     envVar: 'OBSERVE_FORM_FLOW_ID',
     categories: ['OTHER'],
+  },  {
+    // The language form (/register, /language): country first, then that
+    // country's languages listed first and every other language after.
+    // Sent only when LANGUAGE_FLOW_ID is set; without it the teacher gets
+    // the WhatsApp language list (10 rows at most).
+    name: 'Language',
+    jsonPath: path.join(FLOWS_DIR, 'language-flow.json'),
+    type: 'endpoint',
+    endpointPath: '/api/flows/language',
+    envVar: 'LANGUAGE_FLOW_ID',
+    categories: ['OTHER'],
   },
   {
     name: 'Lesson Plan Request',
