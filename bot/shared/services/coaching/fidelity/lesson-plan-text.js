@@ -69,6 +69,19 @@ function planContentForPrompt(content) {
 // A plan PDF is a few hundred KB; anything far bigger is not a plan, and is not read into memory.
 const MAX_PDF_BYTES = 25 * 1024 * 1024;
 
+/**
+ * A PDF's extracted text, safe to store: NUL and the other C0 control
+ * characters (kept: tab, newline, carriage return) are dropped. Indic-script
+ * PDFs (a Hindi plan) extract with NULs, and Postgres refuses any text value
+ * containing \u0000, so the plan was never saved.
+ * @param {string} text
+ * @returns {string}
+ */
+function cleanPdfText(text) {
+  // eslint-disable-next-line no-control-regex -- removing control characters is the point
+  return String(text || '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').trim();
+}
+
 async function defaultFetchPdfText(url) {
   const axios = require('axios');
   const pdf = require('pdf-parse');
@@ -76,7 +89,7 @@ async function defaultFetchPdfText(url) {
     responseType: 'arraybuffer', timeout: 30000, maxContentLength: MAX_PDF_BYTES, maxBodyLength: MAX_PDF_BYTES,
   });
   const parsed = await pdf(Buffer.from(res.data));
-  return (parsed.text || '').trim();
+  return cleanPdfText(parsed.text);
 }
 
 /**
@@ -89,7 +102,7 @@ async function planContentFromPdfFile(pdfPath) {
   try {
     const pdf = require('pdf-parse');
     const parsed = await pdf(require('fs').readFileSync(pdfPath));
-    const text = (parsed.text || '').trim();
+    const text = cleanPdfText(parsed.text);
     return text.length >= MIN_CHARS ? { plan_text: text } : null;
   } catch (e) {
     try { require('../../../utils/logger').logToFile('[lp-fidelity] could not read the plan PDF text (plan stored without it)', { error: e.message }); } catch (_) { /* never fails */ }

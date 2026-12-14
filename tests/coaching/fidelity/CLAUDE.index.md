@@ -29,6 +29,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 | `lp-step-flow.test.js` | Pins the coaching flow's photo buttons to lesson-plan step, plan picker, upload/paste/none, and fidelity-off Yes/No |
 | `lp-upload-extractor.test.js` | Pins the plan-to-moves extractor: JSON-mode call, tag normalisation, lp_unparseable on no text (LLM mocked) |
 | `pdf-fidelity-table.test.js` | Pins the coaching PDF drawing the fidelity band, count and per-move table, with a PDFKit recording fake |
+| `plan-text-control-chars.test.js` | (unmapped) |
 | `prompt-neutrality.test.js` | Pins grader/extractor prompts naming no language pair, gender or organisation template, keeping calibrated rules |
 | `report-sends-fidelity-line.test.js` | Pins generateReport sending one fidelity chat line after the report, its own line per state, none when flag off |
 | `review-guards.test.js` | Pins review guards: single voice download, photo limit leads to plan step, enhance cannot invent lp_fidelity |

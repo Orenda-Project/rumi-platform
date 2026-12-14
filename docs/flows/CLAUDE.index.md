@@ -15,7 +15,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 | `pic-lp-confirm-flow.json` | WhatsApp Flow JSON for confirming a photo-to-lesson-plan request (PIC_LP_FORM) |
 | `quiz-flow.json` | WhatsApp Flow JSON for the quiz hub: main, new quiz by class/LP/topic, cancel confirmation |
 | `reading-assessment-flow-v2.json` | WhatsApp Flow JSON (v6.2) for reading assessment basic info and options; uploaded by assets/upload-flow.js |
-| `registration-flow-v3.json` | WhatsApp Flow JSON for registration: personal, region, professional and organisation screens |
+| `registration-flow-v4.json` | (unmapped) |
 | `settings-flow.json` | WhatsApp Flow JSON for the teacher settings screen |
 | `status-flow.json` | WhatsApp Flow JSON for the status screen with cancel confirmation |
 | `student-join-flow.json` | WhatsApp Flow JSON (v7.0) for a student joining a class (WHO screen) |

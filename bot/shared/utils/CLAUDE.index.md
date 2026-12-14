@@ -68,7 +68,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 - `version.js` ← imported by `bot/console/routes/pages.js:159:af1dd056` · `bot/whatsapp-bot.js:1919:02c3f8b7`
 - `webhook-instructions.js` ← imported by `bot/whatsapp-bot.js:2152:468ce402`
 - `word-grid-generator.js` ← imported by `bot/shared/services/reading/passage-generation.service.js:29:ab676e5c`
-- column `users.language_locked` (written by `language-cache.js`) ← read by `bot/shared/services/messaging/outbound-language-guard.js:119:6505fa79`
+- column `users.language_locked` (written by `language-cache.js`) ← read by `bot/shared/services/messaging/outbound-language-guard.js:156:6505fa79`
 - column `users.preferred_language` (written by `language-cache.js`) ← read by `bot/scripts/observe-roster.js:81:44b70a83` · `bot/shared/routes/quiz-flow-endpoint.js:380:2f976336` · `bot/shared/routes/settings-endpoint.js:46:f26864bf` · `bot/shared/routes/student-videos-endpoint.js:303:cd922948` (+17: `python3 kg/kg.py who-reads users.preferred_language`)
 - table `users` whole row (`*`) (written by `language-cache.js`) ← read by `bot/shared/database/bot-helpers.js:18:d2b02c3e`? · `bot/shared/database/queries.js:14:77bc023b`? · `dashboard/database/queries.js:687:7a0c163a`? · `dashboard/routes/portal.routes.js:160:d2b02c3e`? (+2: `python3 kg/kg.py who-reads users`)
 - table `users` (written by `language-cache.js`) ← read by `bot/scripts/attendance/link-school.js:50:a67cfd10`? · `bot/scripts/generate-coaching-excel.js:52:61dfd735`? · `bot/scripts/observe-roster.js:80:355943ca`? · `bot/shared/database/bot-helpers.js:17:61dfd735`? (+54: `python3 kg/kg.py who-reads users`)

@@ -1,10 +1,10 @@
 # flows — WhatsApp Flow JSON source files uploaded to Meta by setup scripts
 Full index: `CLAUDE.index.md`
 
-<!-- kg:meta repo=rumi-platform dir=docs/flows kg=6f7e19db23c4 gen=e54e2bc4cf0e overflow=3 rendered=2026-10-29 kg.py=1.1.0 -->
+<!-- kg:meta repo=rumi-platform dir=docs/flows kg=2ba1f55ca353 gen=572d01c79be4 overflow=3 rendered=2026-12-14 kg.py=1.1.0 -->
 
 ## Entry points
-- `registration-flow-v3.json` — registration form flow
+- `registration-flow-v4.json` — registration form flow (welcome and region prompt come from the endpoint)
 - `quiz-flow.json` — quiz hub flow
 <!-- read: map-read-platform-portals 2026-10-29 -->
 
@@ -20,7 +20,7 @@ Full index: `CLAUDE.index.md`
 | `homework-request-flow.json` | WhatsApp Flow JSON for homework requests: select grade then chapters |
 | `quiz-flow.json` | WhatsApp Flow JSON for the quiz hub: main, new quiz by class/LP/topic, cancel confirmation |
 | `reading-assessment-flow-v2.json` | WhatsApp Flow JSON (v6.2) for reading assessment basic info and options; uploaded by assets/upload-flow.js |
-| `registration-flow-v3.json` | WhatsApp Flow JSON for registration: personal, region, professional and organisation screens |
+| `registration-flow-v4.json` | (unmapped) |
 | `settings-flow.json` | WhatsApp Flow JSON for the teacher settings screen |
 | `status-flow.json` | WhatsApp Flow JSON for the status screen with cancel confirmation |
 | … | 3 more → `CLAUDE.index.md` |

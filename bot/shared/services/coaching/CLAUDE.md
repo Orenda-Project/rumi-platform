@@ -1,7 +1,7 @@
 # coaching — Classroom coaching pipeline: session, transcription, analysis, reflection, report
 Full index: `CLAUDE.index.md`
 
-<!-- kg:meta repo=rumi-platform dir=bot/shared/services/coaching kg=83379f3c5c2b gen=e874ce7d6856 overflow=62 rendered=2026-11-02 kg.py=1.1.0 -->
+<!-- kg:meta repo=rumi-platform dir=bot/shared/services/coaching kg=cb68b7a3db43 gen=905dff27b5fb overflow=63 rendered=2026-12-14 kg.py=1.1.0 -->
 
 ## Entry points
 - `coaching-session.service.js` — session lifecycle rows in coaching_sessions; start here
@@ -30,7 +30,7 @@ Full index: `CLAUDE.index.md`
 ## Tests (generated)
 - `tests/coaching/fidelity/coaching-without-object-storage.test.js` (report-generator.service.js, transcription-processor.service.js)
 - `tests/coaching/fidelity/lp-step-flow.test.js` (coaching-flow-buttons.js, coaching-job-queue.service.js)
-- … 24 more → `CLAUDE.index.md`
+- … 25 more → `CLAUDE.index.md`
 
 ## Related (generated)
 - skills: `coaching`?

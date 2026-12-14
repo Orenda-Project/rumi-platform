@@ -54,6 +54,14 @@
         "init_country": {
           "type": "string",
           "__example__": "PK"
+        },
+        "welcome_title": {
+          "type": "string",
+          "__example__": "Welcome to Rumi!"
+        },
+        "welcome_body": {
+          "type": "string",
+          "__example__": "Please register to get started with your AI teaching assistant."
         }
       },
       "layout": {
@@ -69,11 +77,11 @@
             "children": [
               {
                 "type": "TextHeading",
-                "text": "Welcome to Rumi!"
+                "text": "${data.welcome_title}"
               },
               {
                 "type": "TextBody",
-                "text": "Please register to get started with your AI teaching assistant."
+                "text": "${data.welcome_body}"
               },
               {
                 "type": "TextInput",
@@ -141,6 +149,10 @@
         "init_emis_code": {
           "type": "string",
           "__example__": "37330614"
+        },
+        "region_prompt": {
+          "type": "string",
+          "__example__": "Please select your region or province."
         }
       },
       "layout": {
@@ -156,26 +168,26 @@
             "children": [
               {
                 "type": "TextHeading",
-                "text": "Select Your Region"
+                "text": "Where do you teach?"
               },
               {
                 "type": "TextBody",
-                "text": "Please select your region or province in Pakistan."
+                "text": "${data.region_prompt}"
               },
               {
                 "type": "Dropdown",
                 "name": "region",
-                "label": "Region / Province",
+                "label": "State / Region / Province",
                 "required": false,
                 "data-source": "${data.regions}"
               },
               {
                 "type": "TextInput",
                 "name": "emis_code",
-                "label": "School EMIS Code",
+                "label": "School code (optional)",
                 "required": false,
                 "input-type": "number",
-                "helper-text": "Your school's unique code from the education department"
+                "helper-text": "Your school's official ID number, if it has one"
               },
               {
                 "type": "Footer",

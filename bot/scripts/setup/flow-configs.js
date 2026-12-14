@@ -112,8 +112,11 @@ const FLOW_CONFIGS = [
     // conversationally (name capture); this Flow is sent instead only when
     // REGISTRATION_FLOW_ID is set. The /registration endpoint already handles
     // its screens (PERSONAL_INFO / REGION_INFO / PROFESSIONAL_INFO / ORG_DETAILS).
-    name: 'Registration',
-    jsonPath: path.join(FLOWS_DIR, 'registration-flow-v3.json'),
+    // v4: the welcome heading and the region prompt come from the endpoint
+    // (BOT_NAME, per-country wording) instead of naming Rumi and Pakistan.
+    // A published Flow cannot be edited, so v4 is registered as a new Flow.
+    name: 'Registration v4',
+    jsonPath: path.join(FLOWS_DIR, 'registration-flow-v4.json'),
     type: 'endpoint',
     endpointPath: '/api/flows/registration',
     envVar: 'REGISTRATION_FLOW_ID',

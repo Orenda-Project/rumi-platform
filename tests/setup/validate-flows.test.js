@@ -80,7 +80,7 @@ function buildCompleteState(overrides = {}) {
         flowId: 'flow_qz_10', status: 'PUBLISHED', envVar: 'QUIZ_FLOW_ID',
         type: 'endpoint', endpointPath: '/api/flows/quiz', registeredAt: now,
       },
-      'Registration': {
+      'Registration v4': {
         flowId: 'flow_reg_11', status: 'PUBLISHED', envVar: 'REGISTRATION_FLOW_ID',
         type: 'endpoint', endpointPath: '/api/flows/registration', registeredAt: now,
       },

@@ -1898,6 +1898,10 @@ class WhatsAppService {
         }
       };
 
+      // Built here, so it never passes the messaging router's language guard:
+      // localize it for a teacher who chose another language.
+      payload.interactive = await require('./outbound-language-guard').localizeInteractiveList(to, payload.interactive);
+
       const response = await fetch(
         `${GRAPH_API_BASE}/${PHONE_NUMBER_ID}/messages`,
         {

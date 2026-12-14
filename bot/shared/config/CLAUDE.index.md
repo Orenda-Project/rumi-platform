@@ -37,7 +37,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 | `ux-strings.js` | Quiz fixed-copy catalogue (en/ur) plus the language clamp; resolveUx(key, {user, language, params}) renders it |
 
 ## Who reads this (all, generated)
-- `branding.js` ← imported by `bot/console/routes/pages.js:39:c8e47c32` · `bot/shared/handlers/flow-response.handler.js:661:5b147366` · `bot/shared/handlers/portal-command.handler.js:16:f6ce7d02` · `bot/shared/routes/registration-endpoint.js:54:7a8e3c0a` (+16: `python3 kg/kg.py who-reads branding.js`)
+- `branding.js` ← imported by `bot/console/routes/pages.js:39:c8e47c32` · `bot/shared/handlers/flow-response.handler.js:661:5b147366` · `bot/shared/handlers/portal-command.handler.js:16:f6ce7d02` · `bot/shared/routes/registration-endpoint.js:51:0ee83811` (+16: `python3 kg/kg.py who-reads branding.js`)
 - `capabilities.config.js` ← imported by `bot/shared/services/helper-agent.service.js:363:7bd0abf5`
 - `coaching-audio.js` ← imported by `bot/shared/handlers/voice-message.handler.js:780:2ae3bd4c` · `bot/shared/services/observe/observe-audio-router.js:31:a4d76d60` · `bot/shared/services/onboarding-copy.js:9:42b5b310` · `bot/whatsapp-bot.js:1792:fd05c91d`
 - `coaching-card.config.js` ← imported by `bot/shared/services/coaching/coaching-card/card-image.service.js:12:a3506bc7` · `bot/shared/services/coaching/report-generator.service.js:221:11c3a014`
@@ -57,7 +57,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 - `quiz-languages.js` ← imported by `bot/shared/services/quiz/transcript-quiz-language.js:19:cd9fa6e4` · `bot/shared/services/quiz/transcript-quiz-offer.service.js:40:761816bc`
 - `reading-benchmarks.js` ← imported by `bot/shared/services/reading/benchmark.service.js:39:014b9dc7`
 - `region-config.js` ← imported by `bot/shared/routes/settings-endpoint.js:28:6c2883c3` · `bot/shared/services/coaching/frameworks/framework-selector.js:22:a4e4f557` · `bot/shared/config/settings-config.js:16:4b6af7a2`
-- `registration-data.js` ← imported by `bot/shared/routes/discord-views/registration.view.js:23:ad16948e` · `bot/shared/routes/registration-endpoint.js:43:02c1a012` · `bot/shared/routes/slack-modal-interactions.handler.js:58:9d2291a9`
+- `registration-data.js` ← imported by `bot/shared/routes/discord-views/registration.view.js:23:ad16948e` · `bot/shared/routes/registration-endpoint.js:45:02c1a012` · `bot/shared/routes/slack-modal-interactions.handler.js:58:9d2291a9`
 - `school-clock.js` ← imported by `bot/shared/services/limits/daily-caps.js:30:c2701331` · `bot/shared/services/quiz/providers/lp-generated.provider.js:28:d6c60a51` · `bot/shared/services/quiz/providers/topic.provider.js:28:d6c60a51` · `bot/shared/services/quiz/quiz-daily-cap.js:20:c2701331` (+6: `python3 kg/kg.py who-reads school-clock.js`)
 - `settings-config.js` ← imported by `bot/shared/routes/settings-endpoint.js:27:bcd9de0c`
 - `supabase.js` ← imported by `bot/scripts/attendance/link-school.js:25:50ccc192` · `bot/scripts/generate-coaching-excel.js:15:bdc9e340` · `bot/scripts/observe-roster.js:30:f5aef224` · `bot/scripts/testpaper/import-curriculum-corpus.js:352:1212d80c` (+141: `python3 kg/kg.py who-reads supabase.js`)

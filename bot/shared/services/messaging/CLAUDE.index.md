@@ -57,7 +57,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 - `matrix-crypto-module.js` ← imported by `bot/scripts/setup/doctor.js:331:9880c03e` · `bot/shared/services/messaging/matrix-connection.js:164:ab09bf4f`
 - `matrix-identity.js` ← imported by `bot/shared/services/messaging/inbound/matrix-events.adapter.js:50:55d6cf82` · `bot/shared/services/messaging/matrix-channel.service.js:51:c738a1ef` · `bot/shared/services/messaging/matrix-connection.js:114:c738a1ef`
 - `matrix-outbound-relay.js` ← imported by `bot/whatsapp-bot.js:2001:40b0ef8b` · `bot/workers/sqs-worker.js:43:a34259b4` · `bot/scripts/matrix-smoke.js:38:a8b73e9c` · `bot/shared/services/messaging/inbound/matrix-events.adapter.js:1229:0adcf037` (+3: `python3 kg/kg.py who-reads matrix-outbound-relay.js`)
-- `outbound-language-guard.js` ← imported by `bot/shared/services/demo-reset.service.js:77:e22aed9c` · `bot/shared/services/onboarding.service.js:50:a37069f8` · `bot/whatsapp-bot.js:37:83f2adfa` · `bot/shared/services/messaging/index.js:36:13fd18d8`
+- `outbound-language-guard.js` ← imported by `bot/shared/services/demo-reset.service.js:77:e22aed9c` · `bot/shared/services/onboarding.service.js:50:a37069f8` · `bot/whatsapp-bot.js:37:83f2adfa` · `bot/shared/services/messaging/index.js:36:13fd18d8` (+1: `python3 kg/kg.py who-reads outbound-language-guard.js`)
 - `pending-options.js` ← imported by `bot/shared/services/quiz/transcript-quiz-offer.service.js:41:7210e963` · `bot/shared/services/messaging/baileys-channel.service.js:41:789e5ae1` · `bot/shared/services/messaging/inbound/baileys-socket.adapter.js:24:eaca5893` · `bot/shared/services/messaging/inbound/matrix-events.adapter.js:51:eaca5893` (+2: `python3 kg/kg.py who-reads pending-options.js`)
 - `slack-modal-flow.js` ← imported by `bot/shared/routes/slack-flow-registry.js:15:a94be41e` · `bot/shared/routes/slack-modal-interactions.handler.js:35:6aeabc42`
 - `slack-web-client.js` ← imported by `bot/shared/routes/slack-flow-registry.js:16:4058ddcb` · `bot/shared/routes/slack-modal-interactions.handler.js:34:04d8ab87` · `bot/shared/services/messaging/slack-modal-flow.js:94:54f3a360`
@@ -70,7 +70,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 - env `CHANNEL_STATE_DIR` read at `bot/shared/services/messaging/baileys-connection.js:58:2f20fdbc`
 - env `DISCORD_BOT_TOKEN` read at `bot/shared/services/messaging/discord-connection.js:69:0e607e4e`
 - env `GRAPH_API_VERSION` read at `bot/shared/services/messaging/meta-channel.service.js:34:ddcada1f`
-- env `LANGUAGE_GUARD_MODEL` read at `bot/shared/services/messaging/outbound-language-guard.js:153:21a4075f`
+- env `LANGUAGE_GUARD_MODEL` read at `bot/shared/services/messaging/outbound-language-guard.js:190:21a4075f`
 - env `MATRIX_ACCESS_TOKEN` read at `bot/shared/services/messaging/matrix-connection.js:413:7c4f5d80` · `bot/shared/services/messaging/matrix-outbound-relay.js:153:da0ef1b0`
 - env `MATRIX_E2EE` read at `bot/shared/services/messaging/matrix-connection.js:138:7b19c88e`
 - env `MATRIX_HOMESERVER_URL` read at `bot/shared/services/messaging/matrix-connection.js:412:e20f2881` · `bot/shared/services/messaging/matrix-outbound-relay.js:155:9ec8a515`

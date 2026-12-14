@@ -68,10 +68,11 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 - `analysis-processor.service.js` ← `tests/coaching/fidelity/analysis-processor-fidelity.test.js` · `tests/observe/observe-pipeline-analysis.test.js` · `tests/observe/observe-pipeline-section-b.test.js`
 - `coaching-flow-buttons.js` ← `tests/coaching/fidelity/lp-step-flow.test.js`
 - `coaching-job-queue.service.js` ← `tests/coaching/fidelity/lp-step-flow.test.js` · `tests/coaching/fidelity/review-guards.test.js` · `tests/observe/observe-organise.test.js` · `tests/observe/observe-plumbing.test.js` · `tests/observe/observe-send.test.js`
-- `coaching-session.service.js` ← `tests/coaching/coaching-session-recipient-identifier.test.js` · `tests/limits/expensive-job-caps.test.js`
+- `coaching-session.service.js` ← `tests/coaching/coaching-session-recipient-identifier.test.js` · `tests/coaching/reflective-question-voice-fallback.test.js` · `tests/limits/expensive-job-caps.test.js`
 - `coaching-trend.service.js` ← `tests/coaching/coaching-trend-excludes-observations.test.js` · `tests/coaching/own-coaching-missing-column.test.js`
 - `diarization-health.js` ← `tests/coaching/fidelity/diarization-contract.test.js`
 - `own-coaching.js` ← `tests/coaching/own-coaching-missing-column.test.js`
+- `reflective-conversation.service.js` ← `tests/coaching/reflective-question-voice-fallback.test.js`
 - `report-generator.service.js` ← `tests/coaching/fidelity/coaching-without-object-storage.test.js` · `tests/coaching/fidelity/report-sends-fidelity-line.test.js` · `tests/coaching/fidelity/voice-speaks-band.test.js` · `tests/coaching/report-pdf-url-not-logged.test.js` · `tests/coaching/teacher-own-history-excludes-observations.test.js` · `tests/observe/observe-pipeline-analysis.test.js` (+3: `python3 kg/kg.py who-reads bot/shared/services/coaching/report-generator.service.js`)
 - `silence-detector.service.js` ← `bot/tests/services/silence-detector.test.js`
 - `transcript-enhancer.service.js` ← `bot/tests/services/transcript-enhancer.test.js`

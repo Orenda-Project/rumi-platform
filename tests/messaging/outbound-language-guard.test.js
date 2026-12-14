@@ -14,9 +14,11 @@ const HINDI = 'मैं आपके लिए पाँच चरणों व
 
 function load({ reply = HINDI, fail = false, user = { preferred_language: 'hi', language_locked: true }, env = {} } = {}) {
   jest.resetModules();
-  const create = jest.fn(async () => {
+  const create = jest.fn(async (request) => {
     if (fail) throw new Error('provider down');
-    return { choices: [{ message: { content: reply } }] };
+    // A function reply answers per request (e.g. one line per label).
+    const content = typeof reply === 'function' ? reply(request.messages[1].content) : reply;
+    return { choices: [{ message: { content } }] };
   });
   const logToFile = jest.fn();
   const lookup = jest.fn(async () => ({ data: user, error: null }));
@@ -139,7 +141,7 @@ describe('ensureFor', () => {
 });
 
 describe('guardSendArgs (what the messaging router rewrites)', () => {
-  test('a plain message, a document caption and a button body are each guarded; button titles are not', async () => {
+  test('a plain message, a document caption, a button body and English button titles are each guarded', async () => {
     const { guard } = load();
     const to = '919812345678';
 
@@ -148,7 +150,44 @@ describe('guardSendArgs (what the messaging router rewrites)', () => {
 
     const buttons = [{ id: 'a', title: 'Show me!' }];
     const [, options] = await guard.guardSendArgs('sendInteractiveButtons', [to, { body: LEAKED, buttons }]);
+    expect(options.body).toBe(HINDI);
+    expect(options.buttons[0].id).toBe('a');
+    expect(options.buttons[0].title).not.toBe('Show me!');
+    expect(options.buttons[0].title.length).toBeLessThanOrEqual(20);
+  });
+
+  test('button titles a caller already translated are left alone', async () => {
+    const { guard, create } = load();
+    const buttons = [{ id: 'a', title: '📝 पाठ योजना' }];
+    const [, options] = await guard.guardSendArgs('sendInteractiveButtons', ['919812345678', { body: HINDI, buttons }]);
     expect(options).toEqual({ body: HINDI, buttons });
+    expect(create).not.toHaveBeenCalled();
+  });
+
+  test('a WhatsApp Flow card: body translated, header / footer / button labels translated within their caps', async () => {
+    const { guard } = load({ reply: 'स्वागत' });
+    const card = { flowId: 'f1', header: 'Welcome', body: 'Quick setup — tell us a little about you and your class.', footer: 'Powered by Rumi', buttonText: 'Get started' };
+    const [, out] = await guard.guardSendArgs('sendFlow', ['919812345678', card]);
+    expect(out.flowId).toBe('f1');
+    expect(out.body).toBe('स्वागत');
+    expect(out.header).toBe('स्वागत');
+    expect(out.buttonText.length).toBeLessThanOrEqual(20);
+  });
+
+  test('a list the driver builds itself (the feature menu) is localized: header, body, rows', async () => {
+    const { guard } = load({ reply: (text) => text.split('\n').map(() => 'अनुवाद').join('\n') });
+    const interactive = {
+      type: 'list',
+      header: { type: 'text', text: "Here's what I can do!" },
+      body: { text: "I'm your assistant. I can help you with lesson plans, classroom coaching and more." },
+      action: { button: 'View Features', sections: [{ title: 'My Features', rows: [{ id: 'menu_lesson_plan', title: 'Lesson Plans', description: 'Create detailed PDF lesson plans' }] }] },
+    };
+    const out = await guard.localizeInteractiveList('919812345678', interactive);
+    expect(out.body.text).toBe('अनुवाद');
+    expect(out.header.text).toBe('अनुवाद');
+    expect(out.action.sections[0].rows[0].id).toBe('menu_lesson_plan');
+    expect(out.action.sections[0].rows[0].description).toBe('अनुवाद');
+    expect(interactive.header.text).toBe("Here's what I can do!");
   });
 
   test('methods that carry no teacher-facing text are passed through as the same array', async () => {
@@ -182,4 +221,30 @@ describe('translateLabelsFor (button labels)', () => {
     const { guard } = load({ reply: 'only one line' });
     expect(await guard.translateLabelsFor('919812345678', LABELS)).toEqual(LABELS);
   });
+});
+
+describe('needsTranslation (non-Latin-script teachers)', () => {
+  const { needsTranslation } = require('../../bot/shared/services/messaging/outbound-language-guard');
+  const STEP2 = '🔄 Step 2/5: Analyzing your teaching using research-based pedagogical frameworks...';
+
+  test('English with few function words still counts as a leak for a Hindi teacher', () => {
+    expect(needsTranslation(STEP2, 'hi')).toBe(true);
+    expect(needsTranslation(STEP2, 'ur')).toBe(true);
+  });
+
+  test('for a Latin-script language only the English check applies (Spanish keeps its own words)', () => {
+    expect(needsTranslation('Analizando tu enseñanza con marcos pedagógicos basados en la investigación', 'es')).toBe(false);
+  });
+
+  test('Hindi with a Latin topic name, a URL or a command word is not a leak', () => {
+    expect(needsTranslation('✅ आपका पाठ तैयार है!\n\nविषय: Maths Fractions Grade 4', 'hi')).toBe(false);
+    expect(needsTranslation('पोर्टल देखें: https://example.org/portal/setup/abc', 'hi')).toBe(false);
+    expect(needsTranslation('कभी भी menu टाइप करें', 'hi')).toBe(false);
+  });
+});
+
+test('ensureFor translates the step-2 progress message for a Hindi teacher', async () => {
+  const { guard, create } = load();
+  expect(await guard.ensureFor('919812345678', '🔄 Step 2/5: Analyzing your teaching using research-based pedagogical frameworks...')).toBe(HINDI);
+  expect(create).toHaveBeenCalledTimes(1);
 });
