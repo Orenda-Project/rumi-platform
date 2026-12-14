@@ -1,7 +1,7 @@
 # routes — HTTP routes: encrypted WhatsApp Flow endpoints and Slack/Discord equivalents
 Full index: `CLAUDE.index.md`
 
-<!-- kg:meta repo=rumi-platform dir=bot/shared/routes kg=fece3e482216 gen=b5272b4970ce overflow=93 rendered=2026-12-14 kg.py=1.1.0 -->
+<!-- kg:meta repo=rumi-platform dir=bot/shared/routes kg=70cffaf0b41d gen=2841f465447e overflow=93 rendered=2026-12-14 kg.py=1.1.0 -->
 
 ## Entry points
 - `flow-endpoint.routes.js` — POST /api/flows/* router, mounted at whatsapp-bot.js:67
@@ -19,7 +19,7 @@ Full index: `CLAUDE.index.md`
 
 ## Who reads this (generated)
 - table `users` (written by `settings-endpoint.js`) ← read by `bot/scripts/attendance/link-school.js:50:a67cfd10`? · `bot/scripts/generate-coaching-excel.js:52:61dfd735`? (+56)
-- column `users.preferred_language` (written by `settings-endpoint.js`) ← read by `bot/scripts/observe-roster.js:81:44b70a83` · `bot/shared/services/coaching/coaching-session.service.js:141:cd922948` (+19)
+- column `users.preferred_language` (written by `settings-endpoint.js`) ← read by `bot/scripts/observe-roster.js:81:44b70a83` · `bot/shared/services/coaching/coaching-session.service.js:145:cd922948` (+19)
 - … 52 more → `CLAUDE.index.md`
 
 ## Never (human)
