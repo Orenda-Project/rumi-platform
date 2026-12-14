@@ -38,7 +38,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 | `quiz/` | Jest suites for the lesson quiz, class video quiz, figures and quiz PDFs → `quiz/CLAUDE.md` |
 | `reading/` | → (no door; 3 tests) |
 | `region/` | → (no door; 1 tests) |
-| `registration/` | → (no door; 11 tests) |
+| `registration/` | → (no door; 12 tests) |
 | `reports/` | → (no door; 7 tests) |
 | `routes/` | → (no door; 15 tests) |
 | `scripts/` | → (no door; 3 tests) |
