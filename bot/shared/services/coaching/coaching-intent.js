@@ -37,9 +37,40 @@ async function chatConversationState(sessionId) {
   }
 }
 
-/** True when the chat session says the teacher just tapped Coaching. */
-async function askedForCoaching(sessionId) {
+/**
+ * The menu's own record: MenuService writes the state word onto the latest
+ * `conversations` row of the chat session (the column the text handler reads).
+ * Later rows (the recording itself, Rumi's replies) carry no state, so this
+ * reads the latest row that has one. Never throws.
+ */
+async function menuAskedForCoaching(userId, sessionId, now = Date.now()) {
+  if (!userId || !sessionId) return false;
+  try {
+    const supabase = require('../../config/supabase');
+    const { data } = await supabase
+      .from('conversations')
+      .select('current_state, created_at')
+      .eq('user_id', userId)
+      .eq('session_id', sessionId)
+      .not('current_state', 'is', null)
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    if (!data || data.current_state !== 'AWAITING_CLASSROOM_AUDIO') return false;
+    // created_at is a timestamp without a zone, written in UTC.
+    const at = String(data.created_at || '');
+    const since = /(Z|[+-]\d\d:?\d\d)$/.test(at) ? at : `${at}Z`;
+    return hasDeclaredDcIntent({ current_state: data.current_state, awaiting_audio_since: since }, now);
+  } catch (err) {
+    logToFile('⚠️ coaching intent: menu state lookup failed', { sessionId, error: err.message });
+    return false;
+  }
+}
+
+/** True when the teacher just tapped Coaching (menu record or chat session state). */
+async function askedForCoaching(sessionId, userId = null) {
+  if (await menuAskedForCoaching(userId, sessionId)) return true;
   return hasDeclaredDcIntent(await chatConversationState(sessionId));
 }
 
-module.exports = { hasDeclaredDcIntent, chatConversationState, askedForCoaching, DC_INTENT_TTL_MS };
+module.exports = { hasDeclaredDcIntent, chatConversationState, menuAskedForCoaching, askedForCoaching, DC_INTENT_TTL_MS };

@@ -38,7 +38,7 @@ class CoachingOrchestrator {
   static async initiateCoachingSession(userId, sessionId, audioId, from, audioDuration) {
     // A teacher who just tapped Coaching and was asked for their recording is
     // not asked "is this classroom audio?" again: the recording goes straight on.
-    const declared = await askedForCoaching(sessionId);
+    const declared = await askedForCoaching(sessionId, userId);
     const session = await CoachingSessionService.initiateSession(
       userId, sessionId, audioId, from, audioDuration, { askToConfirm: !declared },
     );
