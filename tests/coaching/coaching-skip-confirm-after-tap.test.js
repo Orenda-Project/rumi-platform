@@ -8,12 +8,18 @@
 jest.mock('../../bot/shared/utils/logger', () => ({ logToFile: jest.fn() }));
 
 let mockChatState = null;
+let mockMenuRow = null;
 jest.mock('../../bot/shared/config/supabase', () => ({
-  from: jest.fn(() => {
+  from: jest.fn((table) => {
     const chain = {
       select: () => chain,
       eq: () => chain,
-      maybeSingle: async () => ({ data: { conversation_state: mockChatState }, error: null }),
+      not: () => chain,
+      order: () => chain,
+      limit: () => chain,
+      maybeSingle: async () => (table === 'conversations'
+        ? { data: mockMenuRow, error: null }
+        : { data: { conversation_state: mockChatState }, error: null }),
     };
     return chain;
   }),
@@ -35,7 +41,7 @@ const SessionService = require('../../bot/shared/services/coaching/coaching-sess
 const JobQueue = require('../../bot/shared/services/coaching/coaching-job-queue.service');
 const { hasDeclaredDcIntent } = require('../../bot/shared/services/coaching/coaching-intent');
 
-beforeEach(() => jest.clearAllMocks());
+beforeEach(() => { jest.clearAllMocks(); mockChatState = null; mockMenuRow = null; });
 
 test('just tapped Coaching: no question, straight to transcription', async () => {
   mockChatState = { current_state: 'AWAITING_CLASSROOM_AUDIO', awaiting_audio_since: new Date().toISOString() };
@@ -45,6 +51,24 @@ test('just tapped Coaching: no question, straight to transcription', async () =>
   expect(SessionService.initiateSession).toHaveBeenCalledWith('t-1', 'chat-1', 'audio-1', '919812345678', 1200, { askToConfirm: false });
   expect(SessionService.handleConfirmation).toHaveBeenCalledWith('cs-1', '919812345678', true);
   expect(JobQueue.queueTranscription).toHaveBeenCalledWith('cs-1', { from: '919812345678', audioId: 'audio-1' });
+});
+
+test('the menu\'s Coaching choice (stored on the conversation, zone-less UTC time) counts too', async () => {
+  const twoMinutesAgo = new Date(Date.now() - 2 * 60 * 1000).toISOString().replace('Z', '');
+  mockMenuRow = { current_state: 'AWAITING_CLASSROOM_AUDIO', created_at: twoMinutesAgo };
+
+  await Orchestrator.initiateCoachingSession('t-1', 'chat-1', 'audio-1', '919812345678', 150);
+
+  expect(SessionService.initiateSession).toHaveBeenCalledWith('t-1', 'chat-1', 'audio-1', '919812345678', 150, { askToConfirm: false });
+  expect(JobQueue.queueTranscription).toHaveBeenCalled();
+});
+
+test('a menu choice for something else is not a coaching request', async () => {
+  mockMenuRow = { current_state: 'AWAITING_VIDEO_TOPIC', created_at: new Date().toISOString() };
+
+  await Orchestrator.initiateCoachingSession('t-1', 'chat-1', 'audio-1', '919812345678', 150);
+
+  expect(SessionService.initiateSession).toHaveBeenCalledWith('t-1', 'chat-1', 'audio-1', '919812345678', 150, { askToConfirm: true });
 });
 
 test('a recording nobody asked for is still asked about', async () => {
