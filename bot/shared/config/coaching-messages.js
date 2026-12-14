@@ -45,7 +45,34 @@ function en(text) {
   return Object.fromEntries(SUPPORTED_LANGUAGES.map((code) => [code, code === 'en' ? text : TODO]));
 }
 
+/** English plus the Urdu that already shipped; the other languages still to translate. */
+function enUr(text, urdu) {
+  return { ...en(text), ur: urdu };
+}
+
 const COACHING_MESSAGES = {
+  // Pipeline failures, sent in the teacher's language. They used to be one
+  // Urdu-then-English text sent to every teacher, whatever their language.
+  analysis_failed: enUr(
+    'Sorry, there was an error analyzing your classroom. Please try again.',
+    'معذرت، آپ کی کلاس کا تجزیہ کرتے وقت خرابی آ گئی۔ براہ کرم دوبارہ کوشش کریں۔'
+  ),
+  transcription_timeout: enUr(
+    'Sorry, the audio transcription is taking longer than expected. This might be due to high server load. Please try again in a few minutes.',
+    'معذرت، آڈیو کو ٹرانسکرائب کرنے میں بہت زیادہ وقت لگ رہا ہے۔ براہ کرم تھوڑی دیر بعد دوبارہ کوشش کریں۔'
+  ),
+  transcription_network: enUr(
+    'Sorry, transcription failed due to a network issue. Please try again.',
+    'معذرت، نیٹ ورک کی خرابی کی وجہ سے ٹرانسکرپشن ناکام ہو گیا۔ براہ کرم دوبارہ کوشش کریں۔'
+  ),
+  transcription_failed: enUr(
+    'Sorry, there was an error transcribing your classroom audio. Please try again.',
+    'معذرت، آپ کی کلاس کی آڈیو کو ٹرانسکرائب کرتے وقت خرابی آ گئی۔ براہ کرم دوبارہ کوشش کریں۔'
+  ),
+  report_failed: enUr(
+    'Sorry, there was an error generating your report. Please try again.',
+    'معذرت، آپ کی رپورٹ بناتے وقت خرابی آ گئی۔ براہ کرم دوبارہ کوشش کریں۔'
+  ),
   // Lesson-plan branch: teacher said NO lesson plan
   lessonPlan_skip: en("No problem! I'll analyze your classroom audio without the lesson plan."),
   // Lesson-plan branch: teacher said yes but didn't send the document

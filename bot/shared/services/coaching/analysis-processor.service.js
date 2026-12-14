@@ -333,10 +333,10 @@ class AnalysisProcessorService {
       // Update session with error
       await CoachingSessionService.markAsFailed(coachingSessionId, 'analysis', error.message);
 
-      // Notify user (bilingual)
+      // Notify the teacher, in their language
       if (from) {
-        const errorMessage = "معذرت، آپ کی کلاس کا تجزیہ کرتے وقت خرابی آ گئی۔ براہ کرم دوبارہ کوشش کریں۔\n\nSorry, there was an error analyzing your classroom. Please try again.";
-        await WhatsAppService.sendMessage(from, errorMessage);
+        const { coachingErrorMessage } = require('./coaching-error-message');
+        await WhatsAppService.sendMessage(from, await coachingErrorMessage('analysis_failed', coachingSessionId));
       }
     } catch (handlerError) {
       logToFile('❌ Error in handleAnalysisError', {
