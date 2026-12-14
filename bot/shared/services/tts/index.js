@@ -35,14 +35,28 @@ const structured = require('../../utils/structured-logger');
 // of audio, 26 s; Arabic 5 parts, 89 s, 38 s. An Arabic part is about 18 s of
 // audio, so 30 s a round leaves room; a fixed 45 s made a 6-part Arabic note fall back every time and the
 // teacher waited 45 s for nothing. 45 s stays the floor for a short note.
+//
+// A round lasts as long as its longest part, and how long a part takes depends on its language: a 400-character
+// Hindi part is about 40 s of speech, and two of them in one round (a Hindi report debrief, seen live) ran past
+// 45 s every time. So a round gets the longer of ROUND_MS and the time the Soniox provider itself allows one
+// part of that length (about 10 characters a second for the slowest voice, its totalCapMs rule).
 const MIN_DEADLINE_MS = 45000;
 const ROUND_MS = 30000;
+const PART_MS_PER_10_CHARS = 1500;
+const PART_OVERHEAD_MS = 10000;
+
+function partMs(part) {
+  const chars = [...String(part || '')].length;
+  return Math.ceil(chars / 10) * PART_MS_PER_10_CHARS + PART_OVERHEAD_MS;
+}
 
 // A caller's own deadlineMs is used as given. A provider with no cap (a test double) counts as one slot.
-function deadlineFor(partCount, provider, given) {
+function deadlineFor(parts, provider, given) {
   if (given !== undefined) return given;
   const cap = Number.isFinite(provider.maxConcurrency) && provider.maxConcurrency >= 1 ? provider.maxConcurrency : 1;
-  return Math.max(MIN_DEADLINE_MS, Math.ceil(partCount / cap) * ROUND_MS);
+  const list = Array.isArray(parts) ? parts : [];
+  const longest = list.reduce((most, part) => Math.max(most, partMs(part)), 0);
+  return Math.max(MIN_DEADLINE_MS, Math.ceil(list.length / cap) * Math.max(ROUND_MS, longest));
 }
 
 class TtsUnavailableError extends Error {
@@ -185,7 +199,7 @@ function createTtsGateway({ env = process.env, provider = createSonioxProvider({
       reportDropped(prepared.dropped, context);
       if (!prepared.text) throw fail('empty_text', 'Nothing to say once the text was prepared for Soniox');
       parts = splitForSoniox(prepared.text, { targetChars: DEFAULT_LIMITS.targetChars, maxChars: DEFAULT_LIMITS.maxChars });
-      limit = deadlineFor(parts.length, provider, deadlineMs);
+      limit = deadlineFor(parts, provider, deadlineMs);
       spoken = await withDeadline(async (signal) => {
         const voice = sonioxVoiceFor(spokenLanguage, env);
         const out = await provider.synthesize({
@@ -231,4 +245,5 @@ module.exports = {
   createTtsGateway,
   TtsUnavailableError,
   USE_CASES,
+  deadlineFor,
 };
