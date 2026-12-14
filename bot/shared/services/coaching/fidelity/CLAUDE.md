@@ -1,7 +1,7 @@
 # fidelity — Lesson-plan fidelity: extract planned moves, grade the recording, score in code
 Full index: `CLAUDE.index.md`
 
-<!-- kg:meta repo=rumi-platform dir=bot/shared/services/coaching/fidelity kg=065b75ff4669 gen=97c84bc911ea overflow=37 rendered=2026-11-02 kg.py=1.1.0 -->
+<!-- kg:meta repo=rumi-platform dir=bot/shared/services/coaching/fidelity kg=69e18dc985a9 gen=ff416d25ed93 overflow=38 rendered=2026-12-14 kg.py=1.1.0 -->
 
 ## Entry points
 - `fidelity-orchestrator.js` — entry; gated by feature lp_fidelity, returns the lp_fidelity blob
@@ -30,7 +30,7 @@ Full index: `CLAUDE.index.md`
 ## Tests (generated)
 - `tests/coaching/fidelity/fidelity-analyzer.test.js` (fidelity-analyzer.js, fidelity-scorer.js, grader-prompt.js)
 - `tests/coaching/fidelity/lp-upload-extractor.test.js` (fidelity-phases.js, fidelity-scorer.js, lp-upload-extractor.js)
-- … 19 more → `CLAUDE.index.md`
+- … 20 more → `CLAUDE.index.md`
 
 ## Related (generated)
 - docs: `CHANGELOG.md`? · `bot/shared/services/coaching/CLAUDE.md`? · `docs/features/lesson-plan-fidelity.md`?
