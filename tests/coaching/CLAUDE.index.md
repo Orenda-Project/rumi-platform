@@ -11,6 +11,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 | `analyze-pedagogy-framework-dispatch.test.js` | Pins that analyzePedagogy's framework argument really drives prompt and scoring, not a hardcoded OECD path |
 | `coaching-card.test.js` | Pins prioritized-action generation, card image and send/button handling for coaching cards |
 | `coaching-debrief-config.test.js` | Pins NUM_REFLECTIVE_QUESTIONS as the single source for the loop bound, prompt text and few-shot arms |
+| `coaching-error-message.test.js` | (unmapped) |
 | `coaching-excel-export-excludes-observations.test.js` | Pins the coaching-sessions Excel export omitting a coach's observation rows from a teacher's own sessions |
 | `coaching-flow-integration.test.js` | Pins glue wiring photo prompt, coaching card and LP selection list into the coaching flow |
 | `coaching-session-recipient-identifier.test.js` | Pins initiateSession storing recipient_identifier verbatim (WhatsApp number or Slack-prefixed) for later delivery |

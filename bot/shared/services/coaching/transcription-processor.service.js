@@ -399,21 +399,16 @@ class TranscriptionProcessorService {
       // Update session with error
       await CoachingSessionService.markAsFailed(coachingSessionId, 'transcription', error.message);
 
-      // Notify user with specific error message (bilingual)
+      // Notify the teacher with the specific failure, in their language
       if (from) {
-        let errorMessage;
-
-        // Check if it's a timeout error
+        let key = 'transcription_failed';
         if (error.message.includes('timeout') || error.message.includes('took too long')) {
-          errorMessage = "معذرت، آڈیو کو ٹرانسکرائب کرنے میں بہت زیادہ وقت لگ رہا ہے۔ براہ کرم تھوڑی دیر بعد دوبارہ کوشش کریں۔\n\nSorry, the audio transcription is taking longer than expected. This might be due to high server load. Please try again in a few minutes.";
+          key = 'transcription_timeout';
         } else if (error.message.includes('network') || error.message.includes('connection')) {
-          errorMessage = "معذرت، نیٹ ورک کی خرابی کی وجہ سے ٹرانسکرپشن ناکام ہو گیا۔ براہ کرم دوبارہ کوشش کریں۔\n\nSorry, transcription failed due to a network issue. Please try again.";
-        } else {
-          // Generic error
-          errorMessage = "معذرت، آپ کی کلاس کی آڈیو کو ٹرانسکرائب کرتے وقت خرابی آ گئی۔ براہ کرم دوبارہ کوشش کریں۔\n\nSorry, there was an error transcribing your classroom audio. Please try again.";
+          key = 'transcription_network';
         }
-
-        await WhatsAppService.sendMessage(from, errorMessage);
+        const { coachingErrorMessage } = require('./coaching-error-message');
+        await WhatsAppService.sendMessage(from, await coachingErrorMessage(key, coachingSessionId));
       }
     } catch (handlerError) {
       logToFile('❌ Error in handleTranscriptionError', {

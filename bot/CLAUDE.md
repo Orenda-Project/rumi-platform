@@ -1,7 +1,7 @@
 # bot — The WhatsApp bot service: web entry point, workers, services, setup CLI and tests
 Full index: `CLAUDE.index.md`
 
-<!-- kg:meta repo=rumi-platform dir=bot kg=77db9486ef2c gen=fa23485ca111 overflow=23 rendered=2026-12-04 kg.py=1.1.0 -->
+<!-- kg:meta repo=rumi-platform dir=bot kg=2207fc8b0d83 gen=9f0047601ee2 overflow=23 rendered=2026-12-14 kg.py=1.1.0 -->
 
 ## Entry points
 - `whatsapp-bot.js` — Express web entry; mounts /webhook and routes every inbound message
@@ -18,7 +18,7 @@ Full index: `CLAUDE.index.md`
 | … | 19 more → `CLAUDE.index.md` |
 
 ## Who reads this (generated)
-- table `coaching_sessions` (written by `whatsapp-bot.js`) ← read by `dashboard/database/queries.js:732:5911672a`? · `dashboard/index.js:1518:5911672a`? (+51)
+- table `coaching_sessions` (written by `whatsapp-bot.js`) ← read by `dashboard/database/queries.js:732:5911672a`? · `dashboard/index.js:1518:5911672a`? (+52)
 - column `coaching_sessions.status` (written by `whatsapp-bot.js`) ← read by `dashboard/database/queries.js:734:a69ef692` · `dashboard/routes/portal.routes.js:739:a69ef692` (+27)
 - table `coaching_sessions` whole row (`*`) (written by `whatsapp-bot.js`) ← read by `dashboard/database/queries.js:733:7a0c163a`? · `dashboard/routes/portal.routes.js:960:d2b02c3e`? (+13)
 - … 14 more → `CLAUDE.index.md`

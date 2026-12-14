@@ -1499,10 +1499,10 @@ class ReportGeneratorService {
       // Update session with error
       await CoachingSessionService.markAsFailed(coachingSessionId, 'report_generation', error.message);
 
-      // Notify user (bilingual)
+      // Notify the teacher, in their language
       if (from) {
-        const errorMessage = "معذرت، آپ کی رپورٹ بناتے وقت خرابی آ گئی۔ براہ کرم دوبارہ کوشش کریں۔\n\nSorry, there was an error generating your report. Please try again.";
-        await WhatsAppService.sendMessage(from, errorMessage);
+        const { coachingErrorMessage } = require('./coaching-error-message');
+        await WhatsAppService.sendMessage(from, await coachingErrorMessage('report_failed', coachingSessionId));
       }
     } catch (handlerError) {
       logToFile('❌ Error in handleReportError', {
