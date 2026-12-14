@@ -73,7 +73,9 @@ class ReportGeneratorService {
       // Get complete session data
       const { data: session, error: sessionError } = await supabase
         .from('coaching_sessions')
-        .select('*, users!inner(phone_number, first_name, last_name)')
+        // preferred_language: the report, card, voice debrief and progress messages speak the
+        // teacher's language (_languageFromSession), not the lesson recording's.
+        .select('*, users!inner(phone_number, first_name, last_name, preferred_language)')
         .eq('id', coachingSessionId)
         .single();
 
@@ -699,7 +701,14 @@ class ReportGeneratorService {
     }
 
     logToFile('Report transformer dispatched', { frameworkKey, hasPriorSessions });
-    const reportData = transformer(session, teacherName, analysisForTransformer, hasPriorSessions);
+    // The renderer is chosen by reportData.framework (renderer-registry.js). Only
+    // the MEWAKA transformer stamped it, so an OECD report reached the registry as
+    // "undefined" and was always drawn by the plain PDFKit fallback. A
+    // transformer's own value still wins. (Ported from the Nova Escola instance.)
+    const reportData = {
+      framework: frameworkKey,
+      ...transformer(session, teacherName, analysisForTransformer, hasPriorSessions),
+    };
 
     // Attach the inputs the hero renderer needs so it can reach them off
     // reportData (the PDFKit / HTML renderers ignore these). Kept as
@@ -709,7 +718,9 @@ class ReportGeneratorService {
       analysis: analysisForTransformer,
       opts: {
         teacherName,
-        language: enhancedAnalysis.language || session.transcript_language || 'en',
+        // The teacher's language, not the recording's: a Hindi teacher whose
+        // lesson was taught in English reads their report in Hindi.
+        language: session.users?.preferred_language || enhancedAnalysis.language || session.transcript_language || 'en',
         commitmentAction: '', // commitment-card action is sent separately; the hero
                               // template tolerates an empty tryNext gracefully.
       },
