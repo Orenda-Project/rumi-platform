@@ -15,6 +15,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 | `coaching-excel-export-excludes-observations.test.js` | Pins the coaching-sessions Excel export omitting a coach's observation rows from a teacher's own sessions |
 | `coaching-flow-integration.test.js` | Pins glue wiring photo prompt, coaching card and LP selection list into the coaching flow |
 | `coaching-session-recipient-identifier.test.js` | Pins initiateSession storing recipient_identifier verbatim (WhatsApp number or Slack-prefixed) for later delivery |
+| `coaching-skip-confirm-after-tap.test.js` | (unmapped) |
 | `coaching-trend-excludes-observations.test.js` | Pins loadTrendData leaving a coach's observation rating out of a teacher's own score trend |
 | `commitment-card-content.test.js` | Pins commitment-card Q3 extraction, output shape and per-language rules (Urdu, Kiswahili) in the prompt |
 | `commitment-card-fallback.test.js` | Pins the commitment card degrade ladder to the rule-based card when Q3, the LLM or its JSON fails |
@@ -54,4 +55,4 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 - (none)
 
 ## Related (all, generated)
-- docs: `bot/scripts/CLAUDE.md`? · `bot/shared/services/coaching/coaching-card/CLAUDE.md`? · `bot/shared/services/coaching/frameworks/CLAUDE.md`? · `bot/shared/services/coaching/lp-coaching/CLAUDE.md`? · `bot/shared/services/coaching/reflective-questions/CLAUDE.md`? · `bot/shared/services/coaching/report-v2/CLAUDE.md`? · `bot/shared/services/coaching/report-v2/score-adapters/CLAUDE.md`? · `docs/customization.md`? · `tests/CLAUDE.md`?
+- docs: `bot/scripts/CLAUDE.md`? · `bot/shared/services/coaching/CLAUDE.md`? · `bot/shared/services/coaching/coaching-card/CLAUDE.md`? · `bot/shared/services/coaching/frameworks/CLAUDE.md`? · `bot/shared/services/coaching/lp-coaching/CLAUDE.md`? · `bot/shared/services/coaching/reflective-questions/CLAUDE.md`? · `bot/shared/services/coaching/report-v2/CLAUDE.md`? · `bot/shared/services/coaching/report-v2/score-adapters/CLAUDE.md`? · `docs/customization.md`? · `tests/CLAUDE.md`?

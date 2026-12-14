@@ -25,9 +25,10 @@ class CoachingSessionService {
    * @param {string} audioId - WhatsApp audio media ID
    * @param {string} from - User's WhatsApp phone number
    * @param {number} audioDuration - Audio duration in seconds
+   * @param {{askToConfirm?: boolean}} [opts] - false when the teacher already asked for coaching (no Yes/No question)
    * @returns {Promise<object|null>} Created coaching session or null if user not registered
    */
-  static async initiateSession(userId, sessionId, audioId, from, audioDuration) {
+  static async initiateSession(userId, sessionId, audioId, from, audioDuration, { askToConfirm = true } = {}) {
     try {
       logToFile('Initiating coaching session', {
         userId,
@@ -92,6 +93,9 @@ class CoachingSessionService {
         coachingSessionId: coachingSession.id,
         status: coachingSession.status
       });
+
+      // The teacher already asked for coaching: the caller confirms it, no question.
+      if (!askToConfirm) return coachingSession;
 
       // Send confirmation message with buttons
       const confirmationMessage = `I detected a ${Math.round(audioDuration / 60)}-minute audio recording.\n\nIs this classroom audio you'd like me to analyze using research-based pedagogical frameworks?`;
