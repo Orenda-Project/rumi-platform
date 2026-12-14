@@ -24,8 +24,8 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 ## Tests (all, generated)
 - `card-image.service.js` ← `tests/coaching/coaching-card.test.js` · `tests/coaching/coaching-flow-integration.test.js`
 - `card-response.service.js` ← `tests/coaching/coaching-card.test.js` · `tests/coaching/coaching-flow-integration.test.js`
-- `card-template.js` ← `tests/coaching/render-commitment-card-image.test.js`
-- `commitment-card.service.js` ← `tests/coaching/commitment-card-content.test.js` · `tests/coaching/commitment-card-fallback.test.js`
+- `card-template.js` ← `tests/coaching/render-commitment-card-image.test.js` · `tests/coaching/report-card-indic.test.js`
+- `commitment-card.service.js` ← `tests/coaching/commitment-card-content.test.js` · `tests/coaching/commitment-card-fallback.test.js` · `tests/coaching/report-card-indic.test.js`
 - `prioritized-action.service.js` ← `tests/coaching/coaching-card.test.js` · `tests/coaching/coaching-flow-integration.test.js`
 
 ## Related (all, generated)

@@ -25,6 +25,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 | `coaching-session.service.js` | Creates, confirms and cancels coaching_sessions rows and conversation state; core of the session lifecycle |
 | `coaching-trend.service.js` | Loads recent completed coaching_sessions into a sparkline trend array for the hero report |
 | `diarization-health.js` | Counts diarized vs not-diarized transcriptions in daily Redis counters; read by doctor and written by audio.service |
+| `indic-fonts.js` | (unmapped) |
 | `kiswahili-style.js` | Kiswahili style directive and preferred phrasings injected into coaching prompts by report-v2 narrative |
 | `lesson-plan-processor.service.js` | Handles the lesson-plan yes/no, downloads and extracts the document, stores to R2, updates coaching_sessions |
 | `own-coaching.js` | Query helper scoping coaching_sessions to a teacher's own sessions (observation_type IS NULL); tolerant of old schema |
@@ -45,6 +46,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 - `coaching-session.service.js` ← imported by `bot/shared/handlers/image-message.handler.js:142:5af71078` · `bot/shared/services/coaching-orchestrator.service.js:23:28501aa4` · `bot/shared/services/coaching/analysis-processor.service.js:19:9735ef3f` · `bot/shared/services/coaching/lesson-plan-processor.service.js:18:9735ef3f` (+5: `python3 kg/kg.py who-reads coaching-session.service.js`)
 - `coaching-trend.service.js` ← imported by `bot/shared/services/coaching/report-v2/hero-report.service.js:15:1026ad6d`
 - `diarization-health.js` ← imported by `bot/scripts/setup/doctor.js:385:3ff7d9f3` · `bot/shared/services/audio.service.js:626:8a488f71`
+- `indic-fonts.js` ← imported by `bot/shared/services/coaching/coaching-card/card-template.js:25:4ece4392` · `bot/shared/services/coaching/report-v2/hero-report.template.js:18:4ece4392`
 - `kiswahili-style.js` ← imported by `bot/shared/services/coaching/report-v2/narrative.service.js:25:8753282b`
 - `lesson-plan-processor.service.js` ← imported by `bot/shared/services/coaching-orchestrator.service.js:25:b9ac6375`
 - `own-coaching.js` ← imported by `bot/scripts/generate-coaching-excel.js:12:913be6d6` · `bot/shared/handlers/text-message.handler.js:98:b4244552` · `bot/shared/services/context.service.js:14:e9471a1a` · `bot/shared/services/feature-linker.service.js:23:e9471a1a` (+9: `python3 kg/kg.py who-reads own-coaching.js`)
@@ -80,6 +82,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 - `coaching-session.service.js` ← `tests/coaching/coaching-session-recipient-identifier.test.js` · `tests/coaching/coaching-skip-confirm-after-tap.test.js` · `tests/coaching/reflective-question-voice-fallback.test.js` · `tests/limits/expensive-job-caps.test.js`
 - `coaching-trend.service.js` ← `tests/coaching/coaching-trend-excludes-observations.test.js` · `tests/coaching/own-coaching-missing-column.test.js`
 - `diarization-health.js` ← `tests/coaching/fidelity/diarization-contract.test.js`
+- `indic-fonts.js` ← `tests/coaching/report-card-indic.test.js`
 - `own-coaching.js` ← `tests/coaching/own-coaching-missing-column.test.js`
 - `reflective-conversation.service.js` ← `tests/coaching/reflective-question-voice-fallback.test.js`
 - `report-generator.service.js` ← `tests/coaching/fidelity/coaching-without-object-storage.test.js` · `tests/coaching/fidelity/report-sends-fidelity-line.test.js` · `tests/coaching/fidelity/voice-speaks-band.test.js` · `tests/coaching/report-framework-and-language.test.js` · `tests/coaching/report-pdf-url-not-logged.test.js` · `tests/coaching/teacher-own-history-excludes-observations.test.js` (+4: `python3 kg/kg.py who-reads bot/shared/services/coaching/report-generator.service.js`)

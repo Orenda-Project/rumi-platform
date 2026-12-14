@@ -1,6 +1,7 @@
 # report-v2 — Hero coaching report image: score view model, narrative, template, PNG
+Full index: `CLAUDE.index.md`
 
-<!-- kg:meta repo=rumi-platform dir=bot/shared/services/coaching/report-v2 kg=af3b9ffe6237 gen=64410a79a55a overflow=0 rendered=2026-10-29 kg.py=1.1.0 -->
+<!-- kg:meta repo=rumi-platform dir=bot/shared/services/coaching/report-v2 kg=a2622616ef16 gen=0796839d572b overflow=2 rendered=2026-12-14 kg.py=1.1.0 -->
 
 ## Entry points
 - `hero-report.service.js` — orchestrates adapter, narrative, trend and template
@@ -12,9 +13,9 @@
 | path | purpose |
 |---|---|
 | `score-adapters/` | Per-framework adapters turning analysis_data into hero scorecard groups → `score-adapters/CLAUDE.md` |
-| `hero-report.service.js` | Orchestrates the hero report: score adapter, narrative, trend, template, PNG plus caption; used by registry and observe |
 | `hero-report.template.js` | HTML template of the one-page hero coaching report with embedded fonts, RTL-aware, no network at render |
 | `narrative.service.js` | One LLM pass writing the celebration narrative (moment, strength, horizon) for the hero report |
+| `hero-report.service.js` | Orchestrates the hero report: score adapter, narrative, trend, template, PNG plus caption; used by registry and observe |
 | `score-adapter.service.js` | Normalises any framework's analysis_data into one ScoreViewModel for the hero template |
 
 ## Who reads this (generated)
@@ -28,9 +29,9 @@
 <!-- read: map-read-platform-portals 2026-10-29 -->
 
 ## Tests (generated)
+- `tests/coaching/report-card-indic.test.js` (hero-report.template.js, narrative.service.js)
 - `tests/coaching/hero-narrative-corpus.test.js` (narrative.service.js)
-- `tests/coaching/hero-report-scoreless.test.js` (hero-report.service.js)
-- `tests/coaching/score-adapters.test.js` (score-adapter.service.js)
+- … 2 more → `CLAUDE.index.md`
 
 ## Related (generated)
 - docs: `bot/shared/services/coaching/CLAUDE.md`? · `docs/customization.md`?
