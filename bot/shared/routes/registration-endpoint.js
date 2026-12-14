@@ -39,9 +39,7 @@ const {
   COUNTRIES_DROPDOWN,
   regionsForCountry,
   regionPromptFor,
-  ORGANIZATIONS_DROPDOWN,
-  GRADES_DROPDOWN,
-  SUBJECTS_DROPDOWN
+  professionalInfoData
 } = require('../config/registration-data');
 
 // PERSONAL_INFO's data: the countries and the welcome text (Flow v4 reads the
@@ -163,11 +161,7 @@ async function handlePersonalInfoSubmit(userId, screenData, flowToken) {
   // No region list for this country → skip directly to PROFESSIONAL_INFO
   const response = {
     screen: 'PROFESSIONAL_INFO',
-    data: {
-      organizations: ORGANIZATIONS_DROPDOWN,
-      grades: GRADES_DROPDOWN,
-      subjects: SUBJECTS_DROPDOWN
-    }
+    data: professionalInfoData(country)
   };
 
   logToFile('📤 PERSONAL_INFO → PROFESSIONAL_INFO (no regions, skipping region)', {
@@ -191,11 +185,7 @@ async function handleRegionInfoSubmit(userId, screenData, flowToken) {
 
   const response = {
     screen: 'PROFESSIONAL_INFO',
-    data: {
-      organizations: ORGANIZATIONS_DROPDOWN,
-      grades: GRADES_DROPDOWN,
-      subjects: SUBJECTS_DROPDOWN
-    }
+    data: professionalInfoData(stored.country)
   };
 
   logToFile('📤 REGION_INFO → PROFESSIONAL_INFO', {
@@ -331,11 +321,7 @@ async function handleRegistrationBack(userId, screen, flowToken) {
   if (screen === 'ORG_DETAILS') {
     return {
       screen: 'PROFESSIONAL_INFO',
-      data: {
-        organizations: ORGANIZATIONS_DROPDOWN,
-        grades: GRADES_DROPDOWN,
-        subjects: SUBJECTS_DROPDOWN
-      }
+      data: professionalInfoData((await getRegData(flowToken) || {}).country)
     };
   }
 

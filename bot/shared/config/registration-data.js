@@ -164,26 +164,70 @@ function regionPromptFor(countryCode) {
   return REGION_PROMPTS[String(countryCode || '').toUpperCase()] || 'Please select your region.';
 }
 
-const ORGANIZATIONS_DROPDOWN = [
-  { id: 'fde', title: 'FDE' },
-  { id: 'aga_khan', title: 'Aga Khan Foundation' },
-  { id: 'tcf', title: 'TCF' },
-  { id: 'care', title: 'CARE Foundation' },
-  { id: 'dawood', title: 'Dawood Foundation' },
-  { id: 'durbeen', title: 'Durbeen' },
-  { id: 'akhuwat', title: 'Akhuwat' },
-  { id: 'ita', title: 'ITA' },
-  { id: 'pef', title: 'PEF' },
-  { id: 'steda', title: 'STEDA' },
-  { id: 'eaa', title: 'EAA' },
-  { id: 'idp', title: 'IDP Education' },
+// The partner organisations a teacher can pick, per country. A country with no
+// list gets only the international partners; REGISTRATION_ORGANIZATIONS_<CC>
+// ("Name One; Name Two") adds a deployment's own partners at the top.
+const ORGANIZATIONS_BY_COUNTRY = {
+  PK: [
+    { id: 'fde', title: 'FDE' },
+    { id: 'aga_khan', title: 'Aga Khan Foundation' },
+    { id: 'tcf', title: 'TCF' },
+    { id: 'care', title: 'CARE Foundation' },
+    { id: 'dawood', title: 'Dawood Foundation' },
+    { id: 'durbeen', title: 'Durbeen' },
+    { id: 'akhuwat', title: 'Akhuwat' },
+    { id: 'ita', title: 'ITA' },
+    { id: 'pef', title: 'PEF' },
+    { id: 'steda', title: 'STEDA' },
+    { id: 'eaa', title: 'EAA' },
+    { id: 'idp', title: 'IDP Education' },
+  ],
+};
+const INTERNATIONAL_ORGANIZATIONS = [
   { id: 'british_council', title: 'British Council' },
   { id: 'usaid', title: 'USAID' },
   { id: 'unicef', title: 'UNICEF' },
   { id: 'world_bank', title: 'World Bank' },
-  { id: 'none', title: 'None / Independent' },
-  { id: 'other', title: 'Other' }
 ];
+const ORGANIZATION_ENDINGS = [
+  { id: 'none', title: 'None / Independent' },
+  { id: 'other', title: 'Other' },
+];
+const MAX_DROPDOWN_TITLE = 30;
+
+function slugId(title) {
+  return `org_${title.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '')}`.slice(0, 60);
+}
+
+/** The deployment's own partners for a country, from REGISTRATION_ORGANIZATIONS_<CC>. */
+function configuredOrganizations(code, env = process.env) {
+  const raw = env[`REGISTRATION_ORGANIZATIONS_${code}`] || '';
+  return raw.split(';')
+    .map((name) => name.trim().slice(0, MAX_DROPDOWN_TITLE))
+    .filter(Boolean)
+    .map((title) => ({ id: slugId(title), title }));
+}
+
+/**
+ * The organisation dropdown for a country: the deployment's partners, the
+ * country's known partners, the international ones, then None and Other.
+ * @param {string|undefined} countryCode
+ * @param {object} [env]
+ * @returns {{id:string,title:string}[]}
+ */
+function organizationsForCountry(countryCode, env = process.env) {
+  const code = String(countryCode || '').toUpperCase();
+  const all = [
+    ...configuredOrganizations(code, env),
+    ...(ORGANIZATIONS_BY_COUNTRY[code] || []),
+    ...INTERNATIONAL_ORGANIZATIONS,
+    ...ORGANIZATION_ENDINGS,
+  ];
+  return all.filter((org, i) => all.findIndex((o) => o.id === org.id) === i);
+}
+
+// Every organisation any country can show: the ids a stored registration may hold.
+const ORGANIZATIONS_DROPDOWN = organizationsForCountry('PK', {});
 
 const GRADES_DROPDOWN = [
   { id: 'early_years', title: 'Early Years (KG)' },
@@ -217,6 +261,42 @@ const SUBJECTS_DROPDOWN = [
   { id: 'other', title: 'Other' }
 ];
 
+// Subjects only one country's schools teach under that name. A country not
+// listed sees every subject that is not tied to another country.
+const SUBJECTS_ONLY_IN = {
+  urdu: ['PK'],
+  islamiat: ['PK'],
+  social_studies: ['PK'],
+  hindi: ['IN'],
+  evs: ['IN'],
+  social_science: ['IN'],
+};
+const SUBJECT_COUNTRIES = new Set(Object.values(SUBJECTS_ONLY_IN).flat());
+
+/**
+ * The subject dropdown for a country.
+ * @param {string|undefined} countryCode
+ * @returns {{id:string,title:string}[]}
+ */
+function subjectsForCountry(countryCode) {
+  const code = String(countryCode || '').toUpperCase();
+  const known = SUBJECT_COUNTRIES.has(code);
+  return SUBJECTS_DROPDOWN.filter((s) => {
+    const only = SUBJECTS_ONLY_IN[s.id];
+    if (!only) return true;
+    return known ? only.includes(code) : s.id === 'social_studies';
+  });
+}
+
+/** The PROFESSIONAL_INFO screen's dropdowns for a teacher's country. */
+function professionalInfoData(countryCode) {
+  return {
+    organizations: organizationsForCountry(countryCode),
+    grades: GRADES_DROPDOWN,
+    subjects: subjectsForCountry(countryCode),
+  };
+}
+
 module.exports = {
   COUNTRY_CODES,
   COUNTRY_NAMES,
@@ -227,5 +307,8 @@ module.exports = {
   regionPromptFor,
   ORGANIZATIONS_DROPDOWN,
   GRADES_DROPDOWN,
-  SUBJECTS_DROPDOWN
+  SUBJECTS_DROPDOWN,
+  organizationsForCountry,
+  subjectsForCountry,
+  professionalInfoData
 };
