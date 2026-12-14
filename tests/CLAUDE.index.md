@@ -25,7 +25,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 | `gateway/` | → (no door; 11 tests) |
 | `homework/` | → (no door; 1 tests) |
 | `language/` | → (no door; 5 tests) |
-| `limits/` | → (no door; 7 tests) |
+| `limits/` | → (no door; 8 tests) |
 | `menu/` | → (no door; 1 tests) |
 | `messaging/` | Tests for channel drivers and adapters: Baileys, Matrix, Slack, Discord, text flows → `messaging/CLAUDE.md` |
 | `nudges/` | → (no door; 9 tests) |

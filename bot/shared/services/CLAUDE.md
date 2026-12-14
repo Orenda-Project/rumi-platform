@@ -1,7 +1,7 @@
 # services — Feature services of the bot: attendance, LP, coaching, quiz, reading, video, messaging
 Full index: `CLAUDE.index.md`
 
-<!-- kg:meta repo=rumi-platform dir=bot/shared/services kg=2948531d49fa gen=0cd2710ebcac overflow=282 rendered=2026-12-14 kg.py=1.1.0 -->
+<!-- kg:meta repo=rumi-platform dir=bot/shared/services kg=8f0c76d6117e gen=6c5feb152cde overflow=283 rendered=2026-12-14 kg.py=1.1.0 -->
 
 ## Entry points
 - `whatsapp.service.js` — facade over the active messaging driver (Meta/Baileys); every send call goes through it
@@ -28,7 +28,7 @@ Full index: `CLAUDE.index.md`
 
 ## Tests (generated)
 - `tests/attendance/review-hardening.test.js` (attendance-conversation.service.js, attendance-dates.js, attendance-delivery.service.js, attendance-entry.service.js, staff-attendance.service.js)
-- … 156 more → `CLAUDE.index.md`
+- … 157 more → `CLAUDE.index.md`
 
 ## Related (generated)
 - skills: `ab-testing`? · `coaching`? · `cross-agent-safety`? · `debugging`? · `digital-coach`? · `reading-assessment`? (+1)

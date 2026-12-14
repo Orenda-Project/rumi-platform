@@ -92,7 +92,28 @@ const LANGUAGE_FALLBACK_MAP = {
   'ta-LK': 'en',
 };
 
+// A request verb, in the languages teachers write in (English, Urdu, Hindi,
+// Roman Urdu/Hindi, Spanish, Arabic).
+const REQUEST_VERB = /\b(create|make|generate|prepare|build|write|design|banao|bana do|crear|hacer|haz)\b|بنائیں|بنا دیں|بنائیے|تیار کریں|बनाओ|बनाइए|बनाएं|बनाएँ|बना दो|बना दीजिए|तैयार करो|तैयार कीजिए|إنشاء|أنشئ/iu;
+// Something the plan is about: "on fractions", "about plants", a grade or class.
+const NAMED_TOPIC = /\b(on|about)\s+\p{L}+|\b(grade|class|standard|year)\s*\d+|\b\d+(st|nd|rd|th)?\s*(grade|class|standard)\b|\b(topic|subject)\s*[:-]/iu;
+
 class FeatureKeywordDetectorService {
+  /**
+   * Whether the message already asks for a specific piece of work (a request
+   * verb plus a named topic or grade), so the intro offer would only get in
+   * the way. Judged for lesson plans only; other features start from a
+   * recording or a command, not a sentence.
+   *
+   * @param {string} message - User message
+   * @param {string} feature - The detected feature
+   * @returns {boolean}
+   */
+  static isConcreteRequest(message, feature) {
+    if (feature !== 'lesson_plan' || typeof message !== 'string') return false;
+    return REQUEST_VERB.test(message) && NAMED_TOPIC.test(message);
+  }
+
   /**
    * Get the best available language for messages
    * @private
@@ -187,6 +208,14 @@ class FeatureKeywordDetectorService {
       // the request goes on and gets the plain "not available" answer
       // (lesson-plan-availability.js), not an offer that promises a plan.
       if (detected.feature === 'lesson_plan' && !LessonPlanAvailability.lessonPlansAvailable()) return false;
+
+      // A teacher already asking for a specific plan ("make a lesson plan on
+      // fractions for grade 4") gets the plan, not an offer to watch a video
+      // followed by a question for the topic they just gave.
+      if (this.isConcreteRequest(message, detected.feature)) {
+        logToFile('🎯 Concrete request, skipping intro offer', { feature: detected.feature, userId });
+        return false;
+      }
 
       // Check if user has already seen this feature's video
       const hasSeenVideo = await FeatureIntroService.hasSeenIntroVideo(userId, detected.feature);
