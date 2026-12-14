@@ -1,7 +1,7 @@
 # config — Env-driven config, language data and feature gating
 Full index: `CLAUDE.index.md`
 
-<!-- kg:meta repo=rumi-platform dir=bot/shared/config kg=1f57737ecfb4 gen=104601754e6d overflow=163 rendered=2026-12-14 kg.py=1.1.0 -->
+<!-- kg:meta repo=rumi-platform dir=bot/shared/config kg=5f5a21696774 gen=16fd0a39c763 overflow=164 rendered=2026-12-14 kg.py=1.1.0 -->
 
 ## Entry points
 - `feature-availability.js` — which features are live, by env key presence
@@ -32,7 +32,7 @@ Full index: `CLAUDE.index.md`
 ## Tests (generated)
 - `tests/language/french-language.test.js` (gamma-languages.config.js, language-prompts.js, supported-languages.js, tts-voices.js)
 - `tests/language/indian-languages.test.js` (gamma-languages.config.js, language-prompts.js, supported-languages.js, tts-voices.js)
-- … 118 more → `CLAUDE.index.md`
+- … 119 more → `CLAUDE.index.md`
 
 ## Related (generated)
 - skills: `digital-coach`? · `setup`?

@@ -1,7 +1,7 @@
 # utils — Small shared helpers: logging, language, phone, rendering, locks
 Full index: `CLAUDE.index.md`
 
-<!-- kg:meta repo=rumi-platform dir=bot/shared/utils kg=72587ec69af9 gen=84d35f06b1b0 overflow=142 rendered=2026-12-14 kg.py=1.1.0 -->
+<!-- kg:meta repo=rumi-platform dir=bot/shared/utils kg=f2c6e8ca3a4e gen=fc8f932e679b overflow=143 rendered=2026-12-14 kg.py=1.1.0 -->
 
 ## Entry points
 - `logger.js` — logToFile used across the bot
@@ -34,7 +34,7 @@ Full index: `CLAUDE.index.md`
 ## Tests (generated)
 - `bot/tests/unit/logger.test.js` (logger.js, structured-logger.js)
 - `bot/tests/unit/tracing.test.js` (structured-logger.js, tracing.js)
-- … 90 more → `CLAUDE.index.md`
+- … 91 more → `CLAUDE.index.md`
 
 ## Related (generated)
 - skills: `debugging`? · `logging`? · `whatsapp-flows`?

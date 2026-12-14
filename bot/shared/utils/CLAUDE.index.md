@@ -140,6 +140,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 - `display-name.js` ← `tests/registration/name-capture.test.js`
 - `flow-type-detector.js` ← `tests/messaging/text-flow-definitions.test.js` · `tests/registration/flow-type-detector.test.js`
 - `html-to-pdf.js` ← `tests/quiz/plan-quiz-pdf.test.js` · `tests/quiz/teacher-pdf-footer.test.js` · `tests/quiz/transcript-quiz-figure-frame.test.js` · `tests/quiz/transcript-quiz-figure-generate.test.js` · `tests/quiz/transcript-quiz-figure.test.js` · `tests/quiz/transcript-quiz-generate.test.js` (+6: `python3 kg/kg.py who-reads bot/shared/utils/html-to-pdf.js`)
+- `language-detection.js` ← `tests/language/lesson-plan-language.test.js`
 - `language-detector.js` ← `tests/language/french-language.test.js`
 - `logger.js` ← `bot/tests/unit/lesson-plan-worker.test.js` · `bot/tests/unit/logger.test.js` · `tests/attendance/register-delivery-temp-race.test.js` · `tests/coaching/fidelity/diarization-contract.test.js` · `tests/coaching/own-coaching-missing-column.test.js` · `tests/coaching/report-pdf-url-not-logged.test.js` (+26: `python3 kg/kg.py who-reads bot/shared/utils/logger.js`)
 - `phone-validation.js` ← `tests/edit-class/edit-class-flow.test.js`
