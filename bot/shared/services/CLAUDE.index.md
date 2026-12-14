@@ -204,7 +204,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 - `context.service.js` ← `tests/coaching/teacher-facing-reads-ignore-observations.test.js`
 - `elevenlabs.service.js` ← `tests/coaching/elevenlabs-lazy-openai.test.js`
 - `feature-intro.service.js` ← `tests/quiz/transcript-quiz-offer.test.js`
-- `feature-keyword-detector.service.js` ← `tests/limits/lesson-plan-availability.test.js`
+- `feature-keyword-detector.service.js` ← `tests/limits/lesson-plan-availability.test.js` · `tests/limits/lesson-plan-intro-offer.test.js`
 - `feature-linker.service.js` ← `tests/coaching/teacher-facing-reads-ignore-observations.test.js`
 - `feature-registration.service.js` ← `bot/tests/registration/bug-002-registration-recovery.test.js` · `tests/coaching/teacher-facing-reads-ignore-observations.test.js` · `tests/exam-checker/exam-cancel-name-pending.test.js` · `tests/exam-checker/exam-question-is-chat.test.js` · `tests/limits/inbound-limits-wiring.test.js` · `tests/portal/portal-link-at-registration.test.js` (+7: `python3 kg/kg.py who-reads bot/shared/services/feature-registration.service.js`)
 - `flow-id-validator.service.js` ← `tests/flow-id-validator/flow-id-validator.test.js` · `tests/messaging/channel-driver-none.test.js`
@@ -235,7 +235,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 - `topic-matching.service.js` ← `tests/textbook-lp-v2/topic-matching.test.js`
 - `vision.service.js` ← `bot/tests/handlers/image-message.handler.test.js` · `bot/tests/services/vision.service.test.js`
 - `voice-attendance.service.js` ← `bot/tests/services/voice-attendance.test.js` · `tests/attendance/voice-leave.test.js`
-- `whatsapp.service.js` ← `bot/tests/menu/issue-56-reading-assessment.test.js` · `bot/tests/menu/issue-57-lesson-plan-state.test.js` · `bot/tests/registration/bug-002-registration-recovery.test.js` · `bot/tests/unit/lesson-plan-worker.test.js` · `bot/tests/video/issue-58-ttl-logging.test.js` · `bot/tests/video/style-selection.test.js` (+81: `python3 kg/kg.py who-reads bot/shared/services/whatsapp.service.js`)
+- `whatsapp.service.js` ← `bot/tests/menu/issue-56-reading-assessment.test.js` · `bot/tests/menu/issue-57-lesson-plan-state.test.js` · `bot/tests/registration/bug-002-registration-recovery.test.js` · `bot/tests/unit/lesson-plan-worker.test.js` · `bot/tests/video/issue-58-ttl-logging.test.js` · `bot/tests/video/style-selection.test.js` (+82: `python3 kg/kg.py who-reads bot/shared/services/whatsapp.service.js`)
 
 ## Related (all, generated)
 - skills: `ab-testing`? · `coaching`? · `cross-agent-safety`? · `debugging`? · `digital-coach`? · `reading-assessment`? · `registration`?
