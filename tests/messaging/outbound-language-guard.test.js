@@ -222,3 +222,29 @@ describe('translateLabelsFor (button labels)', () => {
     expect(await guard.translateLabelsFor('919812345678', LABELS)).toEqual(LABELS);
   });
 });
+
+describe('needsTranslation (non-Latin-script teachers)', () => {
+  const { needsTranslation } = require('../../bot/shared/services/messaging/outbound-language-guard');
+  const STEP2 = '🔄 Step 2/5: Analyzing your teaching using research-based pedagogical frameworks...';
+
+  test('English with few function words still counts as a leak for a Hindi teacher', () => {
+    expect(needsTranslation(STEP2, 'hi')).toBe(true);
+    expect(needsTranslation(STEP2, 'ur')).toBe(true);
+  });
+
+  test('for a Latin-script language only the English check applies (Spanish keeps its own words)', () => {
+    expect(needsTranslation('Analizando tu enseñanza con marcos pedagógicos basados en la investigación', 'es')).toBe(false);
+  });
+
+  test('Hindi with a Latin topic name, a URL or a command word is not a leak', () => {
+    expect(needsTranslation('✅ आपका पाठ तैयार है!\n\nविषय: Maths Fractions Grade 4', 'hi')).toBe(false);
+    expect(needsTranslation('पोर्टल देखें: https://example.org/portal/setup/abc', 'hi')).toBe(false);
+    expect(needsTranslation('कभी भी menu टाइप करें', 'hi')).toBe(false);
+  });
+});
+
+test('ensureFor translates the step-2 progress message for a Hindi teacher', async () => {
+  const { guard, create } = load();
+  expect(await guard.ensureFor('919812345678', '🔄 Step 2/5: Analyzing your teaching using research-based pedagogical frameworks...')).toBe(HINDI);
+  expect(create).toHaveBeenCalledTimes(1);
+});

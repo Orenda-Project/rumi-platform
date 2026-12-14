@@ -91,13 +91,45 @@ function paragraphLooksEnglish(paragraph) {
   return hits >= MIN_ENGLISH_HITS && hits / words.length >= ENGLISH_RATIO;
 }
 
+const paragraphsOf = (text) => text.split(/\n\s*\n|\n(?=\s*\d+[.)️⃣])/);
+
 /**
  * @param {string} text
  * @returns {boolean} true when any paragraph of the text reads as English
  */
 function looksEnglish(text) {
   if (typeof text !== 'string' || !text.trim()) return false;
-  return text.split(/\n\s*\n|\n(?=\s*\d+[.)️⃣])/).some(paragraphLooksEnglish);
+  return paragraphsOf(text).some(paragraphLooksEnglish);
+}
+
+// Languages written in a non-Latin script. For these, a paragraph that is
+// mostly Latin letters is a leak even with few English function words
+// ("🔄 Step 2/5: Analyzing your teaching using research-based pedagogical
+// frameworks..." has one), which the stopword count alone misses.
+const NON_LATIN_SCRIPT_LANGUAGES = new Set([
+  'hi', 'bn', 'mr', 'te', 'ta-IN', 'ta-LK', 'kn', 'ur', 'ar', 'pa-PK', 'sd-PK', 'ps-PK', 'bal-PK',
+]);
+const LATIN_LETTER = /[A-Za-z]/g;
+const ANY_LETTER = /\p{L}/gu;
+
+function paragraphIsMostlyLatin(paragraph) {
+  const words = wordsOf(paragraph).filter((w) => !COMMAND_WORDS.includes(w));
+  if (words.length < MIN_WORDS) return false;
+  const stripped = String(paragraph).replace(/https?:\/\/\S+/g, ' ');
+  const latin = (stripped.match(LATIN_LETTER) || []).length;
+  const letters = (stripped.match(ANY_LETTER) || []).length;
+  return letters > 0 && latin / letters >= 0.5;
+}
+
+/**
+ * Whether text bound for a teacher in `language` needs translating: it reads
+ * as English, or (for a non-Latin-script language) a paragraph is mostly
+ * Latin letters.
+ */
+function needsTranslation(text, language) {
+  if (typeof text !== 'string' || !text.trim()) return false;
+  if (looksEnglish(text)) return true;
+  return NON_LATIN_SCRIPT_LANGUAGES.has(language) && paragraphsOf(text).some(paragraphIsMostlyLatin);
 }
 
 /**
@@ -189,9 +221,9 @@ function logLeak(text, language, outcome) {
  */
 async function ensureFor(to, text) {
   try {
-    if (!overrides.isEnabled(GUARD_FEATURE_ID) || !to || !looksEnglish(text)) return text;
+    if (!overrides.isEnabled(GUARD_FEATURE_ID) || !to || typeof text !== 'string' || !/[A-Za-z]{2,}/.test(text)) return text;
     const language = targetLanguageFor(await lookupRecipient(to));
-    if (!language) return text;
+    if (!language || !needsTranslation(text, language)) return text;
 
     const key = `${language}\u0000${text}`;
     if (translations.has(key)) return translations.get(key);
@@ -349,6 +381,7 @@ function forget(to) {
 }
 
 module.exports = {
+  needsTranslation,
   ensureFor,
   translateLabelsFor,
   localizeInteractiveList,
