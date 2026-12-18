@@ -162,7 +162,7 @@ const FEATURES = [
     name: 'Exam checker (reads and marks photographed papers)',
     keysAny: ['OPENROUTER_API_KEY', 'OPENAI_API_KEY'],
     notes: 'Optional: EXAM_CHECKER_MODEL (reads and grades, default google/gemini-3.5-flash), '
-      + 'EXAM_CHECKER_HARD_MODEL (re-reads a hard page, default google/gemini-2.5-pro). Both must take images.',
+      + 'EXAM_CHECKER_HARD_MODEL (re-reads a hard page, default google/gemini-3.1-pro-preview). Both must take images.',
   },
   // The lesson quiz needs no key of its own (it writes with OPENROUTER_API_KEY,
   // which is core); its one gate is the TRANSCRIPT_QUIZ_ENABLED flag, so the

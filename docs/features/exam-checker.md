@@ -48,7 +48,7 @@ The engine is `bot/shared/services/exam-checker/exam-vision.service.js`. It make
 | Call | Job | Default model | Override | What it does |
 |------|-----|---------------|----------|--------------|
 | A — read | `exam.read` | `google/gemini-3.5-flash` | `EXAM_CHECKER_MODEL` | Copies each answer exactly, with a box around it (`box_2d` = `[ymin, xmin, ymax, xmax]` on a 0–1000 grid) and its script (`ur` / `en` / `mixed`). **Never shown the answer key.** |
-| A — hard page | `exam.readHard` | `google/gemini-2.5-pro` | `EXAM_CHECKER_HARD_MODEL` | The same read again, when more than a quarter of a page's answers (and at least two) come back with confidence below 0.6. |
+| A — hard page | `exam.readHard` | `google/gemini-3.1-pro-preview` | `EXAM_CHECKER_HARD_MODEL` | The same read again, when more than a quarter of a page's answers (and at least two) come back with confidence below 0.6. |
 | B — grade | `exam.grade` | `google/gemini-3.5-flash` | `EXAM_CHECKER_MODEL` | Grades the copied text (no image, no boxes) against the answer key. One call per student. |
 
 With `LLM_PROVIDER=openai` all three default to `gpt-4.1`. Every call runs at temperature 0, asks for JSON, times out after 120 s and is not retried by the SDK; on OpenRouter it asks for the fastest host.

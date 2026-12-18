@@ -114,7 +114,8 @@ must be running. Its delayed jobs (the offer after the report, the nudge, the cl
 honours delays: set `SQS_QUIZ_QUEUE_URL` to a Standard SQS queue, or run `QUEUE_DRIVER=bullmq`. On the FIFO main
 queue alone, the offer arrives at once and the nudge is skipped.
 
-With only `OPENROUTER_API_KEY` set, the default models run on OpenRouter: `TRANSCRIPT_QUIZ_MODEL` (author),
+With only `OPENROUTER_API_KEY` set, the default models run on OpenRouter: `TRANSCRIPT_QUIZ_MODEL` (author, default
+`google/gemini-3.1-flash-lite`),
 `TRANSCRIPT_QUIZ_VERIFY_MODEL` (blind key check) and `QUIZ_REPORT_MODEL` (the reteach box), each defaulting to
 its job in the model registry (`bot/shared/config/model-registry.js`). Under `LLM_PROVIDER=openai` (with
 `OPENAI_API_KEY`) every quiz job uses its OpenAI default (`quiz.transcript` → `gpt-4.1-mini`). To build share
