@@ -107,7 +107,7 @@ describe('model-registry (quiz jobs)', () => {
   it('each quiz job keeps its own env var and a default that runs on one OpenRouter key, read per call', () => {
     const { resolveModelForJob, JOBS } = require('../../bot/shared/config/model-registry');
     expect(Object.keys(JOBS)).toEqual(expect.arrayContaining(['quiz.keyVerify', 'quiz.transcript', 'quiz.videoReport']));
-    expect(resolveModelForJob('quiz.transcript', {}, {}).model).toBe('google/gemini-2.5-flash');
+    expect(resolveModelForJob('quiz.transcript', {}, {}).model).toBe('google/gemini-3.1-flash-lite');
     expect(resolveModelForJob('quiz.transcript', {}, { TRANSCRIPT_QUIZ_MODEL: 'openai/gpt-4.1-mini' }).model).toBe('openai/gpt-4.1-mini');
     expect(resolveModelForJob('quiz.keyVerify', {}, { TRANSCRIPT_QUIZ_VERIFY_MODEL: '  ' }).model).toBe('anthropic/claude-sonnet-5');
     expect(resolveModelForJob('quiz.videoReport', {}, {}).model).toBe('openai/gpt-5.4-mini');
