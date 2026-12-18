@@ -88,7 +88,7 @@ describe('generate', () => {
     await Worker.process({ action: 'generate', paperId: paper.id, userId: TEACHER, to: 'matrix:@t:example.org', chatLanguage: 'en' });
 
     const row = db.tables.test_papers[0];
-    expect(row).toMatchObject({ status: 'ready', title: 'Numbers up to 999 — Chapter Test', question_count: 2, total_marks: 3, model: 'google/gemini-2.5-pro' });
+    expect(row).toMatchObject({ status: 'ready', title: 'Numbers up to 999 — Chapter Test', question_count: 2, total_marks: 3, model: 'google/gemini-3.1-pro-preview' });
     expect(WA.sendDocument).toHaveBeenCalledTimes(2);
     expect(WA.sendDocument.mock.calls[0][0]).toBe('matrix:@t:example.org');
     // The model was given the stored source text, not a re-read of the book.
