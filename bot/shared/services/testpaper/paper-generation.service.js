@@ -482,20 +482,60 @@ function answerCoverage(examJson) {
   return { questions, answered };
 }
 
-/** One model call, with the failure codes the caller turns into teacher messages. */
-async function _callModel({ job, model, messages }) {
-  let response;
+/** True only when the request's own deadline fired — not a transient socket error. */
+const _isTimeout = (e) =>
+  e?.name === 'APIConnectionTimeoutError'
+  || /\b(timed out|request timeout|aborted)\b/i.test(e?.message || '');
+
+/**
+ * The primary model, one retry of it, then the backup model on another vendor.
+ * A timeout skips the retry: a slow provider must not cost two full waits.
+ * gpt-5.x rejects an explicit temperature, so it is sent none.
+ * @returns {Promise<{response: object, model: string}>} the reply and the model that wrote it
+ */
+async function _requestWithFailover({ job, model, messages }) {
+  const attempt = (modelId) => getClient().chat.completions.create({
+    model: modelId,
+    messages,
+    ...(/^(openai\/)?gpt-5/.test(modelId) ? {} : { temperature: 0.7 }),
+    response_format: { type: 'json_object' },
+  });
+
   try {
-    response = await getClient().chat.completions.create({
-      model,
-      messages,
-      temperature: 0.7,
-      response_format: { type: 'json_object' },
-    });
+    return { response: await attempt(model), model };
+  } catch (e1) {
+    const timedOut = _isTimeout(e1);
+    logToFile('[testpaper] model call failed', { job, model, error: e1.message, timedOut });
+
+    if (!timedOut) {
+      try {
+        return { response: await attempt(model), model };
+      } catch (e2) {
+        logToFile('[testpaper] model retry failed', { job, model, error: e2.message });
+      }
+    }
+
+    const { model: fallback } = resolveModelForJob('testpaper.fallback');
+    try {
+      const response = await attempt(fallback);
+      logToFile('[testpaper] failed over', { job, from: model, to: fallback });
+      return { response, model: fallback };
+    } catch (e3) {
+      logToFile('[testpaper] every model failed', { job, primary: model, fallback, error: e3.message });
+      throw e3;
+    }
+  }
+}
+
+/** One model call, with the failure codes the caller turns into teacher messages. */
+async function _callModel({ job, model: requested, messages }) {
+  let response;
+  let model;
+  try {
+    ({ response, model } = await _requestWithFailover({ job, model: requested, messages }));
   } catch (err) {
     // An outage is not bad output, and telling them apart is what decides
     // whether a retry is worth anything.
-    logToFile('[testpaper] model call failed', { job, model, error: err.message });
     throw fail('MODEL_UNAVAILABLE', 'The question writer is unavailable right now.', { cause: err.message });
   }
 

@@ -48,6 +48,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **`/testpaper` makes papers again, and survives a model outage.** Its default model, `google/gemini-2.5-pro`, is no
+  longer offered on OpenRouter, so every paper failed with "could not be made just now". The default is now
+  `google/gemini-3.1-pro-preview`; a failed call is retried once (not after a timeout), then falls over to a backup
+  model on another vendor, `openai/gpt-5.4` (new optional setting `TESTPAPER_MODEL_FALLBACK`).
 - **`node infrastructure/scripts/migrate.js` runs as SETUP.md says.** From the repo root it stopped at "Cannot find
   module '@supabase/supabase-js'" (installed only under `bot/`) and never read `.env`. It now loads bot/'s copy of the
   library and reads the repo `.env` with the same reader as `bootstrap-db.js` (a variable set in the shell still wins).

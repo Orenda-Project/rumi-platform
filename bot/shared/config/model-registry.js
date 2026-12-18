@@ -31,8 +31,11 @@ const MODEL_ID = /^[a-z0-9]+(?:[/.:-][a-z0-9]+)*$/i;
  * exist.
  */
 const JOBS = {
-  'testpaper.generate': { env: 'TESTPAPER_MODEL', default: 'google/gemini-2.5-pro', openaiDefault: 'gpt-4.1' },
-  'testpaper.revise': { env: 'TESTPAPER_MODEL', default: 'google/gemini-2.5-pro', openaiDefault: 'gpt-4.1' },
+  'testpaper.generate': { env: 'TESTPAPER_MODEL', default: 'google/gemini-3.1-pro-preview', openaiDefault: 'gpt-4.1' },
+  'testpaper.revise': { env: 'TESTPAPER_MODEL', default: 'google/gemini-3.1-pro-preview', openaiDefault: 'gpt-4.1' },
+  // The test-paper backup: a DIFFERENT model vendor from the primary, so one
+  // vendor's outage (or a retired model id) does not take papers down with it.
+  'testpaper.fallback': { env: 'TESTPAPER_MODEL_FALLBACK', default: 'openai/gpt-5.4', openaiDefault: 'gpt-5.4' },
   // The lesson quiz's digest, author, validate-retry, rewrites and plan key
   // check: the cheapest model that kept the JSON contract on long,
   // mixed-language lessons in an offline eval of flash-tier models.
