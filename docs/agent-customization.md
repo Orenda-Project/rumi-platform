@@ -664,6 +664,7 @@ WhatsApp Webhook
 | System messages (all languages) | `bot/shared/config/system-messages.js` |
 | Language list | `bot/shared/config/branding.js` + `language-config.js` |
 | LLM model | `.env` → `LLM_MODEL` |
+| Chat model (replies, intent, topic) | `.env` → `LLM_CHAT_MODEL` (default `gpt-4.1-mini`; any OpenRouter id, free ones included) |
 | TTS voices | `bot/shared/config/tts-voices.js` |
 | Coaching framework | `bot/shared/services/gpt5-mini.service.js` → `getCachedFrameworkPrompt()` |
 | Scoring rubric | `bot/shared/constants/scoring.constants.js` |
