@@ -23,7 +23,7 @@ function load({ facade } = {}) {
   jest.doMock('../../bot/shared/services/whatsapp.service', () => messaging);
   const queue = {
     extendJobTimeout: jest.fn().mockResolvedValue(), extendQuizJobTimeout: jest.fn().mockResolvedValue(),
-    queueJob: jest.fn(), completeJob: jest.fn().mockResolvedValue(), completeQuizJob: jest.fn().mockResolvedValue(),
+    queueJob: jest.fn(), completeJob: jest.fn().mockResolvedValue(), completeQuizJob: jest.fn().mockResolvedValue(), failJob: jest.fn().mockResolvedValue(),
   };
   jest.doMock('../../bot/shared/services/queue', () => queue);
   jest.doMock('../../bot/shared/services/coaching-orchestrator.service', () => ({}));

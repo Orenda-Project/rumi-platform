@@ -18,7 +18,7 @@ function load() {
   jest.doMock('../../bot/shared/services/cache/railway-redis.service', () => ({ isAvailable: () => false }));
   const WA = { sendMessage: jest.fn().mockResolvedValue(true) };
   jest.doMock('../../bot/shared/services/messaging/meta-channel.service', () => WA);
-  const queue = { extendJobTimeout: jest.fn().mockResolvedValue(), queueJob: jest.fn(), completeJob: jest.fn().mockResolvedValue() };
+  const queue = { extendJobTimeout: jest.fn().mockResolvedValue(), queueJob: jest.fn(), completeJob: jest.fn().mockResolvedValue(), failJob: jest.fn().mockResolvedValue() };
   jest.doMock('../../bot/shared/services/queue', () => queue);
   jest.doMock('../../bot/shared/services/coaching-orchestrator.service', () => ({}));
   jest.doMock('../../bot/workers/lesson-plan-extraction.worker', () => ({}));

@@ -547,6 +547,8 @@ class SQSQueueService {
     }
   }
 
+  async failJob() {}
+
   /**
    * Return job to queue for retry
    * Job will become visible again after current visibility timeout expires
