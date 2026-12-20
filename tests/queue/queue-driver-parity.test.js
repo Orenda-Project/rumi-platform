@@ -15,7 +15,7 @@ const REQUIRED_METHODS = [
   // consumers (pull)
   'receiveJobs', 'receiveVideoJobs', 'receiveQuizJobs',
   // consumers (ack)
-  'completeJob', 'completeVideoJob', 'completeQuizJob',
+  'completeJob', 'completeVideoJob', 'completeQuizJob', 'failJob',
   // consumers (heartbeat / visibility)
   'extendJobTimeout', 'extendVideoJobTimeout', 'extendQuizJobTimeout',
   // retry + metrics + cancel

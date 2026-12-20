@@ -275,6 +275,8 @@ class MemoryQueueService {
     this._requeue(receiptHandle);
   }
 
+  async failJob() {}
+
   async getQueueMetrics() {
     return this._metrics('main');
   }

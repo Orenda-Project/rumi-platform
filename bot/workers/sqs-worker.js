@@ -263,6 +263,7 @@ class SQSCoachingWorker {
         .catch(async (error) => {
           // Job failed
           await this.handleJobFailure(job, error);
+          await SQSQueueService.failJob(receiptHandle, error);
           this.stats.jobsFailed++;
 
           logToFile('❌ Job failed', {

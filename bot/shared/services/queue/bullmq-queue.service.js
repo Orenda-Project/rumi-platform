@@ -41,6 +41,9 @@ const QUEUE_NAMES = {
 // visibility). extendJobTimeout renews it for anything longer.
 const DEFAULT_LOCK_MS = 30 * 60 * 1000;
 
+const RETRIED_JOB_TYPES = { lesson_plan_generation: 3 };
+const RETRY_BACKOFF = { type: 'exponential', delay: 30 * 1000 };
+
 class BullMQQueueService {
   constructor() {
     this.redisUrl = process.env.REDIS_URL;
@@ -142,7 +145,7 @@ class BullMQQueueService {
     }
   }
 
-  async _add(queueKey, envelope, { jobId, delaySeconds } = {}) {
+  async _add(queueKey, envelope, { jobId, delaySeconds, attempts } = {}) {
     if (!this.redisUrl) throw new Error('BullMQ queue not configured (REDIS_URL unset)');
     const opts = {
       removeOnComplete: true,
@@ -150,6 +153,10 @@ class BullMQQueueService {
     };
     if (jobId) opts.jobId = jobId;
     if (delaySeconds && delaySeconds > 0) opts.delay = Math.min(900, delaySeconds) * 1000;
+    if (attempts > 1) {
+      opts.attempts = attempts;
+      opts.backoff = RETRY_BACKOFF;
+    }
     const job = await this._queue(queueKey).add(envelope.jobType || 'job', envelope, opts);
     return String(job.id);
   }
@@ -160,6 +167,18 @@ class BullMQQueueService {
     const job = await Job.fromId(this._queue(queueKey), jobId);
     if (!job) return; // already removed
     await job.moveToCompleted(null, token, false);
+  }
+
+  async _fail(receiptHandle, error) {
+    const { queueKey, jobId, token } = this._parseHandle(receiptHandle);
+    const { Job } = this._lib();
+    const job = await Job.fromId(this._queue(queueKey), jobId);
+    if (!job) return;
+    try {
+      await job.moveToFailed(error instanceof Error ? error : new Error(String(error)), token, false);
+    } catch (err) {
+      logToFile('⚠️ failJob failed (bullmq)', { queue: queueKey, jobId, error: err.message });
+    }
   }
 
   async _extend(receiptHandle, additionalSeconds) {
@@ -190,7 +209,10 @@ class BullMQQueueService {
     const envelope = { sessionId, jobType, payload, correlationId, queuedAt: new Date().toISOString(), version: '1.0' };
     // phase / nonce are part of the identity — see dedup-variant.js.
     const variant = dedupVariant(payload);
-    const id = await this._add('main', envelope, { jobId: `${sessionId}-${jobType}${variant ? `-${variant}` : ''}` });
+    const id = await this._add('main', envelope, {
+      jobId: `${sessionId}-${jobType}${variant ? `-${variant}` : ''}`,
+      attempts: RETRIED_JOB_TYPES[jobType],
+    });
     logToFile('📤 Coaching job queued (bullmq)', { sessionId, jobType, jobId: id });
     return id;
   }
@@ -225,6 +247,8 @@ class BullMQQueueService {
   async completeJob(rh) { return this._ack(rh); }
   async completeVideoJob(rh) { return this._ack(rh); }
   async completeQuizJob(rh) { return this._ack(rh); }
+
+  async failJob(rh, error) { return this._fail(rh, error); }
 
   async extendJobTimeout(rh, secs) { return this._extend(rh, secs); }
   async extendVideoJobTimeout(rh, secs) { return this._extend(rh, secs); }
