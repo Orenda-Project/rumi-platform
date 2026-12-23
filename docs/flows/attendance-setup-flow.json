@@ -106,6 +106,10 @@
           "type": "number",
           "__example__": 2
         },
+        "class_info": {
+          "type": "string",
+          "__example__": "Class: 5 - A | Students: 2"
+        },
         "student_number": {
           "type": "number",
           "__example__": 3
@@ -143,7 +147,7 @@
               },
               {
                 "type": "TextBody",
-                "text": "Class: ${data.class_display} | Students: ${data.student_count}"
+                "text": "${data.class_info}"
               },
               {
                 "type": "TextInput",
@@ -201,13 +205,9 @@
       "title": "Setup Complete",
       "terminal": true,
       "data": {
-        "class_display": {
+        "success_message": {
           "type": "string",
-          "__example__": "5 - A"
-        },
-        "student_count": {
-          "type": "number",
-          "__example__": 25
+          "__example__": "Your class 5 - A has been created with 25 students."
         }
       },
       "layout": {
@@ -219,7 +219,7 @@
           },
           {
             "type": "TextBody",
-            "text": "Your class ${data.class_display} has been created with ${data.student_count} students."
+            "text": "${data.success_message}"
           },
           {
             "type": "TextBody",

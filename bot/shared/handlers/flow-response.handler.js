@@ -390,14 +390,14 @@ async function handleAttendanceSetupFlow(message, phoneNumber, userId) {
       return false;
     }
 
-    // Send success message
+    // "Saved", not "Created": finishing the edit-class Flow lands here too.
     const classDisplay = result.section
       ? `${result.className} - ${result.section}`
       : result.className;
 
     await WhatsAppService.sendMessage(
       phoneNumber,
-      `✅ *Class Created!*\n\n` +
+      `✅ *Class Saved!*\n\n` +
       `Class: ${classDisplay}\n` +
       `Students: ${result.studentCount}\n\n` +
       `You can now take attendance by saying "attendance" or "حاضری".`

@@ -14,6 +14,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 | `link-school-script.test.js` | Pins bot/scripts/attendance/link-school.js arg parsing and resolving people by id, number or channel identity |
 | `marking-leave-and-staff.test.js` | Pins "absent plus leave" marking on text flow, Meta Flow and Slack/Discord modals, with staff marking |
 | `meta-flow-marking.test.js` | Pins the Meta tap-to-mark Flow JSON leave group, completion payload and data-endpoint INIT roster |
+| `meta-flow-setup.test.js` | (unmapped) |
 | `monthly-register.test.js` | Pins the cumulative monthly register matrix: P/A/Leave cells, totals, weekends, class vs staff rate rules |
 | `register-delivery-temp-race.test.js` | Pins that two same-named register deliveries at once each send their own school's bytes, no temp-file clash |
 | `register-timezones.test.js` | Re-runs the register suites in child processes under zones either side of UTC to prove no server-TZ dependence |

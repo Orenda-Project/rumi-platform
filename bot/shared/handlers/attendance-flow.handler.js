@@ -192,6 +192,38 @@ class AttendanceFlowHandler {
   }
 
   /**
+   * Confirm a class the Flow's endpoint has already saved.
+   *
+   * The endpoint-backed Flows (class setup and edit class) write the class and its
+   * students while the form is open, so completing them sends back only the list id.
+   * What gets reported is read from the database, not from the message.
+   *
+   * @param {string} listId - Student list ID
+   * @param {string} userId - User's database ID, who must own the class
+   * @returns {Promise<{success: boolean, listId?: string, error?: string}>}
+   */
+  static async confirmSavedClass(listId, userId) {
+    const { data: list } = await StudentListService.getStudentListById(listId);
+    if (!list || !userId || list.user_id !== userId) {
+      logToFile('❌ Completed class setup names a class this user does not have', { userId, listId });
+      return { success: false, error: 'Class not found' };
+    }
+
+    const { data: students, error } = await StudentListService.getStudentsByList(listId);
+    if (error) {
+      return { success: false, error: 'Could not load your students' };
+    }
+
+    return {
+      success: true,
+      listId: list.id,
+      className: list.class_name,
+      section: list.section,
+      studentCount: students.length
+    };
+  }
+
+  /**
    * Handle setup flow submission
    *
    * @param {Object} message - WhatsApp message object
@@ -203,6 +235,10 @@ class AttendanceFlowHandler {
     try {
       // Parse response
       const responseJson = JSON.parse(message.interactive?.nfm_reply?.response_json || '{}');
+      if (responseJson.list_id) {
+        return await this.confirmSavedClass(responseJson.list_id, userId);
+      }
+
       const data = this.parseSetupFlowResponse(responseJson);
 
       if (!data) {

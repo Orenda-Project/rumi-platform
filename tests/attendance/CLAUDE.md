@@ -1,7 +1,7 @@
 # attendance — Tests for class and staff attendance marking, leave and monthly registers
 Full index: `CLAUDE.index.md`
 
-<!-- kg:meta repo=rumi-platform dir=tests/attendance kg=16068a63d6e6 gen=1b2ecbb55b74 overflow=7 rendered=2026-10-29 kg.py=1.1.0 -->
+<!-- kg:meta repo=rumi-platform dir=tests/attendance kg=f7cbc05068fe gen=8b8c8ee53e1e overflow=7 rendered=2026-12-23 kg.py=1.1.0 -->
 
 ## Entry points
 - `_helpers/attendance-db.js` — in-memory Supabase fake every attendance suite builds on
@@ -15,6 +15,7 @@ Full index: `CLAUDE.index.md`
 | `_helpers/` | → (no door; 1 files: 0 test + 1 support) |
 | `marking-leave-and-staff.test.js` | Pins "absent plus leave" marking on text flow, Meta Flow and Slack/Discord modals, with staff marking |
 | `review-hardening.test.js` | Pins review fixes: a failed correction keeps the day on file, slash class names, owner-only replace, staff guards |
+| `meta-flow-setup.test.js` | (unmapped) |
 | `register-delivery-temp-race.test.js` | Pins that two same-named register deliveries at once each send their own school's bytes, no temp-file clash |
 | `class-register-delivery.test.js` | Pins re-marking replacing a day, Leave status, and whole-month register regeneration and delivery |
 | `role-routing.test.js` | Pins who "attendance" means by role: teacher to their class, head teacher to staff, dated days reopenable |
