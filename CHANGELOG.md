@@ -15,7 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 > the new model name; the migration drops it, and only that one. `MISTRAL_API_KEY`, `CHANDRA_API_KEY`,
 > `CHANDRA_API_URL`, `SURYA_API_URL` and `DATALAB_API_KEY` are no longer read and can be removed from `.env`. New
 > optional settings: `EXAM_CHECKER_MODEL` (default `google/gemini-3.5-flash`) and `EXAM_CHECKER_HARD_MODEL` (default
-> `google/gemini-2.5-pro`). The exam checker is now on wherever the core LLM key is set; `EXAM_CHECKER_ENABLED=false`
+> `google/gemini-3.1-pro-preview`). The exam checker is now on wherever the core LLM key is set; `EXAM_CHECKER_ENABLED=false`
 > or `RUMI_FEATURE_EXAM_OCR=off` still turns it off.
 
 ### Changed
@@ -48,6 +48,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Lesson quizzes and the exam checker's hard-page re-read run on models OpenRouter still offers.** Both defaults
+  had been withdrawn, so a quiz from a lesson recording failed and a hard-to-read exam page could not be re-read. The
+  lesson quiz author (`TRANSCRIPT_QUIZ_MODEL`) now defaults to `google/gemini-3.1-flash-lite`, as the hosted Rumi
+  runs; the hard-page re-read (`EXAM_CHECKER_HARD_MODEL`) to `google/gemini-3.1-pro-preview`.
+- **`/testpaper` makes papers again, and survives a model outage.** Its default model, `google/gemini-2.5-pro`, is no
+  longer offered on OpenRouter, so every paper failed with "could not be made just now". The default is now
+  `google/gemini-3.1-pro-preview`; a failed call is retried once (not after a timeout), then falls over to a backup
+  model on another vendor, `openai/gpt-5.4` (new optional setting `TESTPAPER_MODEL_FALLBACK`).
 - **`node infrastructure/scripts/migrate.js` runs as SETUP.md says.** From the repo root it stopped at "Cannot find
   module '@supabase/supabase-js'" (installed only under `bot/`) and never read `.env`. It now loads bot/'s copy of the
   library and reads the repo `.env` with the same reader as `bootstrap-db.js` (a variable set in the shell still wins).

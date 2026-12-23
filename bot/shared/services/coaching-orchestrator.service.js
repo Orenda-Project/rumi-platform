@@ -28,6 +28,7 @@ const ReflectiveConversationService = require('./coaching/reflective-conversatio
 const ReportGeneratorService = require('./coaching/report-generator.service');
 const CoachingJobQueueService = require('./coaching/coaching-job-queue.service');
 const CoachingHelpersService = require('./coaching/coaching-helpers.service');
+const { askedForCoaching } = require('./coaching/coaching-intent');
 
 class CoachingOrchestrator {
   /**
@@ -35,7 +36,14 @@ class CoachingOrchestrator {
    * ✅ Delegated to CoachingSessionService
    */
   static async initiateCoachingSession(userId, sessionId, audioId, from, audioDuration) {
-    return await CoachingSessionService.initiateSession(userId, sessionId, audioId, from, audioDuration);
+    // A teacher who just tapped Coaching and was asked for their recording is
+    // not asked "is this classroom audio?" again: the recording goes straight on.
+    const declared = await askedForCoaching(sessionId, userId);
+    const session = await CoachingSessionService.initiateSession(
+      userId, sessionId, audioId, from, audioDuration, { askToConfirm: !declared },
+    );
+    if (declared && session) await this.handleConfirmation(session.id, from, true);
+    return session;
   }
 
   /**

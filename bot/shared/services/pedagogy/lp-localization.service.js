@@ -43,6 +43,8 @@ function characterCastFor(language) {
       return { region: 'Indian (Tamil Nadu)', boy: 'Karthik', girl: 'Divya', girlDress: 'school uniform' };
     case 'kn':
       return { region: 'Indian (Karnataka)', boy: 'Vikram', girl: 'Ananya', girlDress: 'school uniform' };
+    case 'pt-BR':
+      return { region: 'Brazilian', boy: 'João', girl: 'Ana', girlDress: 'Brazilian public-school uniform (T-shirt with the school logo)' };
     default:
       // en (script-ambiguous) — a neutral, region-free classroom cast.
       return { region: 'local primary-school', boy: 'Sam', girl: 'Mia', girlDress: 'school uniform' };
@@ -59,6 +61,7 @@ function classroomContextFor(language) {
   if (language === 'ar') return 'MENA region';
   if (language === 'ur' || language === 'sd' || language === 'pa') return 'Pakistani';
   if (INDIA_LANGUAGES.includes(language)) return 'Indian';
+  if (language === 'pt-BR') return 'Brazilian';
   return 'local'; // en — script-ambiguous, region-neutral
 }
 
@@ -68,6 +71,7 @@ function currencyFor(language) {
   if (language === 'ar') return 'local currency (e.g. dirham/riyal as appropriate)';
   if (language === 'ur' || language === 'sd' || language === 'pa') return 'Pakistani Rupee (PKR)';
   if (INDIA_LANGUAGES.includes(language)) return 'Indian Rupee (₹)';
+  if (language === 'pt-BR') return 'Brazilian Real (R$)';
   return 'the local currency'; // en — region-neutral
 }
 
@@ -82,6 +86,8 @@ function calloutPrefixesFor(language) {
       return { teacherSays: 'Mwalimu anasema:', modelAnswer: 'JIBU MFANO:', watchOut: 'Angalia:' };
     case 'ar':
       return { teacherSays: 'يقول المعلّم:', modelAnswer: 'إجابة نموذجية:', watchOut: 'انتبه:' };
+    case 'pt-BR':
+      return { teacherSays: 'O(a) professor(a) diz:', modelAnswer: 'RESPOSTA MODELO:', watchOut: 'Atenção:' };
     default:
       // en, ur, sd, pa
       return { teacherSays: 'Teacher says:', modelAnswer: 'MODEL ANSWER:', watchOut: 'Watch out:' };

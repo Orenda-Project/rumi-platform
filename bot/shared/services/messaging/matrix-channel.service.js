@@ -41,6 +41,7 @@
  */
 
 const fs = require('fs');
+const { autoDetectRows } = require('../../config/language-policy');
 const path = require('path');
 const { logToFile } = require('../../utils/logger');
 const { noteUploadedBytes } = require('../../utils/upload-digest');
@@ -50,6 +51,7 @@ const { prefixFor } = require('./channel-registry');
 const matrixIdentity = require('./matrix-identity');
 const pendingOptions = require('./pending-options');
 const { channelCommandCopy } = require('./command-words');
+const { audioKind } = require('./audio-kind');
 
 const META_SOURCE_PATH = path.join(__dirname, 'meta-channel.service.js');
 const MATRIX_PREFIX = prefixFor('matrix'); // 'matrix' -- kept indirect so a rename to CHANNEL_PREFIXES stays a one-line fix
@@ -849,7 +851,8 @@ async function sendDocument(to, filePath, filename, caption) {
 
 async function sendAudio(to, audioBuffer) {
   try {
-    await uploadAndSend(to, audioBuffer, 'audio/mpeg', 'audio.mp3', 'm.audio', undefined, { voice: true });
+    const kind = audioKind(audioBuffer);
+    await uploadAndSend(to, audioBuffer, kind.isOgg ? 'audio/ogg' : 'audio/mpeg', `audio.${kind.ext}`, 'm.audio', undefined, { voice: true });
     return true;
   } catch (error) {
     logToFile('❌ Matrix: error sending audio', { ...matrixErrorDetail(error) });
@@ -1080,13 +1083,13 @@ async function sendInteractiveMessage(to, listData) {
   }
 }
 
-const DEFAULT_PICKER_CODES = ['en', 'ur', 'pa-PK', 'sd-PK', 'ps-PK', 'bal-PK', 'ta-LK', 'ar', 'es'];
+const { pickerDefaultCodes } = require('../../config/supported-languages');
 
 async function sendLanguageSelectionList(to, currentLanguage = 'en', region = null) {
   // eslint-disable-next-line global-require -- lazy, matching this file's other lazy convention
   const { LANGUAGES, SUPPORTED_LANGUAGES } = require('../../config/supported-languages');
 
-  let codes = DEFAULT_PICKER_CODES;
+  let codes = pickerDefaultCodes();
   try {
     // eslint-disable-next-line global-require -- lazy: avoids a DB-backed service on module load
     const RegionFeaturesService = require('../region-features.service');
@@ -1100,7 +1103,7 @@ async function sendLanguageSelectionList(to, currentLanguage = 'en', region = nu
   }
 
   const rows = [
-    { id: 'lang_auto', title: 'Auto-detect' },
+    ...autoDetectRows({ id: 'lang_auto', title: 'Auto-detect' }),
     ...codes.map((code) => ({ id: `lang_${code}`, title: LANGUAGES[code]?.native || code })),
   ];
 

@@ -67,6 +67,7 @@ beforeEach(() => {
   jest.resetModules();
   process.env.OPENROUTER_API_KEY = 'test-key';
   delete process.env.TESTPAPER_MODEL;
+  delete process.env.TESTPAPER_MODEL_FALLBACK;
   delete process.env.LLM_PROVIDER;
   jest.doMock('../../bot/shared/utils/logger', () => ({ logToFile: jest.fn() }));
   mockCreate = jest.fn();
@@ -150,14 +151,14 @@ describe('generateExam', () => {
     const out = await Gen.generateExam(BASE_ARGS);
 
     const call = mockCreate.mock.calls[0][0];
-    expect(call.model).toBe('google/gemini-2.5-pro');
+    expect(call.model).toBe('google/gemini-3.1-pro-preview');
     expect(call.response_format).toEqual({ type: 'json_object' });
     expect(call.messages[0].role).toBe('system');
     expect(out.questionCount).toBe(3);
     expect(out.title).toBe('Numbers up to 999 — Chapter Test');
     // An MCQ answer given as a bare letter is rewritten to the option itself.
     expect(out.examJson.unseen.objective.MCQs[0].answer).toBe('b) 4');
-    expect(out.tokenData).toMatchObject({ inputTokens: 900, outputTokens: 400, model: 'google/gemini-2.5-pro' });
+    expect(out.tokenData).toMatchObject({ inputTokens: 900, outputTokens: 400, model: 'google/gemini-3.1-pro-preview' });
   });
 
   it('when no subject was given, returns the subject the model read from the source', async () => {
@@ -186,9 +187,40 @@ describe('generateExam', () => {
       .rejects.toMatchObject({ code: 'INSUFFICIENT_SOURCE', reason: 'The text is only a list of activity titles.' });
   });
 
-  it('an outage is MODEL_UNAVAILABLE, not bad output', async () => {
+  it('an outage is MODEL_UNAVAILABLE, not bad output — after the retry and the backup model both fail', async () => {
     mockCreate.mockRejectedValue(new Error('503 upstream'));
     await expect(Gen.generateExam(BASE_ARGS)).rejects.toMatchObject({ code: 'MODEL_UNAVAILABLE' });
+    expect(mockCreate.mock.calls.map((c) => c[0].model)).toEqual([
+      'google/gemini-3.1-pro-preview', 'google/gemini-3.1-pro-preview', 'openai/gpt-5.4',
+    ]);
+  });
+
+  it('fails over to the backup model, which is sent no temperature, and records it as the model used', async () => {
+    mockCreate
+      .mockRejectedValueOnce(new Error('404 No endpoints found'))
+      .mockRejectedValueOnce(new Error('404 No endpoints found'))
+      .mockResolvedValueOnce(reply(JSON.stringify(PAPER)));
+    const out = await Gen.generateExam(BASE_ARGS);
+    const fallbackCall = mockCreate.mock.calls[2][0];
+    expect(fallbackCall.model).toBe('openai/gpt-5.4');
+    expect(fallbackCall).not.toHaveProperty('temperature');
+    expect(mockCreate.mock.calls[0][0].temperature).toBe(0.7);
+    expect(out.tokenData.model).toBe('openai/gpt-5.4');
+  });
+
+  it('a timeout skips the same-model retry and goes straight to the backup model', async () => {
+    const timeout = Object.assign(new Error('Request timed out.'), { name: 'APIConnectionTimeoutError' });
+    mockCreate.mockRejectedValueOnce(timeout).mockResolvedValueOnce(reply(JSON.stringify(PAPER)));
+    await Gen.generateExam(BASE_ARGS);
+    expect(mockCreate.mock.calls.map((c) => c[0].model)).toEqual(['google/gemini-3.1-pro-preview', 'openai/gpt-5.4']);
+  });
+
+  it('TESTPAPER_MODEL_FALLBACK moves the backup model', async () => {
+    process.env.TESTPAPER_MODEL_FALLBACK = 'anthropic/claude-sonnet-5';
+    mockCreate.mockRejectedValueOnce(new Error('503')).mockRejectedValueOnce(new Error('503'))
+      .mockResolvedValueOnce(reply(JSON.stringify(PAPER)));
+    await Gen.generateExam(BASE_ARGS);
+    expect(mockCreate.mock.calls[2][0]).toMatchObject({ model: 'anthropic/claude-sonnet-5', temperature: 0.7 });
   });
 
   it('an empty reply cut off at the length limit is TRUNCATED', async () => {

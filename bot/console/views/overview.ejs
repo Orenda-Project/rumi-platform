@@ -51,7 +51,7 @@
 <div class="panel">
   <div class="panel-body flush">
     <div id="probes" data-probes='<%= JSON.stringify([
-        { id: "supabase",   label: "Database",  what: "Where teachers, lessons and assessments are stored", keys: ["SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY"] },
+        { id: "database",   label: "Database",  what: "Where teachers, lessons and assessments are stored", keys: databaseKeys },
         { id: "tables",     label: "Tables",    what: "Whether the schema has been applied to that database", keys: [] },
         { id: "openrouter", label: "AI",        what: "Every word Rumi writes", keys: ["OPENROUTER_API_KEY"] },
         { id: "redis",      label: "Redis",     what: "Conversation state and the job queue", keys: ["REDIS_URL"] }
@@ -65,11 +65,13 @@
   <div class="panel-body flush">
     <% features.rows.forEach(function (f) { %>
       <div class="row compact">
-        <span class="dot <%= f.state === 'on' ? 'ok' : (f.state === 'paused' ? 'warn' : 'off') %>"></span>
+        <span class="dot <%= f.state === 'on' ? 'ok' : (f.state === 'paused' || f.state === 'pending-restart' ? 'warn' : 'off') %>"></span>
         <span class="t-strong"><%= f.title %></span>
         <span class="right">
           <% if (f.state === 'on') { %>
             <span class="pill ok">on</span>
+          <% } else if (f.state === 'pending-restart') { %>
+            <span class="pill warn">on after restart</span>
           <% } else if (f.state === 'paused') { %>
             <span class="pill warn">switched off by you</span>
           <% } else { %>

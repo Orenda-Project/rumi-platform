@@ -660,19 +660,14 @@ async function handleRegistrationFlow(message, phoneNumber, userId) {
     // a broken placeholder. See bot/shared/config/branding.js.
     const portalBase = require('../config/branding').portalUrl();
     const portalUrl = portalBase ? `${portalBase}/portal/setup/${portalToken}` : null;
-    const userLang = country === 'PK' ? 'ur' : 'en';
-
-    const confirmMessagesWithPortal = {
-      en: `Thank you for registering, ${firstName}! You're all set to use Rumi.\n\n🔗 *Set up your Rumi Portal:*\n${portalUrl}\n\nThis link expires in 7 days. What would you like to work on?`,
-      ur: `رجسٹریشن کا شکریہ، ${firstName}! آپ اب Rumi استعمال کر سکتے ہیں۔\n\n🔗 *اپنا Rumi پورٹل سیٹ اپ کریں:*\n${portalUrl}\n\nیہ لنک 7 دنوں میں ختم ہو جائے گی۔ آپ کس پر کام کرنا چاہیں گے؟`
-    };
-    const confirmMessagesNoPortal = {
-      en: `Thank you for registering, ${firstName}! You're all set. What would you like to work on?`,
-      ur: `رجسٹریشن کا شکریہ، ${firstName}! آپ اب تیار ہیں۔ آپ کس پر کام کرنا چاہیں گے؟`
-    };
-    const confirmMessages = portalUrl ? confirmMessagesWithPortal : confirmMessagesNoPortal;
-
-    await WhatsAppService.sendMessage(phoneNumber, confirmMessages[userLang] || confirmMessages.en);
+    // A celebration and the home screen (onboarding.service.js), in English at
+    // the source; the outbound language guard delivers them in the language
+    // the teacher chose, whatever their country.
+    if (portalUrl) {
+      await WhatsAppService.sendMessage(phoneNumber,
+        `🔗 *Your ${require('../config/branding').botName} Portal*\nSee all your lesson plans and reports online:\n${portalUrl}\n\nThis link expires in 7 days.`);
+    }
+    await require('../services/onboarding.service').sendHome(phoneNumber, { name: firstName, celebrate: true });
 
     logToFile('✅ Registration completed via flow', {
       userId,
@@ -701,8 +696,51 @@ async function handleRegistrationFlow(message, phoneNumber, userId) {
   }
 }
 
+/**
+ * Lesson plan form submitted: build the request from the answers and start the
+ * plan the way a typed topic does (MenuService's awaiting-topic state is
+ * cleared so a later message is not read as a second topic).
+ *
+ * @returns {Promise<boolean>} whether the submission was handled
+ */
+async function handleLessonPlanFormFlow(message, phoneNumber, userId) {
+  let answers = {};
+  try {
+    answers = JSON.parse(message.interactive?.nfm_reply?.response_json || '{}');
+  } catch (error) {
+    logToFile('⚠️ Lesson plan form: unreadable response', { userId, error: error.message });
+  }
+
+  const topic = String(answers.topic || '').trim();
+  if (!userId || !topic) {
+    logToFile('⚠️ Lesson plan form: no topic in the submission', { userId });
+    await WhatsAppService.sendMessage(phoneNumber, 'I did not get a topic. Please tell me the subject, topic and grade.');
+    return true;
+  }
+
+  const { data: user, error } = await supabase.from('users').select('*').eq('id', userId).maybeSingle();
+  if (error || !user) {
+    logToFile('❌ Lesson plan form: teacher not found', { userId, error: error?.message });
+    return false;
+  }
+
+  const MenuService = require('../services/menu.service');
+  const waiting = await MenuService.checkAwaitingLessonPlanTopic(userId).catch(() => null);
+  await MenuService.clearAwaitingLessonPlanTopic(userId).catch(() => {});
+
+  const LessonPlanForm = require('../services/lesson-plan-form.service');
+  const request = LessonPlanForm.requestText(answers, user.country);
+  const language = waiting?.language || user.preferred_language || 'en';
+  logToFile('📝 Lesson plan form submitted', { userId, subject: answers.subject, grade: answers.grade });
+
+  const { startLessonPlanFromForm } = require('./text-message.handler');
+  await startLessonPlanFromForm(phoneNumber, request, user, waiting?.sessionId || null, language);
+  return true;
+}
+
 module.exports = {
   handleFlowResponse,
+  handleLessonPlanFormFlow,
   handleReadingAssessmentFlow,
   handleAttendanceSetupFlow,
   handleAttendanceMarkingFlow,

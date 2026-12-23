@@ -39,7 +39,7 @@ test('under LLM_PROVIDER=openai a quiz pass sends the registry OpenAI default', 
 test('a typo in TRANSCRIPT_QUIZ_MODEL falls back to the registry default', async () => {
   Object.assign(process.env, { OPENROUTER_API_KEY: 'k-test', TRANSCRIPT_QUIZ_MODEL: 'bad model;rm' });
   await load().completeJson({ prompt: 'p' });
-  expect(mockCreate.mock.calls[0][0].model).toBe('google/gemini-2.5-flash');
+  expect(mockCreate.mock.calls[0][0].model).toBe('google/gemini-3.1-flash-lite');
 });
 
 test('a valid TRANSCRIPT_QUIZ_MODEL still wins, and an explicit per-call model wins over it', async () => {

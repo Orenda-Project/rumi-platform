@@ -352,9 +352,37 @@ async function getLanguageStats() {
 
 // Phone-based function removed - use setUserLanguage(user.id, languageCode) instead
 
+/**
+ * Whether the teacher chose their language explicitly (users.language_locked).
+ * A failed lookup reads as locked: skipping an automatic language change is
+ * harmless, overwriting a teacher's choice is not.
+ *
+ * @param {string} userId - User ID from users table
+ * @returns {Promise<boolean>}
+ */
+async function isLanguageLocked(userId) {
+  if (!userId) return false;
+  try {
+    const { data, error } = await supabase
+      .from('users')
+      .select('language_locked')
+      .eq('id', userId)
+      .single();
+    if (error) {
+      logToFile('⚠️ isLanguageLocked: lookup failed, treating as locked', { userId, error: error.message });
+      return true;
+    }
+    return data?.language_locked === true;
+  } catch (error) {
+    logToFile('⚠️ isLanguageLocked: lookup threw, treating as locked', { userId, error: error.message });
+    return true;
+  }
+}
+
 module.exports = {
   getUserLanguage,
   setUserLanguage,
+  isLanguageLocked,
   setLanguageLock,
   clearUserLanguageCache,
   prefetchLanguages,

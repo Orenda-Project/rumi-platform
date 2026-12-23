@@ -7,12 +7,15 @@
  * person chose to open with Rumi, and until now they could not register at all
  * without first making a lesson plan: /register answered "try a feature
  * first". So on Matrix (only):
- *   - register / /register asks for the name straight away;
+ *   - register / /register asks for the name straight away (once a language
+ *     is chosen; until then /register asks for the language first, see
+ *     register-language-first.test.js);
  *   - a first conversation ends with an optional offer to register;
  *   - while that offer is open, a reply that is not a name is answered as a
  *     normal message (it used to be stored as the name: "How do I..." made a
  *     teacher called "How"), and "no thanks" closes the offer.
- * WhatsApp and Slack keep their behaviour exactly.
+ * WhatsApp and Slack keep their behaviour, except that /register now starts
+ * registration on every channel instead of answering "try a feature first".
  *
  * Only the boundaries are mocked: the database, Redis, the outbound send and
  * the LLM. The handler and the registration service run for real.
@@ -64,12 +67,14 @@ const mockWa = {
   sendInteractiveButtons: jest.fn().mockResolvedValue(true),
   sendInteractiveMessage: jest.fn().mockResolvedValue(true),
   sendFlow: jest.fn().mockResolvedValue(false),
+  sendLanguageSelectionList: jest.fn().mockResolvedValue(true),
 };
 jest.mock('../../bot/shared/services/whatsapp.service', () => ({
   sendMessage: (...a) => mockWa.sendMessage(...a),
   sendInteractiveButtons: (...a) => mockWa.sendInteractiveButtons(...a),
   sendInteractiveMessage: (...a) => mockWa.sendInteractiveMessage(...a),
   sendFlow: (...a) => mockWa.sendFlow(...a),
+  sendLanguageSelectionList: (...a) => mockWa.sendLanguageSelectionList(...a),
   sendAudio: jest.fn(),
   sendTypingIndicator: jest.fn(),
   markAsRead: jest.fn(),
@@ -140,7 +145,7 @@ beforeEach(async () => {
 /** One message from `from`, as the given user row; returns the texts sent back. */
 async function say(from, body, rowPatch = {}) {
   Object.assign(mockDb.row, rowPatch);
-  const user = { id: 'u-1', preferred_language: 'en', first_name: mockDb.row.first_name };
+  const user = { id: 'u-1', preferred_language: 'en', first_name: mockDb.row.first_name, language_locked: mockDb.row.language_locked };
   await handler.handleTextMessage({ id: 'm-test' }, from, body, user);
   await new Promise((r) => setImmediate(r));
   return mockWa.sendMessage.mock.calls.map(([, text]) => text);
@@ -190,7 +195,7 @@ describeWithBotDeps('Matrix: offered on first contact', () => {
 
 describeWithBotDeps('Matrix: register any time', () => {
   test.each(['register', '/register'])('"%s" with no features used asks for the name', async (body) => {
-    const sent = await say(MATRIX, body);
+    const sent = await say(MATRIX, body, { language_locked: true });
     expect(sent).toHaveLength(1);
     expect(sent[0]).not.toMatch(NOT_FOUND);
     expect(sent[0]).toMatch(/Let's get you registered\. What should I call you\?/);
@@ -244,11 +249,11 @@ describeWithBotDeps('Matrix: an open offer never blocks use', () => {
     mockWa.sendMessage.mockClear();
     expect(await say(MATRIX, 'Give me a warm-up for grade 3 English')).toEqual([GENERAL_REPLY]);
     mockWa.sendMessage.mockClear();
-    expect(await say(MATRIX, 'register')).toEqual([expect.stringMatching(/What should I call you\?/)]);
+    expect(await say(MATRIX, 'register', { language_locked: true })).toEqual([expect.stringMatching(/What should I call you\?/)]);
   });
 
   test('"register" while pending asks again rather than becoming the name', async () => {
-    const sent = await say(MATRIX, 'register', { registration_pending_name: true });
+    const sent = await say(MATRIX, 'register', { registration_pending_name: true, language_locked: true });
     expect(nameWrites()).toEqual([]);
     expect(sent).toEqual([expect.stringMatching(/What should I call you\?/)]);
   });
@@ -345,16 +350,26 @@ describeWithBotDeps('Matrix: a bare word is a name only once confirmed', () => {
   });
 });
 
-describeWithBotDeps('WhatsApp and Slack are unchanged', () => {
-  test('WhatsApp: a new person says "Hi" and gets the reply only', async () => {
+describeWithBotDeps('WhatsApp and Slack: chat unchanged, /register starts registration', () => {
+  test('WhatsApp: a new person says "Hi" and onboarding starts: a welcome, then the language list', async () => {
     const sent = await say(WHATSAPP, 'Hi');
-    expect(sent).toEqual([GENERAL_REPLY]);
-    expect(mockDb.updates).toEqual([]);
+    expect(sent).toEqual([expect.stringMatching(/Welcome to .+!/)]);
+    expect(mockWa.sendLanguageSelectionList).toHaveBeenCalledWith(WHATSAPP, 'en', expect.anything());
+    expect(mockAi.getResponseWithFormat).not.toHaveBeenCalled();
   });
 
-  test.each(['/register', 'register'])('WhatsApp: "%s" with no features is still the guide', async (body) => {
+  test.each(['/register', 'register'])('WhatsApp: "%s" with no language chosen asks for the language first', async (body) => {
     const sent = await say(WHATSAPP, body);
-    expect(sent).toEqual([expect.stringMatching(NOT_FOUND)]);
+    expect(sent).toEqual([]);
+    expect(mockWa.sendLanguageSelectionList).toHaveBeenCalledWith(WHATSAPP, 'en', expect.anything());
+    expect(nameWrites()).toEqual([]);
+  });
+
+  test('WhatsApp: "/register" with a language chosen opens registration, not the guide', async () => {
+    const sent = await say(WHATSAPP, '/register', { language_locked: true });
+    expect(mockWa.sendLanguageSelectionList).not.toHaveBeenCalled();
+    expect(sent.join(' ')).not.toMatch(NOT_FOUND);
+    expect(mockDb.updates).toContainEqual({ registration_pending_name: true });
   });
 
   test('WhatsApp: while pending, any reply is still read as the name', async () => {
@@ -379,7 +394,7 @@ describeWithBotDeps('WhatsApp and Slack are unchanged', () => {
   });
 
   test('Slack: /register still opens the registration form button', async () => {
-    const sent = await say(SLACK, '/register');
+    const sent = await say(SLACK, '/register', { language_locked: true });
     expect(sent).toEqual([]);
     expect(mockWa.sendInteractiveButtons).toHaveBeenCalledWith(SLACK, expect.objectContaining({
       buttons: [{ id: 'open_modal:registration', title: 'Get started' }],

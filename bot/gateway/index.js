@@ -18,7 +18,7 @@
 'use strict';
 
 const express = require('express');
-const { createWhatsAppRouter, verifyWhatsAppSignature } = require('./adapters/whatsapp');
+const { createWhatsAppRouter, verifyWhatsAppSignature, captureRawBody } = require('./adapters/whatsapp');
 const { createSlackRouter, verifySlackSignature, rawBodyMiddleware } = require('./adapters/slack');
 
 /**
@@ -163,4 +163,5 @@ module.exports = {
   verifyWhatsAppSignature,
   verifySlackSignature,
   rawBodyMiddleware,
+  captureRawBody,
 };

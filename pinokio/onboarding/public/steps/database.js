@@ -1,5 +1,8 @@
 /**
- * database -- paste one thing, then watch seventy tables appear.
+ * database -- make sure Rumi's tables exist.
+ *
+ * The built-in database (the default) needs nothing here: Start creates it.
+ * Supabase: paste one thing, then watch seventy tables appear.
  *
  * @module steps/database
  */
@@ -7,8 +10,12 @@
 import { get, post, stream } from '../api.js';
 import { el, clear, verdict, slot } from '../dom.js';
 
+/** The database Rumi runs itself (the same name jacks.js checks). */
+const BUILT_IN_DRIVER = 'bundled';
+
 /** What `inspectDatabase` can tell us, and what to show for each answer. */
 const VIEWS = {
+  stopped: builtInView,
   unreachable: unreachableView,
   'needs-helper': helperView,
   'needs-schema': schemaView,
@@ -43,16 +50,52 @@ export async function render(host, context) {
     const info = await get('/api/db/state');
     clear(host);
     host.append(VIEWS[info.state](info, host, context));
+    if (info.state === 'stopped' || info.state === 'ready') context.markDone('database');
   } catch (error) {
     clear(host);
     host.append(verdict('bad', error.message));
   }
 }
 
+/**
+ * The database step, above Optional abilities.
+ *
+ * The built-in database is the default and needs nothing, so nothing shows.
+ * Once Supabase or your own Postgres is chosen (its keys are pasted in its
+ * optional ability), today's database step -- helper paste, tables, ready --
+ * appears, because Launch waits for it.
+ *
+ * @param {HTMLElement} host
+ * @param {(event?: object) => void} onChange the step reaching ready
+ * @param {{capabilities: object, db: object|null}} options
+ */
+export async function renderMemory(host, onChange, { capabilities, db }) {
+  clear(host);
+  stop();
+  if (!capabilities.database || !db || db.driver === BUILT_IN_DRIVER) return;
+  const context = { capabilities, markDone: () => onChange({ db: true }) };
+  host.append(el('b', { text: 'Your database' }));
+  const step = el('div', { class: 'memory__step' });
+  host.append(step);
+  await render(step, context);
+}
+
+/**
+ * The built-in database, before its first Start. There is nothing to do: the
+ * database, its data folder and its tables are created when Rumi starts.
+ */
+function builtInView() {
+  return el('div', { class: 'notice notice--ok' }, [
+    el('b', { text: 'Rumi keeps its data on this computer.' }),
+    el('p', { text: 'It runs its own database, so there is no account to create. The database and its tables are made the first time you press Start — nothing to do here.' }),
+    el('p', { text: 'Everything teachers do is stored in the .rumi-db folder inside Rumi. Back it up like any other important folder.' }),
+  ]);
+}
+
 function unreachableView(info) {
   return el('div', { class: 'notice notice--bad' }, [
     el('b', { text: 'Cannot reach the database yet.' }),
-    el('p', { text: info.detail || 'Check the Supabase values on the previous step.' }),
+    el('p', { text: info.detail || 'Check the database values on the previous step.' }),
   ]);
 }
 

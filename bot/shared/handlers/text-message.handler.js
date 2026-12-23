@@ -31,6 +31,10 @@ const openai = getClient();
 // Import REAL language detection utilities for command detection
 const { detectLanguageOverride } = require('../utils/language-detector');
 const { getUserLanguage, setUserLanguage } = require('../utils/language-cache');
+const { isAutoDetectEnabled, mayAutoChangeLanguage } = require('../config/language-policy');
+const RegisterLanguageGate = require('../services/register-language-gate.service');
+const Onboarding = require('../services/onboarding.service');
+const DemoReset = require('../services/demo-reset.service');
 // Import language detection for content generation
 const { detectRequestedLanguage, parseSubjectAndGrade } = require('../utils/language-detection');
 const path = require('path');
@@ -458,8 +462,9 @@ async function handleTextMessage(message, from, messageBody, user = null) {
   const currentLanguage = user ? await getUserLanguage(user.id) : 'en';
   logToFile('Current user language preference', { language: currentLanguage, userId: user?.id });
 
-  // Check for explicit language switch command FIRST
-  const overrideLanguage = detectLanguageOverride(messageBody);
+  // Check for explicit language switch command FIRST ("speak in Urdu"). With
+  // auto-detection off, only /language changes the language.
+  const overrideLanguage = isAutoDetectEnabled() ? detectLanguageOverride(messageBody) : null;
   let responseLanguage = currentLanguage;
   let languageSwitched = false;
 
@@ -1206,16 +1211,16 @@ async function handleTextMessage(message, from, messageBody, user = null) {
   // If no explicit switch, detect language from content and use it for response
   const detectedLanguage = LanguageDetectorService.detectLanguage(messageBody);
 
-  // BUG FIX: Check if user has locked their language preference
-  // If language_locked = true, use their preferred_language instead of auto-detection
-  // This prevents auto-detection from overriding explicit user choice via /language command
-  if (user && user.language_locked === true) {
-    // Language is locked - use user's explicit preference
-    responseLanguage = user.preferred_language || currentLanguage;
+  // A locked language (chosen via /language), or a deployment with
+  // auto-detection switched off (RUMI_FEATURE_LANGUAGE_AUTODETECT=off), uses
+  // the teacher's chosen language instead of what the message looks like.
+  if (!mayAutoChangeLanguage(user)) {
+    responseLanguage = user?.preferred_language || currentLanguage;
 
     logToFile('Language preference is LOCKED - using user preference over auto-detection', {
+      autoDetectEnabled: isAutoDetectEnabled(),
       detectedLanguage: detectedLanguage,
-      userPreference: user.preferred_language,
+      userPreference: user?.preferred_language,
       using: responseLanguage
     });
   } else if (detectedLanguage && detectedLanguage !== currentLanguage) {
@@ -1490,6 +1495,14 @@ async function handleTextMessage(message, from, messageBody, user = null) {
     return; // Exit early
   }
 
+  // /reset: a listed demo tester starts over as a brand-new teacher
+  // (DEMO_RESET_NUMBERS); for everyone else it is an ordinary message.
+  if (messageBody.trim().toLowerCase() === '/reset' && DemoReset.isAllowed(from)) {
+    typingController.stop();
+    await DemoReset.reset(user, from);
+    return;
+  }
+
   // Check for /register command
   if (messageBody === '/register' || messageBody.toLowerCase() === '/register') {
     logToFile('📝 Register command detected');
@@ -1501,53 +1514,12 @@ async function handleTextMessage(message, from, messageBody, user = null) {
       return;
     }
 
-    // Slack/Discord have a real modal-workaround registration form (see
-    // feature-registration.service.js#sendNameQuestion) that works fine on
-    // its own, with no need to have used a feature first — that gate below
-    // exists only for WhatsApp's plain-text fallback, where asking for a name
-    // out of nowhere reads as spam. Without this branch, a brand-new
-    // Slack/Discord user typing /register with zero feature usage fell
-    // through to that WhatsApp-flavored "try a feature first" guide message
-    // instead of ever seeing the actual registration form.
-    if (user?.id && (driverForIdentifier(from) === 'slack' || driverForIdentifier(from) === 'discord')) {
-      await FeatureRegistrationService.sendNameQuestion(user.id, from, responseLanguage, 'text');
-      return;
-    }
-
-    // Matrix has no form, but the same reasoning holds: the person opened a
-    // room with Rumi and asked to register, so the name question is not a
-    // cold message there. Ask it now, worded as the answer to their request.
-    if (user?.id && driverForIdentifier(from) === 'matrix') {
-      await FeatureRegistrationService.sendNameQuestion(user.id, from, responseLanguage, 'text', { variant: 'requested' });
-      return;
-    }
-
-    // Check if user has features but missed registration (recovery path)
-    // This handles users who used features but never got asked for name
+    // The teacher asked to register, so start now on every channel: ask for
+    // their language first unless they already chose one, then open the form
+    // (the WhatsApp Flow, or the Slack/Discord/Matrix equivalent) in it.
     if (user?.id) {
-      const featureCount = await FeatureRegistrationService.countUserFeatures(user.id);
-      logToFile('📝 Checking feature count for recovery registration', {
-        userId: user.id,
-        featureCount,
-        phoneNumber: from
-      });
-
-      if (featureCount > 0) {
-        // User has features but never got registered - trigger recovery registration
-        logToFile('📝 Triggering recovery registration for user with features', {
-          userId: user.id,
-          featureCount,
-          phoneNumber: from
-        });
-
-        await FeatureRegistrationService.sendNameQuestion(
-          user.id,
-          from,
-          responseLanguage,
-          'text'
-        );
-        return;
-      }
+      await RegisterLanguageGate.startRegister(user, from, responseLanguage);
+      return;
     }
 
     // New registration happens after first feature completion
@@ -2069,6 +2041,15 @@ async function handleTextMessage(message, from, messageBody, user = null) {
   }
 
   // ============================================================
+  // FIRST CONTACT: a new teacher's opener ("Hi") starts onboarding:
+  // a welcome, the language list, then the registration form.
+  // ============================================================
+  if (await Onboarding.maybeStartFirstContact(user, from, messageBody, responseLanguage)) {
+    typingController.stop();
+    return;
+  }
+
+  // ============================================================
   // INTEGRATION POINT 3: KEYWORD DETECTION FOR FEATURE VIDEOS
   // Check if message contains feature keywords and offer intro video
   // This happens BEFORE intent detection to catch general questions
@@ -2263,7 +2244,7 @@ async function handleLessonPlanRequest(from, messageBody, user, sessionId, respo
     // Multi-language message maps
     const lessonPlanMessages = {
       en: {
-        preparing: "I'm preparing a detailed five-step lesson plan for you. Please wait a moment...",
+        preparing: "⏳ Creating your five-step lesson plan now. It takes about 2 minutes.",
         successWithPdf: (topic) => `✅ Your lesson plan is ready!\n\nTopic: ${topic}\n\nThis five-step lesson plan is ready for use in your classroom.`,
         successWithoutPdf: (topic, url) => `✅ Your lesson plan is ready!\n\n📊 Topic: ${topic}\n\n🔗 Link: ${url}\n\nNote: PDF is not available. Please view from the Gamma link.`,
         error: "Sorry, there was an error creating the lesson plan. Please try again."
@@ -2306,14 +2287,19 @@ async function handleLessonPlanRequest(from, messageBody, user, sessionId, respo
     }
 
     // Send acknowledgment in user's language
-    await WhatsAppService.sendMessage(from, messages.preparing);
+    // English (the base copy, also what a language without its own map gets)
+    // carries a classroom tip for the wait; the language guard translates it.
+    const preparingText = messages === lessonPlanMessages.en
+      ? `${messages.preparing}\n\n💡 While you wait: ${Onboarding.waitingTip()}`
+      : messages.preparing;
+    await WhatsAppService.sendMessage(from, preparingText);
 
     // Extract topic
     const topic = await OpenAIService.extractTopic(messageBody);
     logToFile('Topic extracted', { topic });
 
-    // Detect explicitly requested language (defaults to 'en')
-    const contentLanguage = detectRequestedLanguage(messageBody);
+    // Explicit request > Indian script > Indian saved language > English
+    const contentLanguage = detectRequestedLanguage(messageBody, { preferredLanguage: user?.preferred_language });
     logToFile('Content language detected', { contentLanguage, messageBody: messageBody.substring(0, 100) });
 
     // Queue lesson plan for async processing (survives server restarts)
@@ -2335,7 +2321,7 @@ async function handleLessonPlanRequest(from, messageBody, user, sessionId, respo
 
       // Store acknowledgment in conversations
       try {
-        await storeConversation(user.id, 'assistant', messages.preparing, 'text', sessionId);
+        await storeConversation(user.id, 'assistant', preparingText, 'text', sessionId);
       } catch (error) {
         logToFile('⚠️ Failed to store acknowledgment', { error: error.message });
       }
@@ -2443,8 +2429,8 @@ async function handlePresentationRequest(from, messageBody, user, sessionId, res
     const topic = await OpenAIService.extractTopic(messageBody);
     logToFile('Topic extracted', { topic });
 
-    // Detect explicitly requested language (defaults to 'en')
-    const contentLanguage = detectRequestedLanguage(messageBody);
+    // Explicit request > Indian script > Indian saved language > English
+    const contentLanguage = detectRequestedLanguage(messageBody, { preferredLanguage: user?.preferred_language });
     logToFile('Content language detected for presentation', { contentLanguage });
 
     // Queue presentation for async processing (survives server restarts)
@@ -2668,7 +2654,25 @@ function parseStyleFromButtonId(buttonId) {
   return 'infographic'; // Default for invalid IDs
 }
 
+/**
+ * Start a lesson plan from the lesson-plan form (flow-response.handler.js):
+ * the same path a typed topic takes after the menu's Lesson plan choice
+ * (curriculum intercept, then the queued Gamma plan).
+ *
+ * @param {string} from - The teacher's channel identifier
+ * @param {string} requestText - "Topic: X. Subject: Y. Grade: Z." built from the form
+ * @param {object} user - users row
+ * @param {string|null} sessionId
+ * @param {string} language - The teacher's language
+ */
+async function startLessonPlanFromForm(from, requestText, user, sessionId, language) {
+  const noTyping = { stop: () => {} };
+  if (await tryCurriculumLessonPlanServe(from, requestText, user, language)) return;
+  await handleLessonPlanRequest(from, requestText, user, sessionId, language, noTyping);
+}
+
 module.exports = {
+  startLessonPlanFromForm,
   handleTextMessage,
   parseStyleFromButtonId,
   evaluateHomeworkTrigger, // exported for trigger unit tests

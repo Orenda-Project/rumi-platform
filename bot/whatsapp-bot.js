@@ -30,7 +30,6 @@ const { routeTestPaperSelection, routeTestPaperDocument } = require('./shared/ha
 const { logToFile, LOGS_DIR } = require('./shared/utils/logger');
 const validators = require('./shared/utils/validators');
 const constants = require('./shared/utils/constants');
-const { setUserLanguage, setLanguageLock } = require('./shared/utils/language-cache');
 
 // Import Database helpers
 const { getOrCreateUser, getOrCreateUserByChannel, trackChatStart } = require('./shared/database/bot-helpers');
@@ -41,7 +40,7 @@ const flowEndpointRoutes = require('./shared/routes/flow-endpoint.routes');
 const PortalInternalEndpoint = require('./shared/routes/portal-internal-endpoint');
 
 // Import Ingress Gateway (Strangler Fig)
-const { createSlackRouter, createWhatsAppRouter } = require('./gateway');
+const { createSlackRouter, createWhatsAppRouter, captureRawBody } = require('./gateway');
 const { createQueueDispatch } = require('./gateway/webhook.routes');
 
 // Maps an additive-channel identifier ("slack:U…", "mtx:1555…") to the
@@ -61,7 +60,9 @@ const app = express();
 // Note: handleWebhookPost is a hoisted function declaration, safely referenced here at require-time.
 app.use('/api/slack', createSlackRouter({ dispatch: handleWebhookPost }));
 
-app.use(express.json());
+// Keep the raw bytes: the WhatsApp router (mounted below) checks Meta's
+// signature over exactly what Meta sent, and this parser runs before it.
+app.use(express.json({ verify: captureRawBody }));
 
 // Mount routes (Flow encryption endpoints)
 app.use('/api/flows', flowEndpointRoutes);
@@ -539,6 +540,16 @@ async function handleWebhookPost(req, res) {
       if (buttonId.startsWith('observe_')) {
         const { handleObserveInteractive } = require('./shared/handlers/observe-interactive.handler');
         if (await handleObserveInteractive(user, from, buttonId)) return;
+      }
+
+      // Home-screen buttons (home_lesson_plan / home_coaching / home_more), sent
+      // after registration and after a finished feature (onboarding.service.js).
+      if (buttonId.startsWith('home_')) {
+        const Onboarding = require('./shared/services/onboarding.service');
+        if (await Onboarding.handleHomeButton(user, from, buttonId)) {
+          ack();
+          return;
+        }
       }
 
       // Classroom-photo question (photo_yes_/photo_no_/photo_more_/photo_done_):
@@ -1162,6 +1173,32 @@ async function handleWebhookPost(req, res) {
         }
       }
 
+      // The lesson-plan form (menu > Lesson plan): subject, grade and topic.
+      // Routed on its own "lpform_<userId>" token, before the detector.
+      if (typeof vqToken === 'string' && vqToken.startsWith('lpform_')) {
+        try {
+          const FlowResponseHandler = require('./shared/handlers/flow-response.handler');
+          if (await FlowResponseHandler.handleLessonPlanFormFlow(message, from, user?.id)) return;
+        } catch (lpFormErr) {
+          logToFile('❌ lesson plan form reply failed', { from, error: lpFormErr.message });
+          await WhatsAppService.sendMessage(from, 'Sorry, I could not start that lesson plan. Please tell me the subject, topic and grade.');
+          return;
+        }
+      }
+
+      // The language form (/register, /language): country, then language.
+      // Routed on its "<userId>:language:<time>" token, before the detector.
+      if (typeof vqToken === 'string' && vqToken.split(':')[1] === 'language') {
+        try {
+          const { handleLanguageFlow } = require('./shared/handlers/language-flow.handler');
+          if (await handleLanguageFlow(message, from, user?.id)) return;
+        } catch (langFormErr) {
+          logToFile('❌ language form reply failed', { from, error: langFormErr.message });
+        }
+        await WhatsAppService.sendMessage(from, 'Sorry, I could not save that language. Please try again with /language');
+        return;
+      }
+
       // A picture-question answer comes back as a Flow submission.
       if (typeof vqToken === 'string' && vqToken.startsWith('vq:')) {
         try {
@@ -1514,58 +1551,7 @@ async function handleWebhookPost(req, res) {
         logToFile('🌐 Language preference selection', { listId, languageCode, userId: user?.id });
 
         try {
-          if (languageCode === 'auto') {
-            // Auto-detect mode: unlock language (uses consolidated language-cache function)
-            const success = await setLanguageLock(user.id, false);
-
-            if (!success) {
-              logToFile('❌ Failed to update language preference', { userId: user.id });
-              await WhatsAppService.sendMessage(from, 'Sorry, there was an error updating your language preference. Please try again.');
-              return;
-            }
-
-            // Send confirmation in user's current language
-            const confirmMessage = user.preferred_language === 'ur'
-              ? '✅ آٹو ڈیٹیکٹ فعال ہو گیا۔ اب میں خودکار طور پر آپ کی زبان پہچانوں گا۔'
-              : '✅ Auto-detect enabled. I will now automatically detect your language.';
-
-            await WhatsAppService.sendMessage(from, confirmMessage);
-            logToFile('✅ Language set to auto-detect', { userId: user.id });
-          } else {
-            // Specific language selected: set language and lock it (uses consolidated language-cache function)
-            const success = await setUserLanguage(user.id, languageCode, true);
-
-            if (!success) {
-              logToFile('❌ Failed to update language preference', { userId: user.id, languageCode });
-              await WhatsAppService.sendMessage(from, 'Sorry, there was an error updating your language preference. Please try again.');
-              return;
-            }
-
-            // Send confirmation in the newly selected language
-            // IMPORTANT: Pakistani languages use Perso-Arabic/Shahmukhi scripts, NOT Gurmukhi/Devanagari
-            const confirmMessages = {
-              'en': '✅ Language set to English. I will now respond in English.',
-              'ur': '✅ زبان اردو میں تبدیل ہو گئی۔ اب میں اردو میں جواب دوں گا۔',
-              'ar': '✅ تم تغيير اللغة إلى العربية. سأرد الآن بالعربية.',
-              'es': '✅ Idioma cambiado a español. Ahora responderé en español.',
-              'pa-PK': '✅ زبان پنجابی تے سیٹ ہو گئی۔ ہن میں پنجابی وچ جواب دیاں گا۔',  // Shahmukhi script
-              'sd-PK': '✅ ٻولي سنڌي تي سيٽ ٿي وئي۔ هاڻي مان سنڌي ۾ جواب ڏيندس۔',  // Arabic-Sindhi script
-              'ps-PK': '✅ ژبه پښتو ته ټاکل شوه۔ اوس به زه په پښتو ځواب ورکوم۔',  // Pashto script
-              'bal-PK': '✅ زبان بلوچی ءَ سیٹ بوت۔ انچو من بلوچی ءَ جواب دیان۔',  // Balochi script
-              'ta-LK': '✅ மொழி தமிழ் என்று அமைக்கப்பட்டது. இனி நான் தமிழில் பதிலளிப்பேன்.',  // Sri Lankan Tamil
-              // India market (Brahmic scripts, LTR)
-              'hi': '✅ भाषा हिंदी पर सेट हो गई। अब मैं हिंदी में जवाब दूँगा।',
-              'bn': '✅ ভাষা বাংলায় সেট হয়েছে। এখন আমি বাংলায় উত্তর দেব।',
-              'mr': '✅ भाषा मराठीवर सेट झाली. आता मी मराठीत उत्तर देईन.',
-              'te': '✅ భాష తెలుగుకు సెట్ అయ్యింది. ఇప్పుడు నేను తెలుగులో సమాధానం ఇస్తాను.',
-              'ta-IN': '✅ மொழி தமிழ் என அமைக்கப்பட்டது. இனி நான் தமிழில் பதிலளிப்பேன்.',
-              'kn': '✅ ಭಾಷೆ ಕನ್ನಡಕ್ಕೆ ಸೆಟ್ ಆಗಿದೆ. ಇನ್ನು ನಾನು ಕನ್ನಡದಲ್ಲಿ ಉತ್ತರಿಸುತ್ತೇನೆ.'
-            };
-
-            const confirmMessage = confirmMessages[languageCode] || `✅ Language set to ${languageCode}.`;
-            await WhatsAppService.sendMessage(from, confirmMessage);
-            logToFile('✅ Language preference updated', { userId: user.id, languageCode, locked: true });
-          }
+          await require('./shared/services/language-choice.service').applyLanguageChoice(user, from, languageCode);
         } catch (error) {
           logToFile('❌ Error processing language selection', {
             userId: user?.id,
@@ -2057,6 +2043,15 @@ function registerChannelShutdownHandlers() {
     if (shuttingDown) return; // a second signal must not cut the flush short
     shuttingDown = true;
     logToFile(`Received ${signal} — closing active channel connections before exit`, {});
+    // Jobs in flight on the in-process worker still need the connection to
+    // deliver, so they finish (bounded by GRACEFUL_SHUTDOWN_TIMEOUT) first.
+    if (inProcessWorker) {
+      try {
+        await inProcessWorker.worker.shutdown();
+      } catch (error) {
+        logToFile('❌ In-process worker shutdown failed', { error: error.message });
+      }
+    }
     await Promise.all(
       activeDrivers.map(async (driver) => {
         try {
@@ -2074,6 +2069,30 @@ function registerChannelShutdownHandlers() {
 }
 
 /**
+ * The background worker, when it runs inside this process (null otherwise).
+ *
+ * With a linked WhatsApp session (CHANNEL_DRIVER=baileys) only this process may
+ * send, so lesson plans, reports and exam results -- all delivered from the
+ * worker -- are processed here, over this process's one connection. See
+ * shared/config/inline-worker.js; RUMI_INLINE_WORKER=off opts out.
+ */
+let inProcessWorker = null;
+
+function startInProcessWorkerIfSelected() {
+  if (!require('./shared/config/inline-worker').shouldRunWorkerInBot(process.env)) return;
+  try {
+    inProcessWorker = require('./workers/sqs-worker');
+    inProcessWorker.startWorker({ inProcess: true }).catch((error) => {
+      logToFile('❌ In-process worker did not start', { error: error.message, stack: error.stack });
+    });
+    logToFile('🧵 Background worker running inside the bot (linked WhatsApp session)', {});
+  } catch (error) {
+    // Background jobs being down must never take chat replies down with them.
+    logToFile('❌ In-process worker did not start', { error: error.message, stack: error.stack });
+  }
+}
+
+/**
  * Start server. Gated behind `require.main === module` so requiring this
  * file as a library (e.g. from a test harness or a downstream that wants the
  * Express `app` without its listener) does NOT bind to a port.
@@ -2083,6 +2102,7 @@ function startServer() {
   // reads depend on it (see own-coaching.js); a missing migration is logged.
   require('./shared/services/coaching/own-coaching').probe();
   wireBaileysInboundIfSelected();
+  startInProcessWorkerIfSelected();
   registerChannelShutdownHandlers();
   exitOnChannelLogout();
   return app.listen(constants.PORT, () => {

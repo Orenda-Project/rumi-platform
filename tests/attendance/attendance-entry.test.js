@@ -75,6 +75,24 @@ async function say(user, text) {
 
 const replies = () => mockSendMessage.mock.calls.map((c) => c[1]);
 
+// The tests name fixed days ("30 sep", 2026-09-30) and the service refuses
+// days more than 62 days back, so pin "today" or they rot as the calendar
+// moves. Only Date is faked: timers and promises stay real.
+const PINNED_TODAY = new Date('2026-10-15T09:00:00Z');
+const REAL_TIMER_APIS = [
+  'hrtime', 'nextTick', 'performance', 'queueMicrotask',
+  'requestAnimationFrame', 'cancelAnimationFrame', 'requestIdleCallback', 'cancelIdleCallback',
+  'setImmediate', 'clearImmediate', 'setInterval', 'clearInterval', 'setTimeout', 'clearTimeout',
+];
+
+beforeAll(() => {
+  jest.useFakeTimers({ now: PINNED_TODAY, doNotFake: REAL_TIMER_APIS });
+});
+
+afterAll(() => {
+  jest.useRealTimers();
+});
+
 beforeEach(() => {
   jest.clearAllMocks();
   mockRedis.clear();

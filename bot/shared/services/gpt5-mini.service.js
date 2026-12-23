@@ -1632,11 +1632,13 @@ Recommendations: ${JSON.stringify(recommendations)}
   /**
    * Summarize observation report for voice debrief
    * @param {object} observationData - Full observation data (analysis + conversation)
-   * @param {string} language - Output language ('en' or 'ur')
+   * @param {string} language - Output language code (en, ur, hi, ...); non-Latin languages are asked for in their own script
    * @returns {Promise<string>} Script for TTS (90 seconds)
    */
   static async summarizeForVoiceDebrief(observationData, language = 'ur') {
     try {
+      const { resolveProfile } = require('./coaching/reflective-questions/language-profiles');
+      const profile = resolveProfile(language || 'en');
       logToFile('Generating voice debrief summary', { language });
 
       const prompt = `Create a 90-second voice message script summarizing this classroom observation.
@@ -1644,7 +1646,7 @@ Recommendations: ${JSON.stringify(recommendations)}
 OBSERVATION DATA:
 ${JSON.stringify(observationData, null, 2)}
 
-TARGET LANGUAGE: ${language === 'en' ? 'English' : 'Urdu'}
+TARGET LANGUAGE: ${profile.language}${profile.script !== 'Latin' ? ` — written ENTIRELY in ${profile.script} script. Never write ${profile.language} in Roman/Latin letters: the script is read aloud and Roman letters are read by the English voice. Spell numbers as ${profile.language} words, not digits.` : ''}
 
 STRUCTURE (90 seconds total):
 1. Greeting (10 seconds)
@@ -1668,11 +1670,16 @@ URDU LANGUAGE NOTES:
 - Avoid English jargon where possible
 - Use respectful form (آپ not تم)
 - Keep sentences flowing naturally for speech
-` : `
+` : language === 'en' ? `
 ENGLISH LANGUAGE NOTES:
 - Use simple, clear language
 - Avoid educational jargon
 - Keep tone warm and encouraging
+` : `
+${profile.language.toUpperCase()} LANGUAGE NOTES:
+- Use natural, everyday spoken ${profile.language}${profile.region ? ` as teachers speak it in ${profile.region}` : ''} (not overly formal)
+- Use the respectful form of address
+- Keep sentences flowing naturally for speech
 `}
 
 AVOID:

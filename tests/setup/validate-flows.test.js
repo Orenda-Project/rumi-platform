@@ -80,7 +80,7 @@ function buildCompleteState(overrides = {}) {
         flowId: 'flow_qz_10', status: 'PUBLISHED', envVar: 'QUIZ_FLOW_ID',
         type: 'endpoint', endpointPath: '/api/flows/quiz', registeredAt: now,
       },
-      'Registration': {
+      'Registration v4': {
         flowId: 'flow_reg_11', status: 'PUBLISHED', envVar: 'REGISTRATION_FLOW_ID',
         type: 'endpoint', endpointPath: '/api/flows/registration', registeredAt: now,
       },
@@ -99,6 +99,14 @@ function buildCompleteState(overrides = {}) {
       'Observe Form': {
         flowId: 'flow_of_15', status: 'PUBLISHED', envVar: 'OBSERVE_FORM_FLOW_ID',
         type: 'endpoint', endpointPath: '/api/flows/observe-form', registeredAt: now,
+      },
+      'Lesson Plan Request v2': {
+        flowId: 'flow_lp_16', status: 'PUBLISHED', envVar: 'LESSON_PLAN_FLOW_ID',
+        type: 'endpoint', endpointPath: '/api/flows/lesson-plan', registeredAt: now,
+      },
+      'Language': {
+        flowId: 'flow_lang_17', status: 'PUBLISHED', envVar: 'LANGUAGE_FLOW_ID',
+        type: 'endpoint', endpointPath: '/api/flows/language', registeredAt: now,
       },
     },
     templates: {

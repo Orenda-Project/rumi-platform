@@ -93,9 +93,9 @@ describe('register-all-flows', () => {
   // FLOW_CONFIGS
   // -----------------------------------------------------------------------
   describe('FLOW_CONFIGS', () => {
-    it('exports an array of all 15 registerable flow configurations', () => {
+    it('exports an array of all 17 registerable flow configurations', () => {
       expect(Array.isArray(FLOW_CONFIGS)).toBe(true);
-      expect(FLOW_CONFIGS).toHaveLength(15);
+      expect(FLOW_CONFIGS).toHaveLength(17);
     });
 
     it('includes Reading Assessment as a navigate type with no endpointPath', () => {

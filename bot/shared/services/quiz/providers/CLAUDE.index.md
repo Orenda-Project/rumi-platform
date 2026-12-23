@@ -11,7 +11,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 
 ## Who reads this (all, generated)
 - `lp-generated.provider.js` ← imported by `bot/shared/services/quiz/quiz-lesson-providers.js:39:f7918fed`
-- `topic.provider.js` ← imported by `bot/shared/handlers/text-message.handler.js:848:3e444f7b` · `bot/shared/services/quiz/transcript-quiz-list.service.js:34:c9c292c9`
+- `topic.provider.js` ← imported by `bot/shared/handlers/text-message.handler.js:853:3e444f7b` · `bot/shared/services/quiz/transcript-quiz-list.service.js:34:c9c292c9`
 - column `quizzes.grade` (written by `lp-generated.provider.js`, `topic.provider.js`) ← read by `bot/shared/services/quiz/quiz-delivery.service.js:36:3b04b017` · `bot/shared/services/quiz/quiz-follow-up.service.js:73:b866cf07` · `bot/shared/services/quiz/quiz-report.service.js:33:a045eafb` · `bot/shared/services/quiz/transcript-quiz-generate.service.js:1606:8753b523` (+3: `python3 kg/kg.py who-reads quizzes.grade`)
 - column `quizzes.language` (written by `lp-generated.provider.js`, `topic.provider.js`) ← read by `bot/shared/services/quiz/transcript-lesson-provider.js:161:77be8067` · `bot/shared/services/quiz/transcript-quiz-generate.service.js:1606:8753b523` · `bot/shared/services/quiz/transcript-quiz-handoff.service.js:55:71d5e195` · `bot/shared/services/quiz/transcript-quiz-list.service.js:526:33377960` (+3: `python3 kg/kg.py who-reads quizzes.language`)
 - column `quizzes.lesson_plan_id` (written by `lp-generated.provider.js`) ← read by `bot/shared/services/quiz/quiz-insight.service.js:166:be1cbc63` · `bot/shared/services/quiz/transcript-quiz-generate.service.js:1606:8753b523`

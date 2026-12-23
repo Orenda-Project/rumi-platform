@@ -5,16 +5,17 @@
  * Uses data_api_version 3.0 with encrypted data exchange.
  *
  * Flow screens (split-screen + conditional org):
- *   PERSONAL_INFO → REGION_INFO (if PK) → PROFESSIONAL_INFO → SUCCESS (if org != "other")
- *   PERSONAL_INFO → REGION_INFO (if PK) → PROFESSIONAL_INFO → ORG_DETAILS → SUCCESS (if org == "other")
- *   PERSONAL_INFO → PROFESSIONAL_INFO (if not PK) → SUCCESS
- *   PERSONAL_INFO → PROFESSIONAL_INFO (if not PK) → ORG_DETAILS → SUCCESS (if org == "other")
+ *   PERSONAL_INFO → REGION_INFO (if the country has regions) → PROFESSIONAL_INFO → SUCCESS (if org != "other")
+ *   PERSONAL_INFO → REGION_INFO (if the country has regions) → PROFESSIONAL_INFO → ORG_DETAILS → SUCCESS (if org == "other")
+ *   PERSONAL_INFO → PROFESSIONAL_INFO (no regions) → SUCCESS
+ *   PERSONAL_INFO → PROFESSIONAL_INFO (no regions) → ORG_DETAILS → SUCCESS (if org == "other")
  *
  * PERSONAL_INFO: full_name, country
- *   Endpoint provides: countries (dropdown data-source)
+ *   Endpoint provides: countries (dropdown data-source; REGISTRATION_COUNTRIES narrows it),
+ *   welcome_title and welcome_body (Flow v4: the heading carries BOT_NAME)
  *
- * REGION_INFO: region (only for Pakistan users)
- *   Endpoint provides: regions (dropdown data-source)
+ * REGION_INFO: region (countries with a region list: Pakistan, India)
+ *   Endpoint provides: regions (that country's regions only) and region_prompt (Flow v4)
  *
  * PROFESSIONAL_INFO: organization, organization_other, school_name, grade, subjects
  *   Endpoint provides: organizations, grades, subjects (dropdown data-sources)
@@ -36,11 +37,27 @@ const { logToFile } = require('../utils/logger');
 const redisService = require('../services/cache/railway-redis.service');
 const {
   COUNTRIES_DROPDOWN,
-  REGIONS_DROPDOWN,
-  ORGANIZATIONS_DROPDOWN,
-  GRADES_DROPDOWN,
-  SUBJECTS_DROPDOWN
+  regionsForCountry,
+  regionPromptFor,
+  professionalInfoData
 } = require('../config/registration-data');
+
+// PERSONAL_INFO's data: the countries and the welcome text (Flow v4 reads the
+// heading from here so it carries the deployment's BOT_NAME). Every response
+// that shows the screen sends all of it.
+function personalInfoData() {
+  const { botName } = require('../config/branding');
+  return {
+    countries: COUNTRIES_DROPDOWN,
+    welcome_title: `Welcome to ${botName}!`,
+    welcome_body: 'Please register to get started with your AI teaching assistant.',
+  };
+}
+
+// REGION_INFO's data for a country: its regions and its prompt.
+function regionInfoData(country) {
+  return { regions: regionsForCountry(country), region_prompt: regionPromptFor(country) };
+}
 
 const REDIS_PREFIX = 'reg_flow:';
 const REDIS_TTL = 3600; // 1 hour
@@ -68,10 +85,26 @@ async function handleRegistrationInit(userId) {
 
   return {
     screen: 'PERSONAL_INFO',
-    data: {
-      countries: COUNTRIES_DROPDOWN
-    }
+    data: { ...personalInfoData(), ...(await savedCountryInit(userId)) }
   };
+}
+
+/**
+ * The country the teacher already gave (the language form saves it), as the
+ * form's pre-selected country; empty when there is none or it isn't offered.
+ */
+async function savedCountryInit(userId) {
+  if (!userId) return {};
+  try {
+    const supabase = require('../config/supabase');
+    const { data, error } = await supabase.from('users').select('country').eq('id', userId).maybeSingle();
+    if (error) throw new Error(error.message);
+    const country = String(data?.country || '').toUpperCase();
+    return COUNTRIES_DROPDOWN.some((row) => row.id === country) ? { init_country: country } : {};
+  } catch (error) {
+    logToFile('⚠️ Registration INIT: saved country lookup failed', { userId, error: error.message });
+    return {};
+  }
 }
 
 /**
@@ -107,7 +140,7 @@ async function handleRegistrationDataExchange(userId, screen, screenData, flowTo
 
 /**
  * Handle PERSONAL_INFO screen submission
- * Split-screen routing - PK goes to REGION_INFO, others skip to PROFESSIONAL_INFO
+ * Split-screen routing - a country with regions goes to REGION_INFO, others skip to PROFESSIONAL_INFO
  */
 async function handlePersonalInfoSubmit(userId, screenData, flowToken) {
   const fullName = (screenData.full_name || '').trim();
@@ -129,34 +162,27 @@ async function handlePersonalInfoSubmit(userId, screenData, flowToken) {
   };
   await storeRegData(flowToken, regData);
 
-  // Route based on country
-  if (country === 'PK') {
-    // Pakistan users → REGION_INFO screen
+  // Route based on country: a country with a region list asks for the region
+  if (regionsForCountry(country).length > 0) {
     const response = {
       screen: 'REGION_INFO',
-      data: {
-        regions: REGIONS_DROPDOWN
-      }
+      data: regionInfoData(country)
     };
 
-    logToFile('📤 PERSONAL_INFO → REGION_INFO (PK user)', {
+    logToFile('📤 PERSONAL_INFO → REGION_INFO', {
       userId, country, response: JSON.stringify(response)
     });
 
     return response;
   }
 
-  // Non-PK users → skip directly to PROFESSIONAL_INFO
+  // No region list for this country → skip directly to PROFESSIONAL_INFO
   const response = {
     screen: 'PROFESSIONAL_INFO',
-    data: {
-      organizations: ORGANIZATIONS_DROPDOWN,
-      grades: GRADES_DROPDOWN,
-      subjects: SUBJECTS_DROPDOWN
-    }
+    data: professionalInfoData(country)
   };
 
-  logToFile('📤 PERSONAL_INFO → PROFESSIONAL_INFO (non-PK, skipping region)', {
+  logToFile('📤 PERSONAL_INFO → PROFESSIONAL_INFO (no regions, skipping region)', {
     userId, country, response: JSON.stringify(response)
   });
 
@@ -164,7 +190,7 @@ async function handlePersonalInfoSubmit(userId, screenData, flowToken) {
 }
 
 /**
- * Handle REGION_INFO screen submission (new screen for PK users)
+ * Handle REGION_INFO screen submission (countries with a region list)
  * Updates Redis with selected region, navigates to PROFESSIONAL_INFO
  */
 async function handleRegionInfoSubmit(userId, screenData, flowToken) {
@@ -177,11 +203,7 @@ async function handleRegionInfoSubmit(userId, screenData, flowToken) {
 
   const response = {
     screen: 'PROFESSIONAL_INFO',
-    data: {
-      organizations: ORGANIZATIONS_DROPDOWN,
-      grades: GRADES_DROPDOWN,
-      subjects: SUBJECTS_DROPDOWN
-    }
+    data: professionalInfoData(stored.country)
   };
 
   logToFile('📤 REGION_INFO → PROFESSIONAL_INFO', {
@@ -317,11 +339,7 @@ async function handleRegistrationBack(userId, screen, flowToken) {
   if (screen === 'ORG_DETAILS') {
     return {
       screen: 'PROFESSIONAL_INFO',
-      data: {
-        organizations: ORGANIZATIONS_DROPDOWN,
-        grades: GRADES_DROPDOWN,
-        subjects: SUBJECTS_DROPDOWN
-      }
+      data: professionalInfoData((await getRegData(flowToken) || {}).country)
     };
   }
 
@@ -329,40 +347,31 @@ async function handleRegistrationBack(userId, screen, flowToken) {
     // REGION_INFO → back to PERSONAL_INFO (countries only, no regions)
     return {
       screen: 'PERSONAL_INFO',
-      data: {
-        countries: COUNTRIES_DROPDOWN
-      }
+      data: personalInfoData()
     };
   }
 
   if (screen === 'PROFESSIONAL_INFO') {
-    // Check if user is PK → go back to REGION_INFO, else → PERSONAL_INFO
+    // A country with regions → back to REGION_INFO, else → PERSONAL_INFO
     const stored = await getRegData(flowToken);
-
-    if (stored.country === 'PK') {
+    if (regionsForCountry(stored.country).length > 0) {
       return {
         screen: 'REGION_INFO',
-        data: {
-          regions: REGIONS_DROPDOWN
-        }
+        data: regionInfoData(stored.country)
       };
     }
 
-    // Non-PK user → back to PERSONAL_INFO
+    // No region list → back to PERSONAL_INFO
     return {
       screen: 'PERSONAL_INFO',
-      data: {
-        countries: COUNTRIES_DROPDOWN
-      }
+      data: personalInfoData()
     };
   }
 
   // Default: go to PERSONAL_INFO
   return {
     screen: 'PERSONAL_INFO',
-    data: {
-      countries: COUNTRIES_DROPDOWN
-    }
+    data: personalInfoData()
   };
 }
 

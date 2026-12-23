@@ -25,6 +25,22 @@ const { logToFile } = require('../../shared/utils/logger');
 const { generateCorrelationId, runWithCorrelation } = require('../../shared/utils/structured-logger');
 
 /**
+ * express.json() `verify` hook that keeps the exact request bytes on req.rawBody.
+ *
+ * Meta signs the raw body it sends, and that body escapes "/" (a voice note's
+ * "audio\/ogg") and non-ASCII text ("ا"). Re-serialising the parsed body
+ * drops those escapes, so the HMAC must be computed over these bytes. Every
+ * JSON parser that can run before the WhatsApp router must use this hook.
+ *
+ * @param {import('express').Request} req
+ * @param {import('express').Response} _res
+ * @param {Buffer} buf - The raw request body
+ */
+function captureRawBody(req, _res, buf) {
+  req.rawBody = buf;
+}
+
+/**
  * Verify Meta HMAC-SHA256 signature (x-hub-signature-256)
  *
  * @param {express.Request} req - Inbound Express request
@@ -113,8 +129,9 @@ function createWhatsAppRouter(options = {}) {
 
   const router = express.Router();
 
-  // Ensure JSON parsing middleware is present if not already run globally
-  router.use(express.json());
+  // Ensure JSON parsing middleware is present if not already run globally,
+  // keeping the raw bytes for the signature check.
+  router.use(express.json({ verify: captureRawBody }));
 
   /**
    * GET /webhook Verification Handshake Handler
@@ -327,4 +344,5 @@ function createWhatsAppRouter(options = {}) {
 module.exports = {
   createWhatsAppRouter,
   verifyWhatsAppSignature,
+  captureRawBody,
 };

@@ -30,9 +30,9 @@ const { logToFile } = require('../../utils/logger');
 // must be an observation here, or a coach's recording would start their own coaching.
 const { classroomAudioThresholdSeconds } = require('../../config/coaching-audio');
 const LARGE_FILE_BYTES = 500_000;    // the self-coaching path's "suspiciously large" line
-// A "send me your classroom recording" from the menu is an answer for a while,
-// not forever — after that the recording is an observation again.
-const DC_INTENT_TTL_MS = 2 * 60 * 60 * 1000;
+// A "send me your classroom recording" from the menu is an answer for a while
+// (coaching-intent.js), not forever — after that the recording is an observation again.
+const { hasDeclaredDcIntent, chatConversationState } = require('../coaching/coaching-intent');
 
 /**
  * Resolve the REAL duration: caller-supplied → channel media info → ffprobe.
@@ -55,31 +55,6 @@ async function _resolveDuration(audioId, durationSeconds) {
     logToFile('⚠️ observe: duration probe failed for leader audio', { audioId, error: err.message });
   }
   return { dur, fileSize };
-}
-
-/**
- * Did this user just ask for THEIR OWN lesson to be coached? The menu's
- * "Classroom Coaching" choice writes AWAITING_CLASSROOM_AUDIO onto the chat
- * session. Pure; a malformed or expired state is simply NOT intent.
- */
-function hasDeclaredDcIntent(conversationState) {
-  const cs = conversationState;
-  if (!cs || typeof cs !== 'object' || Array.isArray(cs)) return false;
-  if (cs.current_state !== 'AWAITING_CLASSROOM_AUDIO') return false;
-  const since = Date.parse(cs.awaiting_audio_since || '');
-  if (Number.isNaN(since)) return false;
-  return Date.now() - since < DC_INTENT_TTL_MS;
-}
-
-async function _chatConversationState(sessionId) {
-  if (!sessionId) return null;
-  try {
-    const supabase = require('../../config/supabase');
-    const { data } = await supabase.from('chat_sessions').select('conversation_state').eq('id', sessionId).maybeSingle();
-    return (data && data.conversation_state) || null;
-  } catch (_) {
-    return null;
-  }
 }
 
 /**
@@ -173,7 +148,7 @@ async function routeLeaderAudio({
   // ASKED for: a principal who picked "Classroom Coaching" from the menu and
   // was told to send their own recording gets self-coaching. Full-time coaches
   // fail canSelfCoach, so the invariant holds for them unconditionally.
-  if (canSelfCoach(user) && hasDeclaredDcIntent(await _chatConversationState(sessionId))) {
+  if (canSelfCoach(user) && hasDeclaredDcIntent(await chatConversationState(sessionId))) {
     logToFile('🎓 observe: leader declared their own coaching — falling through', { userId: user.id, audioId, dur });
     return false;
   }

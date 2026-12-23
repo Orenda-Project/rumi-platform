@@ -8,6 +8,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 |---|---|
 | `baileys-channel-service.test.js` | Pins baileys-channel.service outbound (text JID send, emotion-tag strip, false on socket error), connection mocked |
 | `baileys-connection.test.js` | Pins baileys-connection lazy connect, getSocket on "open", and auth-state dir, with baileys-lib mocked |
+| `baileys-inline-worker.test.js` | (unmapped) |
 | `baileys-socket-adapter.test.js` | Pins baileys-socket.adapter mapping a WAMessage to the Meta webhook shape, JID parsing and numeric-reply selection |
 | `bare-command-routing.test.js` | Pins every command-words.js command working as a bare word, reaching the same handler as the slash form |
 | `channel-capabilities.test.js` | Pins flowSurfaceFor deciding native vs text Flows per channel and driver, so Matrix/Baileys never hit a dead end |
@@ -38,6 +39,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 | `matrix-outbound-relay.test.js` | Pins the Redis relay shipping worker Matrix calls to the sync owner, with files and buffers crossing by value |
 | `matrix-reply-room.test.js` | Pins replies going to the room the message arrived in, remembered across restarts, DM lookup only as fallback |
 | `matrix-typing.test.js` | Pins Matrix read receipt, typing on and typing off right after the reply, with no typing for unaddressed group messages |
+| `outbound-language-guard.test.js` | (unmapped) |
 | `pending-options.test.js` | Pins pending-options mapping a bare number to the menu option shown, with in-memory fallback on Redis failure |
 | `slack-channel-service.test.js` | Pins slack-channel.service identity stripping, DM channel caching and outbound sends, with @slack/web-api mocked |
 | `slack-events-adapter.test.js` | Pins slack-events.adapter mapping Events API messages and block_actions to the Meta webhook shape |

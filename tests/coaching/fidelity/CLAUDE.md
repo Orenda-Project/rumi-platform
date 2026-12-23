@@ -1,7 +1,7 @@
 # fidelity — Tests for lesson-plan fidelity: extract moves, grade recording, score, report
 Full index: `CLAUDE.index.md`
 
-<!-- kg:meta repo=rumi-platform dir=tests/coaching/fidelity kg=d542f13a24c3 gen=788d92327cc1 overflow=12 rendered=2026-10-29 kg.py=1.1.0 -->
+<!-- kg:meta repo=rumi-platform dir=tests/coaching/fidelity kg=cd0e836bec90 gen=9ceee64ea4ae overflow=13 rendered=2026-12-14 kg.py=1.1.0 -->
 
 ## Entry points
 - `fidelity-orchestrator.test.js` — plan to moves to verdicts to score; failures come back as statuses
@@ -18,7 +18,7 @@ Full index: `CLAUDE.index.md`
 | `diarization-contract.test.js` | Pins audio.service's diarized branch writing one [MM:SS] stamp per speaker turn, counted, with Soniox mocked at HTTP |
 | `coaching-without-object-storage.test.js` | Pins classroom coaching working without R2: audio unarchived, voice note sent from memory, no S3 client built |
 | `report-sends-fidelity-line.test.js` | Pins generateReport sending one fidelity chat line after the report, its own line per state, none when flag off |
-| … | 22 more → `CLAUDE.index.md` |
+| … | 23 more → `CLAUDE.index.md` |
 
 ## Who reads this (generated)
 - (none)

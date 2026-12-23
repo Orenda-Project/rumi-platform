@@ -154,6 +154,27 @@ function redisUrl(input) {
   return no('That should look like redis://host:6379 — or redis://default:password@host:6379 for a hosted one.');
 }
 
+// ── Postgres ─────────────────────────────────────────────────────────────────
+
+/** @returns {Verdict} */
+function databaseUrl(input) {
+  const value = clean(input);
+  if (!value) return no("The database address can't be empty.");
+  if (/^https?:\/\//.test(value)) {
+    return no('That is a web address. A Postgres connection string starts with postgres:// — look for "connection string" or "URI" in your provider\'s dashboard.');
+  }
+  if (!/^postgres(ql)?:\/\//.test(value)) {
+    return no('That should look like postgres://user:password@host:5432/dbname.');
+  }
+  try {
+    const url = new URL(value);
+    if (!url.hostname) return no('That connection string has no host in it.');
+  } catch {
+    return no('That connection string is not valid — check for a stray space or an unescaped @ in the password.');
+  }
+  return ok(value);
+}
+
 // ── Meta / WhatsApp Cloud API ────────────────────────────────────────────────
 
 /** @returns {Verdict} */
@@ -202,16 +223,25 @@ function webhookVerifyToken(input) {
   return ok(value);
 }
 
+/** @returns {Verdict} who speaks Rumi's voice notes: the voice gateway's TTS_PROVIDER switch */
+function ttsProvider(input) {
+  const value = clean(input).toLowerCase();
+  if (value === 'soniox' || value === 'legacy') return ok(value);
+  return no('Choose "soniox" (Soniox speaks) or "legacy" (ElevenLabs / Uplift speak, as before).');
+}
+
 /** Per-env-var validator lookup, so `graduate` and `setup` can't disagree. */
 const BY_ENV_VAR = {
   SUPABASE_URL: supabaseUrl,
   SUPABASE_SERVICE_ROLE_KEY: supabaseServiceKey,
+  DATABASE_URL: databaseUrl,
   OPENROUTER_API_KEY: openrouterKey,
   REDIS_URL: redisUrl,
   WHATSAPP_TOKEN: whatsappToken,
   PHONE_NUMBER_ID: phoneNumberId,
   WABA_ID: wabaId,
   WEBHOOK_VERIFY_TOKEN: webhookVerifyToken,
+  TTS_PROVIDER: ttsProvider,
 };
 
 /** @returns {(input: string) => Verdict} a validator for `envVar`, or a presence check. */
@@ -221,7 +251,7 @@ function validatorFor(envVar) {
 
 module.exports = {
   clean, required, jwtRole, identifyForeignKey,
-  supabaseUrl, supabaseServiceKey, openrouterKey, redisUrl,
-  whatsappToken, phoneNumberId, wabaId, webhookVerifyToken,
+  supabaseUrl, supabaseServiceKey, databaseUrl, openrouterKey, redisUrl,
+  whatsappToken, phoneNumberId, wabaId, webhookVerifyToken, ttsProvider,
   validatorFor, BY_ENV_VAR,
 };

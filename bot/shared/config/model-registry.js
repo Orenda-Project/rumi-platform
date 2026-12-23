@@ -31,12 +31,18 @@ const MODEL_ID = /^[a-z0-9]+(?:[/.:-][a-z0-9]+)*$/i;
  * exist.
  */
 const JOBS = {
-  'testpaper.generate': { env: 'TESTPAPER_MODEL', default: 'google/gemini-2.5-pro', openaiDefault: 'gpt-4.1' },
-  'testpaper.revise': { env: 'TESTPAPER_MODEL', default: 'google/gemini-2.5-pro', openaiDefault: 'gpt-4.1' },
+  'testpaper.generate': { env: 'TESTPAPER_MODEL', default: 'google/gemini-3.1-pro-preview', openaiDefault: 'gpt-4.1' },
+  'testpaper.revise': { env: 'TESTPAPER_MODEL', default: 'google/gemini-3.1-pro-preview', openaiDefault: 'gpt-4.1' },
+  // The test-paper backup: a DIFFERENT model vendor from the primary, so one
+  // vendor's outage (or a retired model id) does not take papers down with it.
+  'testpaper.fallback': { env: 'TESTPAPER_MODEL_FALLBACK', default: 'openai/gpt-5.4', openaiDefault: 'gpt-5.4' },
   // The lesson quiz's digest, author, validate-retry, rewrites and plan key
   // check: the cheapest model that kept the JSON contract on long,
   // mixed-language lessons in an offline eval of flash-tier models.
-  'quiz.transcript': { env: 'TRANSCRIPT_QUIZ_MODEL', default: 'google/gemini-2.5-flash', openaiDefault: 'gpt-4.1-mini' },
+  // Was google/gemini-2.5-flash, withdrawn by OpenRouter on 1 Dec 2026. Not
+  // gemini-3.5-flash-lite: its quiz JSON failed to parse on every author attempt
+  // in a staging trial. gemini-3.1-flash-lite is what the hosted Rumi runs.
+  'quiz.transcript': { env: 'TRANSCRIPT_QUIZ_MODEL', default: 'google/gemini-3.1-flash-lite', openaiDefault: 'gpt-4.1-mini' },
   // The blind solve: every lesson quiz is answered once by a model that is NOT
   // shown the keys. It checks the author, so it runs on a different, stronger
   // model — a solver that shares the author's blind spots agrees with its
@@ -52,7 +58,9 @@ const JOBS = {
   // exam.readHard model. Every model here must accept image input.
   'exam.read': { env: 'EXAM_CHECKER_MODEL', default: 'google/gemini-3.5-flash', openaiDefault: 'gpt-4.1' },
   'exam.grade': { env: 'EXAM_CHECKER_MODEL', default: 'google/gemini-3.5-flash', openaiDefault: 'gpt-4.1' },
-  'exam.readHard': { env: 'EXAM_CHECKER_HARD_MODEL', default: 'google/gemini-2.5-pro', openaiDefault: 'gpt-4.1' },
+  // Was google/gemini-2.5-pro, withdrawn by OpenRouter. gemini-3.1-pro-preview
+  // is the Pro model test papers already use, and it takes images.
+  'exam.readHard': { env: 'EXAM_CHECKER_HARD_MODEL', default: 'google/gemini-3.1-pro-preview', openaiDefault: 'gpt-4.1' },
 };
 
 const PLATFORM_DEFAULT = 'openai/gpt-4o';

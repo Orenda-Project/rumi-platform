@@ -47,6 +47,7 @@ const {
 } = require('../../constants/scoring.constants');
 const { getReportTransformer } = require('./report-transformers/report-transformer-dispatch');
 const { ownCoaching } = require('./own-coaching');
+const tts = require('../tts'); // the voice gateway: TTS_PROVIDER* decides who speaks; unset = today's voice
 
 class ReportGeneratorService {
   /**
@@ -72,7 +73,9 @@ class ReportGeneratorService {
       // Get complete session data
       const { data: session, error: sessionError } = await supabase
         .from('coaching_sessions')
-        .select('*, users!inner(phone_number, first_name, last_name)')
+        // preferred_language: the report, card, voice debrief and progress messages speak the
+        // teacher's language (_languageFromSession), not the lesson recording's.
+        .select('*, users!inner(phone_number, first_name, last_name, preferred_language)')
         .eq('id', coachingSessionId)
         .single();
 
@@ -698,7 +701,14 @@ class ReportGeneratorService {
     }
 
     logToFile('Report transformer dispatched', { frameworkKey, hasPriorSessions });
-    const reportData = transformer(session, teacherName, analysisForTransformer, hasPriorSessions);
+    // The renderer is chosen by reportData.framework (renderer-registry.js). Only
+    // the MEWAKA transformer stamped it, so an OECD report reached the registry as
+    // "undefined" and was always drawn by the plain PDFKit fallback. A
+    // transformer's own value still wins. (Ported from the Nova Escola instance.)
+    const reportData = {
+      framework: frameworkKey,
+      ...transformer(session, teacherName, analysisForTransformer, hasPriorSessions),
+    };
 
     // Attach the inputs the hero renderer needs so it can reach them off
     // reportData (the PDFKit / HTML renderers ignore these). Kept as
@@ -708,7 +718,9 @@ class ReportGeneratorService {
       analysis: analysisForTransformer,
       opts: {
         teacherName,
-        language: enhancedAnalysis.language || session.transcript_language || 'en',
+        // The teacher's language, not the recording's: a Hindi teacher whose
+        // lesson was taught in English reads their report in Hindi.
+        language: session.users?.preferred_language || enhancedAnalysis.language || session.transcript_language || 'en',
         commitmentAction: '', // commitment-card action is sent separately; the hero
                               // template tolerates an empty tryNext gracefully.
       },
@@ -1385,7 +1397,12 @@ class ReportGeneratorService {
       }
 
       // Generate audio from script
-      const voiceBuffer = await AudioService.generateSpeechForLanguage(voiceScript, outputLanguage);
+      // MP3 whoever speaks: this note is stored on R2 as .mp3 and its length below is estimated from MP3 bytes.
+      const voice = await tts.synthesize({
+        text: voiceScript, language: outputLanguage, useCase: 'coaching', site: 'report_voicenote', format: 'mp3',
+        legacy: () => AudioService.generateSpeechForLanguage(voiceScript, outputLanguage),
+      });
+      const voiceBuffer = voice.audio;
 
       // Without object storage (R2 is optional) the voice note is sent from memory instead of by URL.
       if (!isR2Configured()) {
@@ -1493,10 +1510,10 @@ class ReportGeneratorService {
       // Update session with error
       await CoachingSessionService.markAsFailed(coachingSessionId, 'report_generation', error.message);
 
-      // Notify user (bilingual)
+      // Notify the teacher, in their language
       if (from) {
-        const errorMessage = "معذرت، آپ کی رپورٹ بناتے وقت خرابی آ گئی۔ براہ کرم دوبارہ کوشش کریں۔\n\nSorry, there was an error generating your report. Please try again.";
-        await WhatsAppService.sendMessage(from, errorMessage);
+        const { coachingErrorMessage } = require('./coaching-error-message');
+        await WhatsAppService.sendMessage(from, await coachingErrorMessage('report_failed', coachingSessionId));
       }
     } catch (handlerError) {
       logToFile('❌ Error in handleReportError', {

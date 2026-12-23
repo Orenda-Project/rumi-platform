@@ -28,7 +28,8 @@ const LANGUAGE_CODE_MAPPINGS = {
   'ps': 'ps-PK',  // Pashto → Pakistani Pashto
   'sd': 'sd-PK',  // Sindhi → Pakistani Sindhi
   'ta': 'ta-LK',  // Tamil → Sri Lankan Tamil
-  'bal': 'bal-PK' // Balochi
+  'bal': 'bal-PK', // Balochi
+  'pt': 'pt-BR'    // Portuguese → Brazilian Portuguese (pt, pt-PT, pt-BR)
 };
 
 /**
@@ -212,6 +213,16 @@ const LANGUAGE_OVERRIDE_COMMANDS = {
     /talk in french/i,
     /use french/i,
     /french please/i
+  ],
+  // Brazil. Latin script, so no Unicode rule — explicit commands + Soniox `pt`.
+  'pt-BR': [
+    /(fale|falar|responda|responder|escreva|escrever) em portugu[êe]s/i,
+    /em portugu[êe]s,? (por favor|pfv)/i,
+    /switch to portuguese/i,
+    /speak in portuguese/i,
+    /talk in portuguese/i,
+    /use portuguese/i,
+    /portuguese please/i
   ]
 };
 

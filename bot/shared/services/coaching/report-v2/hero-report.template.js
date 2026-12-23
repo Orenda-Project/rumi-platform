@@ -15,6 +15,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { indicFamilyFor, indicFontFaces, fontStack } = require('../indic-fonts');
 
 const ASSET = (p) => {
   try { return fs.readFileSync(path.join(__dirname, '..', '..', '..', p)).toString('base64'); }
@@ -33,12 +34,13 @@ const A = {
   naskB: ASSET('fonts/NotoNaskhArabic-Bold.ttf'),
 };
 
-const MARKS_WORD = { sw: ' alama', en: ' marks', ur: ' نمبر', ar: ' درجة' };
+const MARKS_WORD = { sw: ' alama', en: ' marks', ur: ' نمبر', ar: ' درجة', hi: ' अंक' };
 const CHROME = {
   en: { celebrate: 'A celebration of your teaching', signature: 'The signature of your classroom', scores: 'Your scores · this lesson', moments: 'Moments worth remembering', strength: 'Your strength', horizon: 'Your next horizon', journey: (k) => `Your journey — ${k} lessons together`, trynext: 'One thing to try next class', made: (n) => `Made just for you, ${n}`, caption: (d, t) => `📋 Your coaching report${t ? ` · ${t}` : ''}${d ? ` · ${d}` : ''}` },
   sw: { celebrate: 'Sherehe ya ufundishaji wako', signature: 'Alama ya darasa lako', scores: 'Alama kwa kila eneo · somo hili', moments: 'Matukio ya kukumbukwa', strength: 'Nguvu yako', horizon: 'Hatua yako inayofuata', journey: (k) => `Safari yako — ${k} masomo pamoja`, trynext: 'Jambo moja la kujaribu darasa lijalo', made: (n) => `Imeandaliwa kwa ajili yako, ${n}`, caption: (d, t) => `📋 Ripoti yako ya ufundishaji${t ? ` · ${t}` : ''}${d ? ` · ${d}` : ''}` },
   ur: { celebrate: 'آپ کی تدریس کا جشن', signature: 'آپ کی کلاس کی پہچان', scores: 'اس سبق کے اسکور', moments: 'یادگار لمحے', strength: 'آپ کی خوبی', horizon: 'آپ کا اگلا اُفق', journey: (k) => `آپ کا سفر — ${k} اسباق ایک ساتھ`, trynext: 'اگلی کلاس میں آزمانے کے لیے ایک بات', made: (n) => `خاص آپ کے لیے، ${n}`, caption: (d, t) => `📋 آپ کی کوچنگ رپورٹ${t ? ` · ${t}` : ''}${d ? ` · ${d}` : ''}` },
   ar: { celebrate: 'احتفاء بتدريسك', signature: 'بصمة صفّك', scores: 'درجاتك · هذا الدرس', moments: 'لحظات تستحق التذكر', strength: 'قوتك', horizon: 'أفقك التالي', journey: (k) => `رحلتك — ${k} دروس معًا`, trynext: 'أمر واحد لتجربته في الحصة القادمة', made: (n) => `أُعدّ خصيصًا لك، ${n}`, caption: (d, t) => `📋 تقرير التدريب الخاص بك${t ? ` · ${t}` : ''}${d ? ` · ${d}` : ''}` },
+  hi: { celebrate: 'आपके पढ़ाने का उत्सव', signature: 'आपकी कक्षा की पहचान', scores: 'आपके अंक · यह पाठ', moments: 'याद रखने लायक पल', strength: 'आपकी ताक़त', horizon: 'आपका अगला पड़ाव', journey: (k) => `आपका सफ़र — ${k} पाठ साथ में`, trynext: 'अगली कक्षा में आज़माने की एक बात', made: (n) => `ख़ास आपके लिए, ${n}`, caption: (d, t) => `📋 आपकी कोचिंग रिपोर्ट${t ? ` · ${t}` : ''}${d ? ` · ${d}` : ''}` },
 };
 
 const EN_MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -86,9 +88,12 @@ function ltrTrend(points, peak, w = 700, h = 110) {
 function buildHeroReportHtml(vm) {
   const lang = vm.language || 'en';
   const RTL = lang === 'ur' || lang === 'ar';
+  // Letter-spacing pulls an Indian script's joined letters apart.
+  const INDIC = Boolean(indicFamilyFor(lang));
   const C = CHROME[lang] || CHROME.en;
-  const headFam = RTL ? (lang === 'ar' ? `'NaskhArabic',serif` : `'NastaliqUrdu',serif`) : `'Fraunces',serif`;
-  const bodyFam = RTL ? (lang === 'ar' ? `'NaskhArabic',serif` : `'NastaliqUrdu',serif`) : `'Lexend',sans-serif`;
+  // An Indian script falls through from the brand font to its Noto font (indic-fonts.js).
+  const headFam = RTL ? (lang === 'ar' ? `'NaskhArabic',serif` : `'NastaliqUrdu',serif`) : fontStack(lang, 'Fraunces', 'serif');
+  const bodyFam = RTL ? (lang === 'ar' ? `'NaskhArabic',serif` : `'NastaliqUrdu',serif`) : fontStack(lang, 'Lexend', 'sans-serif');
   const dir = RTL ? 'rtl' : 'ltr';
 
   const wrapLatin = (html) => !RTL ? html : html.split(/(<[^>]+>)/).map((seg) => seg.startsWith('<') ? seg
@@ -111,6 +116,7 @@ function buildHeroReportHtml(vm) {
     </div>`).join('');
 
   return `<!doctype html><html dir="${dir}" lang="${lang}"><head><meta charset="utf-8"><style>${fontFaces()}
+${indicFontFaces(lang)}
   *{margin:0;padding:0;box-sizing:border-box}
   body{background:#eef1f7}
   .report{width:794px;background:#fff;font-family:${bodyFam};color:#1c2438}
@@ -121,7 +127,7 @@ function buildHeroReportHtml(vm) {
   .hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,26,78,.5),rgba(12,26,78,.45) 45%,rgba(12,26,78,.92))}
   .hero-in{position:relative;z-index:2;color:#fff}
   .hrow{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px;gap:18px}
-  .eyebrow{font-size:12px;letter-spacing:${RTL ? '0' : '.2em'};${RTL ? '' : 'text-transform:uppercase;'}color:#9db0ff;font-weight:700;margin-top:6px}
+  .eyebrow{font-size:12px;letter-spacing:${RTL || INDIC ? '0' : '.2em'};${RTL ? '' : 'text-transform:uppercase;'}color:#9db0ff;font-weight:700;margin-top:6px}
   .logo{width:62px;opacity:.95;display:block}
   /* headline + score share ONE row, top-aligned — the cap of the score sits on the same
      line as the cap of the affirmation's first line. */
@@ -135,7 +141,7 @@ function buildHeroReportHtml(vm) {
   .identity{font-family:${headFam};font-size:${RTL ? '17px' : '18px'};line-height:${RTL ? '1.6' : '1.45'};color:#26304d;font-weight:400}
   .cols{display:flex;align-items:flex-start;gap:28px;padding:${RTL ? '8px' : '14px'} 42px 0}
   .col-l{flex:1.25}.col-r{flex:1}
-  .label{font-size:11px;letter-spacing:${RTL ? '0' : '.14em'};${RTL ? '' : 'text-transform:uppercase;'}color:#0c1a4e;opacity:.55;font-weight:700;margin-bottom:13px}
+  .label{font-size:11px;letter-spacing:${RTL || INDIC ? '0' : '.14em'};${RTL ? '' : 'text-transform:uppercase;'}color:#0c1a4e;opacity:.55;font-weight:700;margin-bottom:13px}
   .ov{color:#0c1a4e;opacity:1}
   .sc-row{margin-bottom:12px}
   .sc-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px}

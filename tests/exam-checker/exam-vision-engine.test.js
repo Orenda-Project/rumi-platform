@@ -50,10 +50,10 @@ beforeEach(() => {
 });
 
 describe('model registry — the exam checker jobs', () => {
-  it('reads and grades on Gemini 3.5 Flash and escalates hard pages to Gemini 2.5 Pro by default', () => {
+  it('reads and grades on Gemini 3.5 Flash and escalates hard pages to Gemini 3.1 Pro by default', () => {
     expect(registry.resolveModelForJob('exam.read', {}, {}).model).toBe('google/gemini-3.5-flash');
     expect(registry.resolveModelForJob('exam.grade', {}, {}).model).toBe('google/gemini-3.5-flash');
-    expect(registry.resolveModelForJob('exam.readHard', {}, {}).model).toBe('google/gemini-2.5-pro');
+    expect(registry.resolveModelForJob('exam.readHard', {}, {}).model).toBe('google/gemini-3.1-pro-preview');
   });
 
   it('lets a deployment move each model with an env var', () => {
@@ -140,8 +140,8 @@ describe('exam-vision — escalating a hard page', () => {
     const page = await examVision().readPageWithEscalation('https://example.org/p.png');
     expect(mockCreate).toHaveBeenCalledTimes(2);
     expect(mockGetClientForModel).toHaveBeenLastCalledWith(null, { job: 'exam.readHard' });
-    expect(mockCreate.mock.calls[1][0].model).toBe('google/gemini-2.5-pro');
-    expect(page._model).toBe('google/gemini-2.5-pro');
+    expect(mockCreate.mock.calls[1][0].model).toBe('google/gemini-3.1-pro-preview');
+    expect(page._model).toBe('google/gemini-3.1-pro-preview');
   });
 
   it('needs at least two low-confidence answers before it escalates a short page', async () => {

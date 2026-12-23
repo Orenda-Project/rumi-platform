@@ -1,7 +1,7 @@
 # bot — The WhatsApp bot service: web entry point, workers, services, setup CLI and tests
 Full index: `CLAUDE.index.md`
 
-<!-- kg:meta repo=rumi-platform dir=bot kg=df163ed856c1 gen=74d9bb2fd717 overflow=23 rendered=2026-10-29 kg.py=1.1.0 -->
+<!-- kg:meta repo=rumi-platform dir=bot kg=2207fc8b0d83 gen=584d5f6c489c overflow=23 rendered=2026-12-14 kg.py=1.1.0 -->
 
 ## Entry points
 - `whatsapp-bot.js` — Express web entry; mounts /webhook and routes every inbound message
@@ -18,8 +18,8 @@ Full index: `CLAUDE.index.md`
 | … | 19 more → `CLAUDE.index.md` |
 
 ## Who reads this (generated)
-- table `coaching_sessions` (written by `whatsapp-bot.js`) ← read by `dashboard/database/queries.js:732:5911672a`? · `dashboard/index.js:1518:5911672a`? (+51)
-- column `coaching_sessions.status` (written by `whatsapp-bot.js`) ← read by `dashboard/database/queries.js:734:a69ef692` · `dashboard/routes/portal.routes.js:739:a69ef692` (+27)
+- table `coaching_sessions` (written by `whatsapp-bot.js`) ← read by `dashboard/database/queries.js:732:5911672a`? · `dashboard/index.js:1518:5911672a`? (+53)
+- column `coaching_sessions.status` (written by `whatsapp-bot.js`) ← read by `dashboard/database/queries.js:734:a69ef692` · `dashboard/routes/portal.routes.js:739:a69ef692` (+28)
 - table `coaching_sessions` whole row (`*`) (written by `whatsapp-bot.js`) ← read by `dashboard/database/queries.js:733:7a0c163a`? · `dashboard/routes/portal.routes.js:960:d2b02c3e`? (+13)
 - … 14 more → `CLAUDE.index.md`
 
@@ -35,5 +35,5 @@ Full index: `CLAUDE.index.md`
 
 ## Related (generated)
 - skills: `pinokio-launcher`? · `video-generation`? · `whatsapp-flows`?
-- docs: `CHANGELOG.md`? · `CLAUDE.md`? · `SECURITY.md`? · `SETUP.md`? · `TEST_READY.md`? · `bot/shared/services/CLAUDE.md`? (+15)
+- docs: `CHANGELOG.md`? · `CLAUDE.md`? · `README.md`? · `SECURITY.md`? · `TEST_READY.md`? · `bot/shared/services/CLAUDE.md`? (+15)
 - … 1 more → `CLAUDE.index.md`

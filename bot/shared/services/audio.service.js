@@ -37,7 +37,7 @@ ffmpeg.setFfprobePath(ffprobePath);
 // Soniox-supported languages (ISO 639-1, region-stripped before sending).
 // Indian languages (hi/bn/mr/te/ta/kn) are supported by Soniox and route here
 // automatically since they are absent from MMS_LANGUAGES below.
-const SONIOX_LANGUAGES = ['en', 'ur', 'ar', 'es', 'ta', 'ta-LK', 'pa', 'pa-PK', 'hi', 'bn', 'mr', 'te', 'kn', 'fr'];
+const SONIOX_LANGUAGES = ['en', 'ur', 'ar', 'es', 'ta', 'ta-LK', 'pa', 'pa-PK', 'hi', 'bn', 'mr', 'te', 'kn', 'fr', 'pt', 'pt-BR'];
 
 // Multi-language auto-detect hints for Soniox, used when no explicit language is
 // set (coaching / general voice notes). Region-stripped ISO 639-1 codes, only

@@ -19,6 +19,7 @@
 const GPT5MiniService = require('../../gpt5-mini.service');
 const { logToFile } = require('../../../utils/logger');
 const { generatePrioritizedAction } = require('./prioritized-action.service');
+const { resolveProfile } = require('../reflective-questions/language-profiles');
 
 const MODEL = 'gpt-5-mini-2025-08-07';
 
@@ -49,7 +50,11 @@ function extractQ3(conversationState) {
 }
 
 function buildPrompt(lang, analysis, q3) {
-  const langName = LANG_NAME[lang] || 'English';
+  const profile = resolveProfile(lang);
+  const langName = LANG_NAME[lang] || (profile.language !== lang ? profile.language : 'English');
+  const scriptRule = profile.script && profile.script !== 'Latin' && !LANG_NAME[lang]
+    ? ` Write the ${langName} in ${profile.script} script, never in Roman/Latin letters (only the English terms below stay in Latin).`
+    : '';
   const strengths = (analysis.strengths || []).map((s) => s.title || s.analysis || s).slice(0, 3);
   const growth = (analysis.growth_opportunities || []).map((g) => ({
     area: g.area || g.title,
@@ -59,9 +64,9 @@ function buildPrompt(lang, analysis, q3) {
 
   return `You are Rumi, a warm teacher coach. Below is a REAL coaching session. Produce a short "commitment card" the teacher receives on WhatsApp after our reflective conversation.
 
-WRITE ALL THREE TEXT FIELDS (commitment, action, lesson_label) IN ${langName.toUpperCase()} — this teacher's lesson and our whole conversation were in ${langName}. Natural, warm, native ${langName}.
+WRITE ALL THREE TEXT FIELDS (commitment, action, lesson_label) IN ${langName.toUpperCase()} — this teacher's lesson and our whole conversation were in ${langName}. Natural, warm, native ${langName}.${scriptRule}
 
-GENDER-NEUTRAL — teachers are BOTH men and women. NEVER use gendered second-person verb forms. ${GENDER_RULE[lang] || GENDER_RULE.en}
+GENDER-NEUTRAL — teachers are BOTH men and women. NEVER use gendered second-person verb forms. ${GENDER_RULE[lang] || (LANG_NAME[lang] ? GENDER_RULE.en : profile.gender_hint || GENDER_RULE.en)}
 
 CODE-SWITCH LIKE A REAL TEACHER TEXTS. Pedagogical / technical / subject-matter terms MUST appear in ENGLISH (Latin letters) inline — NEVER translate them into ${langName} and NEVER transliterate them into ${langName} script. Teachers SAY these in English even mid-sentence: open-ended questions, conjunction, paragraph, pair reading, Think-Pair-Share, wait time, objective, model, fractions, percentage, group work, peer feedback.
 ${CODESWITCH_RULE[lang] || CODESWITCH_RULE.en}

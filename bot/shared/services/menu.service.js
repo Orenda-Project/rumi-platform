@@ -261,13 +261,29 @@ class MenuService {
   }
 
   /**
+   * Start a lesson plan from outside the menu (a home-screen button): asks for
+   * the topic and waits for the reply, exactly like the menu's Lesson Plans row.
+   */
+  static async startLessonPlan(userId, sessionId, from, language = 'en') {
+    return this._handleLessonPlanningChoice(userId, sessionId, from, language);
+  }
+
+  /**
+   * Start coaching from outside the menu (a home-screen button): explains what
+   * to record and waits for the audio, exactly like the menu's Coaching row.
+   */
+  static async startCoaching(userId, sessionId, from, language = 'en') {
+    return this._handleClassroomCoachingChoice(userId, sessionId, from, language);
+  }
+
+  /**
    * Handle Classroom Coaching choice
    * @private
    */
   static async _handleClassroomCoachingChoice(userId, sessionId, from, language) {
-    const message = language === 'ur'
-      ? 'بہترین! اپنے کلاس روم کی آڈیو ریکارڈنگ بھیجیں تاکہ میں تدریسی تجزیہ شروع کر سکوں۔\n\nآڈیو فائل 15 منٹ سے زیادہ ہونی چاہیے۔'
-      : "Great! Please upload your classroom recording audio to get started with pedagogical analysis.\n\nThe audio should be at least 15 minutes long.";
+    // One English text with the deployment's real minimum length; the outbound
+    // language guard translates it for a teacher who chose another language.
+    const message = require('./onboarding-copy').coachingInstructions(language);
 
     await WhatsAppService.sendMessage(from, message);
 
@@ -287,11 +303,14 @@ class MenuService {
   static async _handleLessonPlanningChoice(userId, sessionId, from, language) {
     const redis = redisService.redis;
 
-    const message = language === 'ur'
-      ? 'بہترین! آپ کس موضوع پر لیسن پلان یا پریزنٹیشن چاہتے ہیں؟\n\nمثال کے طور پر: "گریڈ 5 کے لیے فوٹو سنتھیسس"'
-      : "What topic would you like a lesson plan or presentation on?\n\nFor example: 'Photosynthesis for Grade 5'";
-
-    await WhatsAppService.sendMessage(from, message);
+    // The form (subject, grade, topic) where this channel draws Flows and one
+    // is configured; otherwise the typed prompt. The awaiting-topic state below
+    // is set either way, so typing the topic still works with the form open.
+    const formSent = await require('./lesson-plan-form.service').sendForm(from, userId);
+    if (!formSent) {
+      const message = require('./onboarding-copy').lessonPlanPrompt(language);
+      await WhatsAppService.sendMessage(from, message);
+    }
 
     // Issue #57 FIX: Store in Redis (like video flow does) so topic reply is processed correctly
     const stateKey = `user:${userId}:awaiting_lesson_plan_topic`;

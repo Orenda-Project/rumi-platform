@@ -1,0 +1,188 @@
+{
+  "_comment": "WhatsApp Flow for a lesson plan request: the teacher picks subject and grade and types the topic (menu > Lesson plan).",
+  "_instructions": [
+    "1. Registered by bot/scripts/setup/register-all-flows.js (flow-configs.js entry 'Lesson Plan Request'); the id goes in LESSON_PLAN_FLOW_ID.",
+    "2. Endpoint: POST /api/flows/lesson-plan serves INIT (subjects, grades, translated copy, saved subject/grade).",
+    "3. The footer completes the Flow; flow-response.handler.js starts the plan from the NFM reply."
+  ],
+  "version": "6.3",
+  "data_api_version": "3.0",
+  "routing_model": {
+    "LESSON_PLAN_FORM": []
+  },
+  "screens": [
+    {
+      "id": "LESSON_PLAN_FORM",
+      "title": "Lesson plan",
+      "terminal": true,
+      "success": true,
+      "data": {
+        "heading": {
+          "type": "string",
+          "__example__": "Plan a lesson"
+        },
+        "intro": {
+          "type": "string",
+          "__example__": "Pick the subject and grade, and tell me the topic. Your plan arrives in about 2 minutes."
+        },
+        "subjects": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              }
+            }
+          },
+          "__example__": [
+            {
+              "id": "maths",
+              "title": "Maths"
+            },
+            {
+              "id": "science",
+              "title": "Science"
+            },
+            {
+              "id": "english",
+              "title": "English"
+            }
+          ]
+        },
+        "grades": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              }
+            }
+          },
+          "__example__": [
+            {
+              "id": "grade_3",
+              "title": "Grade 3"
+            },
+            {
+              "id": "grade_4",
+              "title": "Grade 4"
+            },
+            {
+              "id": "grade_5",
+              "title": "Grade 5"
+            }
+          ]
+        },
+        "init_subject": {
+          "type": "string",
+          "__example__": "maths"
+        },
+        "init_grade": {
+          "type": "string",
+          "__example__": "grade_4"
+        },
+        "subject_label": {
+          "type": "string",
+          "__example__": "Subject"
+        },
+        "grade_label": {
+          "type": "string",
+          "__example__": "Grade"
+        },
+        "topic_label": {
+          "type": "string",
+          "__example__": "Topic"
+        },
+        "topic_hint": {
+          "type": "string",
+          "__example__": "For example: Fractions"
+        },
+        "details_label": {
+          "type": "string",
+          "__example__": "Anything else"
+        },
+        "details_hint": {
+          "type": "string",
+          "__example__": "A learning goal, class size or materials"
+        },
+        "button": {
+          "type": "string",
+          "__example__": "Create lesson plan"
+        }
+      },
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          {
+            "type": "Form",
+            "name": "lesson_plan_form",
+            "init-values": {
+              "subject": "${data.init_subject}",
+              "grade": "${data.init_grade}"
+            },
+            "children": [
+              {
+                "type": "TextHeading",
+                "text": "${data.heading}"
+              },
+              {
+                "type": "TextBody",
+                "text": "${data.intro}"
+              },
+              {
+                "type": "Dropdown",
+                "name": "subject",
+                "label": "${data.subject_label}",
+                "required": true,
+                "data-source": "${data.subjects}"
+              },
+              {
+                "type": "Dropdown",
+                "name": "grade",
+                "label": "${data.grade_label}",
+                "required": true,
+                "data-source": "${data.grades}"
+              },
+              {
+                "type": "TextInput",
+                "name": "topic",
+                "label": "${data.topic_label}",
+                "required": true,
+                "input-type": "text",
+                "helper-text": "${data.topic_hint}"
+              },
+              {
+                "type": "TextArea",
+                "name": "details",
+                "label": "${data.details_label}",
+                "required": false,
+                "helper-text": "${data.details_hint}"
+              },
+              {
+                "type": "Footer",
+                "label": "${data.button}",
+                "on-click-action": {
+                  "name": "complete",
+                  "payload": {
+                    "subject": "${form.subject}",
+                    "grade": "${form.grade}",
+                    "topic": "${form.topic}",
+                    "details": "${form.details}"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

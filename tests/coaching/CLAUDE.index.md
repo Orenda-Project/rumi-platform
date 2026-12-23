@@ -11,9 +11,11 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 | `analyze-pedagogy-framework-dispatch.test.js` | Pins that analyzePedagogy's framework argument really drives prompt and scoring, not a hardcoded OECD path |
 | `coaching-card.test.js` | Pins prioritized-action generation, card image and send/button handling for coaching cards |
 | `coaching-debrief-config.test.js` | Pins NUM_REFLECTIVE_QUESTIONS as the single source for the loop bound, prompt text and few-shot arms |
+| `coaching-error-message.test.js` | (unmapped) |
 | `coaching-excel-export-excludes-observations.test.js` | Pins the coaching-sessions Excel export omitting a coach's observation rows from a teacher's own sessions |
 | `coaching-flow-integration.test.js` | Pins glue wiring photo prompt, coaching card and LP selection list into the coaching flow |
 | `coaching-session-recipient-identifier.test.js` | Pins initiateSession storing recipient_identifier verbatim (WhatsApp number or Slack-prefixed) for later delivery |
+| `coaching-skip-confirm-after-tap.test.js` | (unmapped) |
 | `coaching-trend-excludes-observations.test.js` | Pins loadTrendData leaving a coach's observation rating out of a teacher's own score trend |
 | `commitment-card-content.test.js` | Pins commitment-card Q3 extraction, output shape and per-language rules (Urdu, Kiswahili) in the prompt |
 | `commitment-card-fallback.test.js` | Pins the commitment card degrade ladder to the rule-based card when Q3, the LLM or its JSON fails |
@@ -32,11 +34,16 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 | `own-coaching-missing-column.test.js` | Pins one-time probing of coaching_sessions.observation_type so pre-migration deployments skip the filter |
 | `reflective-conversation-v12-wiring.test.js` | Source-level guard that reflective-conversation.service uses reflective_corpus and the v12 question generator |
 | `reflective-corpus-extraction.test.js` | Pins extractReflectiveCorpus output shape and that enhanceAnalysisWithReflections re-attaches the corpus |
+| `reflective-question-indic-script.test.js` | (unmapped) |
+| `reflective-question-voice-fallback.test.js` | (unmapped) |
 | `reflective-v12-question-chain.test.js` | Pins the v12 Q1/Q2/Q3 reflective chain: corpus-only Q1, guardrail retry, safe fallback, TTS script gates |
 | `render-commitment-card-image.test.js` | Pins buildCardHtml script, direction, highlight wrapping and bidi spans for the commitment card, no browser needed |
+| `report-card-indic.test.js` | (unmapped) |
+| `report-framework-and-language.test.js` | (unmapped) |
 | `report-pdf-url-not-logged.test.js` | Pins generateReport storing the public report URL on the session but never logging it or its path |
 | `report-renderer-registry.test.js` | Pins getReportRenderer: hero design for OECD/HOTS/TEACH/FICO/MEWAKA, PDFKit for unknown frameworks |
 | `score-adapters.test.js` | Pins per-framework score adapters and buildScoreViewModel group counts, names and pct rows for the hero template |
+| `stale-coaching-recovery.test.js` | (unmapped) |
 | `stale-session-worker-recipient-identifier.test.js` | Pins stale-session.worker sending reminders and auto-complete notices to recipient_identifier, not users.phone_number |
 | `stuck-session-ignores-observations.test.js` | Pins the unfinished-session prompt never offering or failing a coach's observation row as the teacher's own |
 | `teach-framework.test.js` | Pins the Teach framework module: 3 areas, 9 elements, time-on-task, max 50 |
@@ -50,4 +57,4 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 - (none)
 
 ## Related (all, generated)
-- docs: `bot/scripts/CLAUDE.md`? · `bot/shared/services/coaching/coaching-card/CLAUDE.md`? · `bot/shared/services/coaching/frameworks/CLAUDE.md`? · `bot/shared/services/coaching/lp-coaching/CLAUDE.md`? · `bot/shared/services/coaching/reflective-questions/CLAUDE.md`? · `bot/shared/services/coaching/report-v2/CLAUDE.md`? · `bot/shared/services/coaching/report-v2/score-adapters/CLAUDE.md`? · `docs/customization.md`? · `tests/CLAUDE.md`?
+- docs: `bot/scripts/CLAUDE.md`? · `bot/shared/services/coaching/CLAUDE.md`? · `bot/shared/services/coaching/coaching-card/CLAUDE.md`? · `bot/shared/services/coaching/frameworks/CLAUDE.md`? · `bot/shared/services/coaching/lp-coaching/CLAUDE.md`? · `bot/shared/services/coaching/reflective-questions/CLAUDE.md`? · `bot/shared/services/coaching/report-v2/CLAUDE.md`? · `bot/shared/services/coaching/report-v2/score-adapters/CLAUDE.md`? · `docs/customization.md`? · `tests/CLAUDE.md`?
