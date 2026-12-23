@@ -1,7 +1,7 @@
 # handlers — Inbound message routers: text, voice, image, Flow replies, /observe, /portal
 Full index: `CLAUDE.index.md`
 
-<!-- kg:meta repo=rumi-platform dir=bot/shared/handlers kg=f13922984668 gen=35e446357274 overflow=93 rendered=2026-12-14 kg.py=1.1.0 -->
+<!-- kg:meta repo=rumi-platform dir=bot/shared/handlers kg=8e590602e4ec gen=692423e1801b overflow=94 rendered=2026-12-23 kg.py=1.1.0 -->
 
 ## Entry points
 - `text-message.handler.js` — main text router, called at whatsapp-bot.js:523
@@ -31,7 +31,7 @@ _None found in code comments, tests or git log for this directory._
 ## Tests (generated)
 - `tests/coaching/fidelity/review-guards.test.js` (image-message.handler.js, voice-message.handler.js)
 - `tests/exam-checker/exam-cancel-name-pending.test.js` (exam-checker.handler.js, text-message.handler.js)
-- … 42 more → `CLAUDE.index.md`
+- … 43 more → `CLAUDE.index.md`
 
 ## Related (generated)
 - skills: `reading-assessment`? · `registration`? · `whatsapp-flows`?

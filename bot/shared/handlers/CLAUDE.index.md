@@ -78,7 +78,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 - env `STUDENT_VIDEOS_FLOW_ID` read at `bot/shared/handlers/text-message.handler.js:911:c4b23c5c`
 
 ## Tests (all, generated)
-- `attendance-flow.handler.js` ← `bot/tests/handlers/attendance-flow.test.js` · `tests/attendance/review-hardening.test.js`
+- `attendance-flow.handler.js` ← `bot/tests/handlers/attendance-flow.test.js` · `tests/attendance/meta-flow-setup.test.js` · `tests/attendance/review-hardening.test.js`
 - `edit-class-trigger.js` ← `tests/edit-class/edit-class-flow.test.js`
 - `exam-checker.handler.js` ← `tests/exam-checker/exam-cancel-name-pending.test.js` · `tests/exam-checker/exam-checker-without-r2.test.js` · `tests/exam-checker/exam-question-is-chat.test.js` · `tests/exam-checker/exam-trigger-guards.test.js`
 - `flow-response.handler.js` ← `tests/attendance/marking-leave-and-staff.test.js` · `tests/flow-response/endpoint-flow-routing.test.js` · `tests/flow-response/exam-confirm-routing.test.js` · `tests/flow-response/lesson-plan-form.test.js`

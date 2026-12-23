@@ -91,7 +91,7 @@ Every row the door could not hold, ungrouped. Not auto-loaded; same hop as `CLAU
 
 ## Tests (all, generated)
 - `attendance-marking-endpoint.js` ← `tests/attendance/marking-leave-and-staff.test.js` · `tests/routes/attendance-marking-endpoint.test.js` · `tests/routes/discord-flow-registry.test.js` · `tests/routes/slack-flow-registry.test.js`
-- `attendance-setup-endpoint.js` ← `bot/tests/routes/attendance-setup-endpoint.test.js` · `tests/routes/discord-flow-registry.test.js` · `tests/routes/slack-flow-registry.test.js`
+- `attendance-setup-endpoint.js` ← `bot/tests/routes/attendance-setup-endpoint.test.js` · `tests/attendance/meta-flow-setup.test.js` · `tests/routes/discord-flow-registry.test.js` · `tests/routes/slack-flow-registry.test.js`
 - `discord-flow-registry.js` ← `tests/routes/discord-flow-registry.test.js`
 - `discord-modal-interactions.handler.js` ← `tests/routes/discord-modal-interactions-handler.test.js`
 - `edit-class-endpoint.js` ← `tests/edit-class/edit-class-flow.test.js`
