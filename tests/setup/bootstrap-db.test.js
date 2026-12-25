@@ -115,7 +115,7 @@ describe('DatabaseBootstrapper — migrations after the seed', () => {
     const order = result.migrations;
     expect(order).toHaveLength(MIGRATIONS.length);
     expect(order.indexOf('V2.9.0__lesson_quiz.sql')).toBeLessThan(order.indexOf('V2.11.0__portal_access.sql'));
-    expect(order[order.length - 1]).toBe('V2.11.7__exam_session_columns.sql');
+    expect(order[order.length - 1]).toBe('V2.11.8__channel_identity_columns.sql');
 
     const labels = calls.map((c) => c.label);
     const lastSeed = labels.map((l) => l.startsWith('02_seed-data.sql#')).lastIndexOf(true);

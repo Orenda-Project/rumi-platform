@@ -229,7 +229,7 @@ CREATE TABLE IF NOT EXISTS conversations (
 CREATE TABLE IF NOT EXISTS chat_starts (
     id UUID NOT NULL DEFAULT uuid_generate_v4(),
     user_id UUID,
-    phone_number VARCHAR(20) NOT NULL,
+    phone_number VARCHAR(255) NOT NULL,
     session_id VARCHAR(255),
     utm_source VARCHAR(100),
     utm_medium VARCHAR(100),
@@ -420,7 +420,7 @@ CREATE TABLE IF NOT EXISTS lesson_plans (
 CREATE TABLE IF NOT EXISTS lesson_plan_requests (
     id UUID NOT NULL DEFAULT gen_random_uuid(),
     user_id UUID NOT NULL,
-    phone_number VARCHAR(20) NOT NULL,
+    phone_number VARCHAR(255) NOT NULL,
     topic VARCHAR(500) NOT NULL,
     full_message TEXT,
     language VARCHAR(10) DEFAULT 'en',
@@ -1266,7 +1266,7 @@ CREATE TABLE IF NOT EXISTS api_usage_log (
 
 CREATE TABLE IF NOT EXISTS failed_operations (
     id UUID NOT NULL DEFAULT uuid_generate_v4(),
-    user_id VARCHAR(20),
+    user_id VARCHAR(255),
     operation VARCHAR(100),
     error_message TEXT,
     context JSONB,
@@ -3885,7 +3885,7 @@ CREATE TABLE IF NOT EXISTS video_quiz_deliveries (
     id                uuid PRIMARY KEY DEFAULT gen_random_uuid(),
     user_id           uuid REFERENCES users(id),
     video_id          uuid REFERENCES student_videos(id),
-    phone             varchar(20),
+    phone             varchar(255),
     status            text NOT NULL DEFAULT 'sent'
                           CHECK (status IN ('sent', 'failed')),
     -- denormalised for reporting without a join
@@ -4213,6 +4213,12 @@ BEGIN
             CHECK (status IN ('present', 'absent', 'leave', 'late', 'excused'));
     END IF;
 END $$;
+
+-- Channel identities ("discord:<snowflake>") outgrow varchar(20) (V2.11.8).
+ALTER TABLE chat_starts ALTER COLUMN phone_number TYPE VARCHAR(255);
+ALTER TABLE lesson_plan_requests ALTER COLUMN phone_number TYPE VARCHAR(255);
+ALTER TABLE video_quiz_deliveries ALTER COLUMN phone TYPE VARCHAR(255);
+ALTER TABLE failed_operations ALTER COLUMN user_id TYPE VARCHAR(255);
 
 -- =============================================================================
 -- Function reconcile (Phase 5) — RPCs the bot invokes via supabase.rpc() that the
