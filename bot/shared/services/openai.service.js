@@ -4,6 +4,7 @@ const { buildLanguagePrompt, hasEnhancedPrompt } = require('../config/language-p
 const { getTtsProvider } = require('../config/tts-voices');
 const { getConversationHistory: getDbConversationHistory } = require('../database/bot-helpers');
 const { getClient } = require('./llm-client');
+const { resolveModelForJob } = require('../config/model-registry');
 
 /**
  * OpenAI Service
@@ -124,7 +125,7 @@ Keep your responses relatively short as they will be sent via WhatsApp messages 
 
       // Get response from OpenAI
       const completion = await this.openai.chat.completions.create({
-        model: 'gpt-4.1-mini',
+        model: resolveModelForJob('chat').model,
         messages: history,
         max_tokens: 500,
         temperature: 0.7,
@@ -671,7 +672,7 @@ Keep your responses relatively short as they will be sent via WhatsApp messages.
       const voiceMaxTokens = isRTL ? 400 : 250;
 
       const completion = await this.openai.chat.completions.create({
-        model: 'gpt-4.1-mini',
+        model: resolveModelForJob('chat').model,
         messages: messages,
         max_tokens: format === 'voice' ? voiceMaxTokens : 500,
         temperature: 0.7,
@@ -715,7 +716,7 @@ Keep your responses relatively short as they will be sent via WhatsApp messages.
   async detectIntent(message) {
     try {
       const completion = await this.openai.chat.completions.create({
-        model: 'gpt-4.1-mini',
+        model: resolveModelForJob('chat').model,
         messages: [
           {
             role: 'system',
@@ -868,7 +869,7 @@ Return ONLY one word: lesson_plan, presentation, video, quiz, or general`
   async extractTopic(message) {
     try {
       const completion = await this.openai.chat.completions.create({
-        model: 'gpt-4.1-mini',
+        model: resolveModelForJob('chat').model,
         messages: [
           {
             role: 'system',

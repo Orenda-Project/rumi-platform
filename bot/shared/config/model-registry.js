@@ -31,6 +31,7 @@ const MODEL_ID = /^[a-z0-9]+(?:[/.:-][a-z0-9]+)*$/i;
  * exist.
  */
 const JOBS = {
+  'chat': { env: 'LLM_CHAT_MODEL', default: 'openai/gpt-4.1-mini', openaiDefault: 'gpt-4.1-mini' },
   'testpaper.generate': { env: 'TESTPAPER_MODEL', default: 'google/gemini-3.1-pro-preview', openaiDefault: 'gpt-4.1' },
   'testpaper.revise': { env: 'TESTPAPER_MODEL', default: 'google/gemini-3.1-pro-preview', openaiDefault: 'gpt-4.1' },
   // The test-paper backup: a DIFFERENT model vendor from the primary, so one
