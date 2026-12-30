@@ -1,6 +1,6 @@
 # Rumi Feature Library
 
-Every Rumi feature runs on WhatsApp. Each page below explains **what the feature is**, **how it works** end to end, **what the teacher experiences**, and the **API key(s) that switch it on** (Rumi gates features by presence — set a feature's keys and it turns on; leave them blank and it stays off cleanly).
+Every Rumi feature runs on WhatsApp (Jugnu, the children's test, runs in a browser). Each page below explains **what the feature is**, **how it works** end to end, **what the teacher experiences**, and the **API key(s) that switch it on** (Rumi gates features by presence — set a feature's keys and it turns on; leave them blank and it stays off cleanly).
 
 Run **`npm run doctor`** at any time to see which features are live for your current configuration.
 
@@ -22,6 +22,7 @@ Run **`npm run doctor`** at any time to see which features are live for your cur
 | ✅ [Attendance](attendance.md) | Class and staff attendance with Leave; the month's register after every mark | _core — always on_ |
 | 👋 [Teacher Nudges](teacher-nudges.md) | A teacher who went quiet gets one short, friendly check-in on the channel they last used | `TEACHER_NUDGES_ENABLED` |
 | 🧮 [Exam Checker](exam-checker.md) | Photograph answer sheets → vision read + AI grading | *(core LLM key)* |
+| 🪲 [Jugnu](jugnu.md) | A child takes a short reading and maths test on a phone; a firefly speaks every instruction; read-aloud answers are recorded and can be marked by AI. Runs on its own with `node jugnu/server.js`, no bot and no database | _nothing_; AI marking needs `OPENROUTER_API_KEY` + `ffmpeg` |
 | 🌅 [Morning Brief](morning-brief.md) | Every morning, one thread of programme-health panels to your team on WhatsApp/Slack/Discord, plus a live dashboard page | `BRIEF_RECIPIENTS` + a read-only `BRIEF_DATABASE_URL` |
 | 🔭 [Observe](observe.md) | A coach records a lesson → pre-filled ratings they edit in chat → a debrief guide → coaching on their own feedback conversation → a warm, scoreless report for the teacher; plus my schedule, the pending list and a portal view | `OBSERVE_ENABLED=true` + a roster (`bot/scripts/observe-roster.js`); recordings need `SONIOX_API_KEY` |
 | 📱 [Portal app](android-portal-app.md) | The teacher portal as your own Android app — OTA updates, App Links, session that survives a force-close. For the chat app (Rumi Messenger) see [Your own Android app](../android-app.md) | `portal/.env.app` + JDK 21 / Android SDK to build |

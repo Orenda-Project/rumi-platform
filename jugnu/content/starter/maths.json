@@ -1,0 +1,118 @@
+{
+  "about": [
+    "Maths items of the starter test. Written for this release; not piloted, not equated.",
+    "REVIEW NEEDED: the Urdu text of the word problems was drafted with AI assistance. A native Urdu reader must check it before this is used with children for anything that counts.",
+    "Numbers and sums are the same in every language. Only the word problems have words, one version per language.",
+    "Edit the lists, then run: node jugnu/build-test.js",
+    "Write every number with the digits 0-9. The page shows these digits in both languages."
+  ],
+
+  "numbers": {
+    "about": "Number identification: the child sees one number at a time and says it aloud, for one minute. The first 8 are the core set (one-, two- and three-digit numbers); the rest let a quick child keep going until the minute ends.",
+    "practice": [4],
+    "items": [
+      5, 8, 14, 20, 37, 52, 96, 213,
+      3, 7, 11, 16, 19, 25, 41, 68, 70, 83, 99,
+      100, 106, 150, 328, 404, 475, 560, 619, 842, 907, 999
+    ]
+  },
+
+  "bigger": {
+    "about": "Which is bigger: two numbers side by side, the child taps the bigger one. Each pair is written in the order it is shown: left then right when Jugnu speaks English; when Jugnu speaks Urdu the page reads right to left and shows the pair the other way round. The bigger number comes first in half of the pairs.",
+    "practice": [[8, 3], [9, 12]],
+    "items": [
+      [4, 9],
+      [13, 8],
+      [26, 21],
+      [38, 40],
+      [57, 75],
+      [83, 79],
+      [109, 190],
+      [312, 231],
+      [465, 456],
+      [807, 870]
+    ]
+  },
+
+  "missing": {
+    "about": "Missing number: a row of four numbers with one empty box, written \"_\". The child taps the number that belongs in the box. 'answer' must be one of the four 'choices'.",
+    "practice": [
+      { "row": ["_", 4, 5, 6], "answer": 3, "choices": [2, 3, 7, 1] },
+      { "row": [10, "_", 30, 40], "answer": 20, "choices": [15, 25, 20, 11] }
+    ],
+    "items": [
+      { "row": [2, 3, 4, "_"], "answer": 5, "choices": [6, 5, 3, 7] },
+      { "row": [11, "_", 13, 14], "answer": 12, "choices": [10, 15, 12, 22] },
+      { "row": [10, 20, "_", 40], "answer": 30, "choices": [25, 50, 31, 30] },
+      { "row": ["_", 8, 10, 12], "answer": 6, "choices": [6, 7, 4, 9] },
+      { "row": [15, 20, 25, "_"], "answer": 30, "choices": [26, 30, 35, 20] },
+      { "row": [9, 8, "_", 6], "answer": 7, "choices": [5, 10, 4, 7] },
+      { "row": [100, 200, 300, "_"], "answer": 400, "choices": [301, 400, 500, 310] },
+      { "row": [21, 23, "_", 27], "answer": 25, "choices": [24, 26, 25, 29] },
+      { "row": [60, 50, "_", 30], "answer": 40, "choices": [40, 45, 20, 35] },
+      { "row": [4, 7, 10, "_"], "answer": 13, "choices": [11, 14, 12, 13] }
+    ]
+  },
+
+  "add_level1": {
+    "about": "Addition, level 1: 20 sums with one-digit numbers, typed on the number pad, one minute for the whole list. Easier sums first. Write each sum as \"a + b\"; the builder works out the answer.",
+    "practice": ["2 + 2"],
+    "items": [
+      "2 + 1", "1 + 5", "4 + 1", "2 + 4", "3 + 4",
+      "5 + 2", "6 + 3", "4 + 4", "1 + 9", "7 + 2",
+      "3 + 7", "4 + 6", "3 + 8", "7 + 4", "5 + 7",
+      "9 + 2", "6 + 6", "8 + 4", "7 + 6", "9 + 6"
+    ]
+  },
+
+  "sub_level1": {
+    "about": "Subtraction, level 1: 20 sums that mirror the addition list, typed on the number pad, one minute for the whole list. Write each sum as \"a - b\"; the answer must not go below zero.",
+    "practice": ["6 - 2"],
+    "items": [
+      "3 - 1", "5 - 2", "4 - 1", "6 - 4", "7 - 3",
+      "8 - 4", "9 - 2", "6 - 5", "10 - 4", "9 - 6",
+      "10 - 7", "8 - 3", "11 - 2", "12 - 4", "11 - 6",
+      "13 - 6", "14 - 5", "12 - 7", "15 - 9", "17 - 9"
+    ]
+  },
+
+  "add_level2": {
+    "about": "Addition, level 2: five harder sums with two-digit numbers, no time limit. Skipped when the child got no level 1 sum right.",
+    "practice": ["12 + 5"],
+    "items": ["11 + 5", "16 + 8", "21 + 13", "34 + 25", "47 + 36"]
+  },
+
+  "sub_level2": {
+    "about": "Subtraction, level 2: five harder sums with two-digit numbers, no time limit. Skipped when the child got no level 1 sum right.",
+    "practice": ["15 - 10"],
+    "items": ["17 - 4", "23 - 6", "28 - 15", "68 - 43", "72 - 38"]
+  },
+
+  "word_problems": {
+    "about": "Word problems: Jugnu says the problem, the child types the answer. The words are NOT shown on the screen, so each problem needs a voice: a recorded clip, or the phone's own voice for that language. Write the same problem in each language; in Urdu, write numbers with 0-9 too (the builder turns them into Urdu digits for the voice).",
+    "practice": [
+      {
+        "en": "Ali has 2 apples. His mother gives him 2 more apples. How many apples does Ali have now?",
+        "ur": "علی کے پاس 2 سیب ہیں۔ امی اسے 2 سیب اور دیتی ہیں۔ اب علی کے پاس کتنے سیب ہیں؟",
+        "answer": 4
+      }
+    ],
+    "items": [
+      {
+        "en": "There are 5 birds on a wall. 3 more birds come. How many birds are on the wall now?",
+        "ur": "دیوار پر 5 پرندے بیٹھے ہیں۔ 3 پرندے اور آ جاتے ہیں۔ اب دیوار پر کتنے پرندے ہیں؟",
+        "answer": 8
+      },
+      {
+        "en": "Sara has 9 sweets. She gives 4 sweets to her friend. How many sweets does Sara have left?",
+        "ur": "سارہ کے پاس 9 ٹافیاں ہیں۔ وہ 4 ٹافیاں اپنی سہیلی کو دے دیتی ہے۔ اب سارہ کے پاس کتنی ٹافیاں بچی ہیں؟",
+        "answer": 5
+      },
+      {
+        "en": "A farmer has 10 goats. 6 goats are white. The others are black. How many goats are black?",
+        "ur": "ایک کسان کے پاس 10 بکریاں ہیں۔ 6 بکریاں سفید ہیں۔ باقی بکریاں کالی ہیں۔ کتنی بکریاں کالی ہیں؟",
+        "answer": 4
+      }
+    ]
+  }
+}

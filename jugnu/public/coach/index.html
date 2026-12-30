@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Jugnu: start a test</title>
+<link rel="icon" href="/wq/jugnu_hello.webp">
+<link rel="stylesheet" href="./coach.css">
+<script defer src="/sa/sa-mic.js"></script>
+<script defer src="./qr.js"></script>
+<script defer src="./coach.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <img class="top-pic" src="/wq/jugnu_hello.webp" alt="" width="84" height="84">
+    <div>
+      <h1>Jugnu</h1>
+      <p class="lede">A short reading and maths test. The child holds the phone, and Jugnu explains each part out loud.</p>
+    </div>
+  </header>
+
+  <p id="load-fail" class="note note-warn" hidden>Jugnu's server did not answer. Is it still running? Start it again with <code>node jugnu/server.js</code>, then reload this page.</p>
+
+  <section class="card" id="start" aria-labelledby="start-h">
+    <h2 id="start-h">Start a test</h2>
+    <form id="start-form" autocomplete="off">
+      <label class="field">
+        <span class="label">Child's first name <span class="soft">(optional)</span></span>
+        <input id="first-name" name="first_name" type="text" maxlength="40" inputmode="text" autocapitalize="words" placeholder="First name only">
+        <span class="hint">Jugnu shows the name on the screen. It is kept on this computer only.</span>
+      </label>
+
+      <fieldset class="field">
+        <legend class="label">Grade</legend>
+        <div class="chips" id="grades" role="radiogroup" aria-label="Grade"></div>
+      </fieldset>
+
+      <fieldset class="field">
+        <legend class="label">Jugnu speaks</legend>
+        <div class="chips" id="langs" role="radiogroup" aria-label="Language Jugnu speaks"></div>
+      </fieldset>
+
+      <fieldset class="field">
+        <legend class="label">Which part</legend>
+        <div class="chips" id="blocks" role="radiogroup" aria-label="Part of the test"></div>
+        <span class="hint" id="block-hint"></span>
+      </fieldset>
+
+      <button class="go" id="go" type="submit" disabled>Start</button>
+      <p class="hint center">You will hand the phone to the child. To take it back at any time, press and hold the top-left corner for 3 seconds.</p>
+      <p id="start-fail" class="note note-warn" role="alert" hidden></p>
+    </form>
+
+    <div id="mic" class="mic" hidden>
+      <h3>First, check the microphone</h3>
+      <p>The child reads aloud and the phone records it. Tap the button and say a few words.</p>
+      <div class="meter" aria-hidden="true"><div class="meter-bar" id="meter-bar"></div></div>
+      <p id="mic-say" class="mic-say" role="status" aria-live="polite"></p>
+      <div class="row">
+        <button class="go" id="mic-go" type="button">Check the microphone</button>
+        <button class="plain" id="mic-skip" type="button" hidden>Start without recording</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="marking" aria-labelledby="marking-h">
+    <h2 id="marking-h">Marking</h2>
+    <div id="marking-body"><p class="soft">Checking…</p></div>
+  </section>
+
+  <section class="card" id="phone" aria-labelledby="phone-h">
+    <h2 id="phone-h">Use a phone</h2>
+    <div id="phone-body"></div>
+  </section>
+
+  <section class="card" id="past" aria-labelledby="past-h">
+    <div class="card-head">
+      <h2 id="past-h">Tests so far</h2>
+      <a class="plain" id="export" href="/jugnu/api/export.csv" hidden>Download as a spreadsheet</a>
+    </div>
+    <div id="past-body"><p class="soft">No tests yet.</p></div>
+  </section>
+
+  <footer class="foot">
+    <p><a href="/demo/">See how a test works, step by step</a> · <a href="/coach/about.html">What Jugnu keeps, and what it sends</a></p>
+    <p class="soft">Jugnu is part of Rumi, open source under the Apache 2.0 licence.</p>
+  </footer>
+</main>
+</body>
+</html>

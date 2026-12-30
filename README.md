@@ -211,6 +211,7 @@ Everything happens in the chat.
 | Feature | What it does | Needs |
 |---|---|---|
 | [Observe](docs/features/observe.md) | A recording becomes pre-filled ratings, a guide for the feedback conversation, and a report for the teacher | `OBSERVE_ENABLED=true` + a roster |
+| [Jugnu](docs/features/jugnu.md) | A reading and maths test a child takes on a phone, while a firefly explains each part out loud. Runs on its own: `node jugnu/server.js` ([guided demo](https://hellorumi.ai/jugnu/demo/index.html)) | nothing · AI marking of read-aloud answers needs `OPENROUTER_API_KEY` |
 | [Morning brief](docs/features/morning-brief.md) | One thread each morning on how the programme is doing, every school worst-first | `BRIEF_RECIPIENTS` |
 | [Teacher nudges](docs/features/teacher-nudges.md) | One friendly check-in when a teacher goes quiet | `TEACHER_NUDGES_ENABLED` |
 | [Teacher portal](docs/features/teacher-portal.md) | Teachers and coaches sign in with their phone number | `PORTAL_URL` |

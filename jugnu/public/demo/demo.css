@@ -1,0 +1,175 @@
+/* The demo page: a phone that runs a real test, and a note beside it for every step.
+   Same colours as Jugnu's own screens: navy ink on warm paper, one amber accent. System font, nothing from elsewhere.
+   Phone first: one column (the phone, then the note). From 900px: two columns (the phone, and the steps and note). */
+
+:root{
+  --ink:#001F3F;--ink-2:#3A4A5E;--paper:#FFF8EC;--card:#FFFFFF;--line:#EADBC2;
+  --accent:#F2A516;--accent-d:#8A5A00;--accent-l:#FFEBC2;
+  --f:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  /* heights the phone's own height is worked out from */
+  --top-h:52px;--rail-h:34px;--who-h:42px;--peek-h:140px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f);font-size:16px;line-height:1.5}
+h1,h2,h3,p,ol,pre{margin:0}
+ol{padding:0;list-style:none}
+a{color:var(--ink);text-underline-offset:3px}
+button{font:inherit;color:inherit}
+[hidden]{display:none !important}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+
+.skip-link{position:absolute;left:8px;top:-60px;z-index:20;background:var(--ink);color:#fff;padding:10px 14px;border-radius:10px}
+.skip-link:focus{top:8px}
+
+/* ---------- the bar at the top ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:var(--top-h);padding:6px 12px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:6px;min-width:0}
+.brand img{width:34px;height:34px;flex:0 0 auto;object-fit:contain}
+.brand h1{font-size:19px;line-height:1.1;letter-spacing:-.01em;white-space:nowrap}
+.brand-demo{display:none;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-d);background:var(--accent-l);border-radius:999px;padding:2px 8px;vertical-align:middle;margin-left:2px}
+.tagline{display:none;color:var(--ink-2);font-size:15px;margin-top:2px}
+.tools{display:flex;gap:6px;flex:0 0 auto}
+.tool{display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:6px 9px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font-size:13px;font-weight:600;line-height:1.2;cursor:pointer;white-space:nowrap}
+.tool:hover{border-color:var(--ink)}
+.ico{flex:0 0 auto;fill:currentColor;stroke:none}
+.ico .wave{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tool .ico-off{display:none}
+.tool[aria-pressed=true]{background:var(--accent-l);border-color:var(--accent)}
+.tool[aria-pressed=true] .ico-on{display:none}
+.tool[aria-pressed=true] .ico-off{display:block}
+@media (min-width:420px){.brand-demo{display:inline-block}}
+
+/* ---------- the steps ---------- */
+.rail{padding:6px 12px 4px;min-height:var(--rail-h)}
+.rail ol{display:flex;align-items:center}
+.rail li{flex:1 1 0;display:flex;align-items:center;min-width:0;font-size:14px;color:var(--ink-2)}
+.rail li:last-child{flex:0 0 auto}
+.rail .n{flex:0 0 auto;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;line-height:1;border:1.5px solid var(--line);background:var(--card);color:var(--ink-2)}
+.rail li::after{content:"";flex:1 1 auto;height:2px;background:var(--line);margin:0 3px}
+.rail li:last-child::after{display:none}
+.rail .label{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.rail li.is-done .n{background:var(--ink);border-color:var(--ink);color:#fff}
+.rail li.is-done::after{background:var(--ink)}
+.rail li.is-now .n{background:var(--accent);border-color:var(--accent);color:var(--ink);box-shadow:0 0 0 4px var(--accent-l)}
+.rail li.is-off .n{border-style:dashed;opacity:.6}
+
+/* ---------- the phone ---------- */
+.device{min-width:0}
+.who{display:flex;align-items:center;gap:8px;height:var(--who-h);padding:3px 12px;font-size:13px;line-height:1.3;color:var(--ink-2);border-top:1px solid var(--line)}
+.who-dot{flex:0 0 auto;width:10px;height:10px;border-radius:50%;border:2px solid var(--ink-2)}
+.who.is-child .who-dot{background:var(--accent);border-color:var(--accent)}
+.who-mic{display:none}
+/* while a real test would be recording: the stand-in line, with a crossed-out microphone */
+.who.is-rec{background:var(--accent-l);color:var(--ink);font-weight:600}
+.who.is-rec .who-dot{display:none}
+.who.is-rec .who-mic{display:block}
+.phone{width:100%;background:var(--ink);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.screen{position:relative;width:100%;overflow:hidden;background:var(--paper);
+  height:clamp(500px,calc(100vh - var(--top-h) - var(--rail-h) - var(--who-h) - var(--peek-h)),680px);
+  height:clamp(500px,calc(100dvh - var(--top-h) - var(--rail-h) - var(--who-h) - var(--peek-h)),680px)}
+.screen iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;display:block;background:var(--paper)}
+/* The child's screen. When the frame is too short for the test's screens, it is drawn at the height they need and
+   scaled down to fit, like a picture of a taller phone, centred in the frame (demo.js sets --s, the scale, and --w,
+   the width it is drawn at; --s 1 and --w 100% = not scaled). */
+.stage-box{--s:1;--w:100%;position:absolute;top:0;bottom:0;left:50%;width:calc(var(--w) * var(--s));transform:translateX(-50%);overflow:hidden}
+.stage-box iframe{width:var(--w);height:calc(100% / var(--s));transform:scale(var(--s));transform-origin:0 0}
+/* Where the coach presses and holds: a ring over the corner, shown on the hand-back step. It takes no taps. */
+.corner{position:absolute;top:0;left:0;width:calc(64px * var(--s));height:calc(64px * var(--s));pointer-events:none;z-index:2}
+.corner::before{content:"";position:absolute;inset:14%;border-radius:50%;border:3px dashed var(--accent-d);animation:corner 1.6s ease-in-out infinite}
+@keyframes corner{0%,100%{transform:scale(.82);opacity:.55}50%{transform:scale(1);opacity:1}}
+
+/* ---------- the note ---------- */
+.side{min-width:0;display:flex;flex-direction:column;gap:12px;padding:8px 10px 8px}
+.note{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:16px;padding:8px 12px 14px}
+.note:focus{outline:none}
+.note-head{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;min-height:44px}
+.note-name{min-width:0}
+.note-head .btn{flex:0 0 auto}
+.note-step{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-d);line-height:1.3}
+.note h2{font-size:18px;line-height:1.2;letter-spacing:-.01em}
+/* on a phone each part's label runs into its first line, to save a line under the phone frame */
+.note-part{margin-top:8px}
+.note-part h3{display:inline;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent-d);margin-right:4px}
+.note-part h3::after{content:":"}
+.note-part p{display:inline}
+.note-body p{font-size:15px;line-height:1.45}
+.note-demo{margin-top:12px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.note-body .note-demo{font-size:15px}
+.note-demo b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-d)}
+.note.is-new .note-body{animation:fresh .5s ease-out}
+@keyframes fresh{from{opacity:.25;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+.btn{min-height:44px;padding:8px 14px;border-radius:14px;border:0;background:var(--accent);color:var(--ink);font-size:15px;font-weight:700;line-height:1.2;cursor:pointer}
+.btn:hover{filter:brightness(1.04)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.55;cursor:default;transform:none;filter:none}
+.btn.is-quiet{background:var(--card);box-shadow:inset 0 0 0 1.5px var(--ink)}
+
+.privacy{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.45;color:var(--ink-2);padding:0 2px}
+.privacy .ico{margin-top:1px}
+
+/* ---------- after the demo ---------- */
+.end{display:flex;flex-direction:column;gap:12px}
+.end-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.end-card h2{font-size:19px;line-height:1.25}
+.end-card pre{padding:12px 14px;background:var(--ink);color:#fff;border-radius:12px;overflow-x:auto;font-family:var(--mono);font-size:14px;line-height:1.5}
+.end-card code{font-family:var(--mono)}
+.soft{color:var(--ink-2);font-size:15px}
+.code-link{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:14px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none}
+.code-link:hover{text-decoration:underline}
+.code-link:focus-visible{outline-color:var(--accent-d)}
+.path{font-family:var(--mono);font-size:.9em;background:var(--accent-l);border-radius:6px;padding:1px 5px;overflow-wrap:anywhere}
+
+.foot{text-align:center;font-size:14px;color:var(--ink-2);padding:12px 16px 28px}
+.noscript{margin:16px;padding:12px 14px;border-radius:12px;background:var(--accent-l)}
+
+/* ---------- a tablet: the phone gets its frame ---------- */
+@media (min-width:520px){
+  .who{border-top:0;justify-content:center;max-width:410px;margin:0 auto 6px;border-radius:12px;padding:3px 12px}
+  .phone{width:min(410px,100%);margin:0 auto;border:10px solid var(--ink);border-radius:38px;overflow:hidden;box-shadow:0 18px 40px rgba(0,31,63,.16)}
+  .screen{border-radius:28px;height:clamp(560px,calc(100vh - var(--top-h) - var(--rail-h) - var(--who-h) - var(--peek-h) - 20px),720px);height:clamp(560px,calc(100dvh - var(--top-h) - var(--rail-h) - var(--who-h) - var(--peek-h) - 20px),720px)}
+  .rail{max-width:560px;margin:0 auto;width:100%}
+  .side{max-width:640px;margin:0 auto;width:100%;padding-top:14px}
+  .top{padding:8px 20px}
+  .tool{font-size:14px;padding:6px 12px}
+}
+
+/* ---------- a wide screen: the phone on the left, the steps and the note on the right ---------- */
+@media (min-width:900px){
+  :root{--top-h:76px}
+  .top{padding:12px 32px}
+  .brand{gap:12px}
+  .brand img{width:48px;height:48px}
+  .brand h1{font-size:26px}
+  .brand-demo{font-size:13px;margin-left:6px}
+  .tagline{display:block}
+  .page{display:grid;grid-template-columns:minmax(380px,430px) minmax(0,520px);grid-template-areas:"device rail" "device side";grid-template-rows:auto 1fr;justify-content:center;column-gap:56px;padding:22px 32px 8px;align-items:start}
+  .device{grid-area:device;position:sticky;top:12px}
+  .rail{grid-area:rail;max-width:none;margin:0;padding:0 0 14px}
+  .side{grid-area:side;max-width:none;margin:0;padding:0}
+  .rail ol{flex-direction:column;align-items:stretch;gap:2px}
+  .rail li,.rail li:last-child{flex:0 0 auto;gap:10px;padding:3px 0}
+  .rail li::after{display:none}
+  .rail .label{position:static;width:auto;height:auto;margin:0;overflow:visible;clip-path:none;white-space:normal}
+  .rail li.is-now{color:var(--ink);font-weight:700}
+  .rail li.is-done{color:var(--ink)}
+  .rail li.is-now .n{box-shadow:0 0 0 3px var(--accent-l)}
+  .screen{height:clamp(560px,calc(100vh - var(--top-h) - 120px),740px)}
+  .note{padding:14px 20px 20px}
+  .note h2{font-size:24px;margin-top:2px}
+  .note-step{font-size:13px}
+  .note-part{margin-top:12px}
+  .note-part h3{display:block;font-size:13px;letter-spacing:.02em;text-transform:none;color:var(--ink-2);margin:0}
+  .note-part h3::after{content:none}
+  .note-part p{display:block}
+  .note-body p{font-size:17px;line-height:1.5}
+  .note-body .note-demo{font-size:16px}
+  .foot{padding-top:20px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+}

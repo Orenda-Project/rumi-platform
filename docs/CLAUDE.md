@@ -1,7 +1,7 @@
 # docs — Public docs: architecture, customization, setup guides, feature pages, Flow JSON
 Full index: `CLAUDE.index.md`
 
-<!-- kg:meta repo=rumi-platform dir=docs kg=6bf3d7c224b5 gen=37563ff68c79 overflow=3 rendered=2026-12-04 kg.py=1.1.0 -->
+<!-- kg:meta repo=rumi-platform dir=docs kg=a779af3e6adc gen=37563ff68c79 overflow=3 rendered=2026-12-30 kg.py=1.1.0 -->
 
 ## Entry points
 - `architecture.md` — system overview

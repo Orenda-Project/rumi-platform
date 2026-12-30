@@ -33,6 +33,7 @@ const SOURCE_ROOTS = [
   path.join(ROOT, 'dashboard'),
   path.join(ROOT, 'portal'),
   path.join(ROOT, 'scripts'),
+  path.join(ROOT, 'jugnu'),
 ];
 
 const SCANNED_EXTS = new Set(['.js', '.ts', '.json', '.html']);

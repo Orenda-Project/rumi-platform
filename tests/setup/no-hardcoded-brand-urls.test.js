@@ -33,6 +33,7 @@ const SOURCE_ROOTS = [
   path.join(ROOT, 'dashboard'),
   path.join(ROOT, 'portal'),
   path.join(ROOT, 'scripts'),
+  path.join(ROOT, 'jugnu'),
 ];
 
 // File extensions we scan inside source roots.

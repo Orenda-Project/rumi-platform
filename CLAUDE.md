@@ -35,7 +35,7 @@ Architecture, cost, monitoring: [docs/architecture.md](docs/architecture.md) · 
   recorded in `schema_versions`).
 
 ## Map (generated)
-<!-- kg:map repo=rumi-platform gen=9ce21ef157d0 -->
+<!-- kg:map repo=rumi-platform gen=b54e03149c71 -->
 | dir | what it is |
 |---|---|
 | `.claude/` | Claude Code config and agent skills for working on this open-source repo → `.claude/CLAUDE.md` |
@@ -48,6 +48,7 @@ Architecture, cost, monitoring: [docs/architecture.md](docs/architecture.md) · 
 | `dashboard/` | Operator dashboard (Express + EJS) and teacher-portal API, one deployable → `dashboard/CLAUDE.md` |
 | `docs/` | Public docs: architecture, customization, setup guides, feature pages, Flow JSON → `docs/CLAUDE.md` |
 | `infrastructure/` | Install-time infra: DB schema and migrations, scripts, local stack, Railway → `infrastructure/CLAUDE.md` |
+| `jugnu/` | (no door; 602 files) |
 | `kg/` | (no door; 21 files) |
 | `pinokio/` | One-click Pinokio launcher: install, setup, start, update scripts, GUI wizard → `pinokio/CLAUDE.md` |
 | `portal/` | Open-source teacher portal: React/Vite SPA, also wrapped as an Android app → `portal/CLAUDE.md` |

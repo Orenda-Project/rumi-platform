@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Jugnu: results</title>
+<link rel="icon" href="/wq/jugnu_hello.webp">
+<link rel="stylesheet" href="./coach.css">
+<script defer src="./results.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <img class="top-pic" id="pic" src="/wq/jugnu_celebrate.webp" alt="" width="84" height="84">
+    <div class="who">
+      <h1 id="who">Results</h1>
+      <p class="who-sub" id="who-sub"></p>
+    </div>
+  </header>
+
+  <p id="load-fail" class="note note-warn" role="alert" hidden></p>
+
+  <section class="card" id="saving" hidden>
+    <div class="saving"><span class="spin" aria-hidden="true"></span><p id="saving-say" role="status" aria-live="polite">Saving the test…</p></div>
+    <p class="hint">Keep this page open. If the internet dropped during the test, the phone sends the rest now.</p>
+  </section>
+
+  <section class="card" id="marking" hidden>
+    <div id="marking-body"></div>
+  </section>
+
+  <section class="card" id="tasks" hidden aria-labelledby="tasks-h">
+    <h2 id="tasks-h">Each task</h2>
+    <div id="tasks-body"></div>
+  </section>
+
+  <div class="row">
+    <a class="go" href="/coach/" style="text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center">Start another test</a>
+    <button class="plain" id="delete" type="button" hidden>Delete this test and its recordings</button>
+  </div>
+
+  <footer class="foot">
+    <p><a href="/coach/">All tests</a> · <a href="/coach/about.html">What Jugnu keeps, and what it sends</a></p>
+  </footer>
+</main>
+</body>
+</html>

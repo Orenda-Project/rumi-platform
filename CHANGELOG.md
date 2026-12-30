@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+**Jugnu: a reading and maths test a child takes on a phone. Runs with one command and no accounts.**
+
 **The exam checker reads and grades with one vision model, in two calls, and needs no key of its own.**
 
 > **Upgrade notes.** Existing Supabase deployments: run `node infrastructure/scripts/migrate.js` (migration
@@ -17,6 +19,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 > optional settings: `EXAM_CHECKER_MODEL` (default `google/gemini-3.5-flash`) and `EXAM_CHECKER_HARD_MODEL` (default
 > `google/gemini-3.1-pro-preview`). The exam checker is now on wherever the core LLM key is set; `EXAM_CHECKER_ENABLED=false`
 > or `RUMI_FEATURE_EXAM_OCR=off` still turns it off.
+
+### Added
+
+- **Jugnu** ([docs/features/jugnu.md](docs/features/jugnu.md), folder [`jugnu/`](jugnu/)). A coach starts a test and
+  hands the phone to a child; a firefly called Jugnu speaks every instruction; the child does a practice item, then
+  reads aloud, taps or types. Tap and typed answers are marked on the phone. Read-aloud answers are recorded and, with
+  `OPENROUTER_API_KEY` and `ffmpeg`, marked by an AI model. `node jugnu/server.js` (or `npm run jugnu`) starts it:
+  Node 22 alone, no `npm install`, no database, no bot. Tests and recordings are plain files in `jugnu/data/`.
+- **The child's page is the engine that runs in our own programmes, unchanged in code.** The local app answers the
+  same calls from files. To send results to your own system, write another "sink" (three calls).
+- **A starter test in English and Urdu, written for this release**, in files you can edit (`jugnu/content/`,
+  `node jugnu/build-test.js`). It has not been piloted and its Urdu needs a native reader's check: it is for trying
+  the tool. The items used in our own programmes are not included, because some belong to partners.
+- **A guided demo** (`jugnu/public/demo/`, also at `/demo/` on the local app): a test as a coach sees it, with a note
+  beside each step on how it works. No microphone, nothing stored. `node jugnu/build-demo.js <dir>` writes a copy that
+  runs as plain files on any website.
+- **`--phone`** opens a private https link (Cloudflare quick tunnel) and shows a code to scan, because a phone only
+  allows its microphone on https. Anything reachable from outside the computer needs an access code.
+- New optional settings, all in `.env.template`: `JUGNU_PORT`, `JUGNU_HOST`, `JUGNU_DATA_DIR`, `JUGNU_CONTENT_DIR`,
+  `JUGNU_PUBLIC_URL`, `JUGNU_ACCESS_CODE`, `JUGNU_MODEL`.
+
+> **How far to trust the AI marks.** An earlier version of the marking was checked against trained graders: close
+> enough for a large group's average, not close enough to judge one child. The version here is newer and has not yet
+> been checked the same way. See the feature page.
 
 ### Changed
 

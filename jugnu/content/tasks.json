@@ -1,0 +1,1146 @@
+{
+  "about": [
+    "The task list of the starter test: for each task how the child answers, the timer, the stop rule and the words Jugnu says.",
+    "The items themselves are in the files of the items folder (see items_folder). Edit those to change letters, words, stories and sums.",
+    "After any change run: node jugnu/build-test.js",
+    "The starter test has NOT been piloted or equated. It is for trying the tool, not for reporting children's levels."
+  ],
+  "test": {
+    "id": "sa.coach.G3.A",
+    "form": "coach.G3.A",
+    "surface": "coach",
+    "set": "A",
+    "grades": [3],
+    "version": "jugnu-starter-v1"
+  },
+  "items_folder": "starter",
+  "voice_about": "Folders under jugnu/public/sa/ where recorded clips are looked for. voice_sets: Jugnu's lines, the first folder that has the clip wins. sound_sets: the letter sounds of the listen-and-tap tasks, kept apart because a letter's sound and its name can be written the same way.",
+  "voice_sets": ["v4", "v5"],
+  "sound_sets": ["v5"],
+  "blocks": {
+    "B1": {
+      "name": {
+        "en": "Urdu reading",
+        "ur": "اردو پڑھنا"
+      },
+      "tasks": [
+        "ur.letter_names5",
+        "ur.letter_pick10",
+        "ur.words4",
+        "ur.story_w3",
+        "ur.story_comp_w3"
+      ]
+    },
+    "B2": {
+      "name": {
+        "en": "English reading",
+        "ur": "انگریزی پڑھنا"
+      },
+      "tasks": [
+        "en.letter_names5",
+        "en.letter_pick10",
+        "en.words4",
+        "en.story_w3",
+        "en.story_comp_w3"
+      ]
+    },
+    "B4": {
+      "name": {
+        "en": "Maths: numbers",
+        "ur": "ریاضی: نمبر"
+      },
+      "tasks": [
+        "ma.number_id8",
+        "ma.discrimination",
+        "ma.missing"
+      ]
+    },
+    "B5": {
+      "name": {
+        "en": "Maths: sums",
+        "ur": "ریاضی: سوال"
+      },
+      "tasks": [
+        "ma.add1",
+        "ma.sub1",
+        "ma.add2",
+        "ma.sub2",
+        "ma.word_problems"
+      ]
+    }
+  },
+  "ui_about": "Switches the child's page reads from the built test file. The names are fixed by the page; change a value only if you know what the page does with it.",
+  "ui": {
+    "one_at_a_time": true,
+    "passage_punct": true,
+    "voice_gate_v2": true,
+    "comp_all_questions": true,
+    "cell_pace": true,
+    "section_recording": true,
+    "cell_next_only": true,
+    "auto_child_last_word": true,
+    "ur_fit": true,
+    "auto_no_last_word": true,
+    "back_button": true,
+    "end_test_restart": true,
+    "end_section": true,
+    "silence_repeat": true,
+    "incomplete_move_on": true,
+    "say_then_next": true,
+    "story_scroll": true,
+    "audio_gated_next": true,
+    "tick_prompt": true,
+    "r8_reading_no_done": true,
+    "r8_comp_wait_next": true,
+    "r8_practice_autoplay": true,
+    "r8_latin_digits": true,
+    "r8_missing_number": true,
+    "r8_layout": true,
+    "r8_story_snap": true,
+    "r8_nudges": true,
+    "r8_highlight": true,
+    "r8_lang_switch": true,
+    "r8_reading_position": true,
+    "r8_timeup_continue": true,
+    "r8_counts": true,
+    "r8_ios_mic": true,
+    "r9_audio": true,
+    "r9_question_time": true,
+    "r9_comp_text": true,
+    "r9_scroll_cue": true,
+    "r10_hint_once": true,
+    "r10_practice_next": true,
+    "r10_urdu_fit": true,
+    "r10_number_fit": true,
+    "r10_bigger_audio": true,
+    "r10_practice_gap": true,
+    "r12_intro_once": true,
+    "r20_auto_end_section": true,
+    "r28_letter_pick": true,
+    "r28_ceiling": true,
+    "r28_cue_guard": true,
+    "r28_toggle_fit": true,
+    "r28_check_fit": true,
+    "r28_end_task_copy": true,
+    "r13_oral_rule": 2,
+    "r20_silence_stop": 2,
+    "r29_story_read_on": 180,
+    "voice_stream": true
+  },
+  "sound_check": {
+    "about": "The sound check before the test: Jugnu names one of two pictures and the child taps it.",
+    "words": [
+      {
+        "pic": "🐱",
+        "en": "cat",
+        "ur": "بلی"
+      },
+      {
+        "pic": "☀️",
+        "en": "sun",
+        "ur": "سورج"
+      },
+      {
+        "pic": "🐟",
+        "en": "fish",
+        "ur": "مچھلی"
+      },
+      {
+        "pic": "⚽",
+        "en": "ball",
+        "ur": "گیند"
+      },
+      {
+        "pic": "🥭",
+        "en": "mango",
+        "ur": "آم"
+      },
+      {
+        "pic": "🏠",
+        "en": "house",
+        "ur": "گھر"
+      }
+    ]
+  },
+  "lines_about": "Words Jugnu says outside any one task. The names on the left are fixed by the page.",
+  "lines": {
+    "welcome": {
+      "en": "Hello, my friend! This is not an exam. Jugnu will play games with you. Listen carefully and do your best.",
+      "ur": "السلام علیکم پیارے دوست! یہ نمبروں والا امتحان نہیں ہے۔ آئیں، لفظوں اور گنتی کے کھیل کھیلیں! دھیان سے سنیں اور پوری کوشش کریں۔"
+    },
+    "audio_check": {
+      "en": "Can you hear Jugnu? Tap the picture Jugnu says.",
+      "ur": "کیا جگنو کی آواز آ رہی ہے؟ جگنو جس تصویر کا نام لے، اسے دبائیں!"
+    },
+    "audio_fail": {
+      "en": "Ask for help with the headphones, then try again.",
+      "ur": "آواز نہیں آ رہی؟ کوچ سے ہیڈ فون ٹھیک کروائیں، پھر دوبارہ سنیں۔"
+    },
+    "section_urdu": {
+      "en": "My friend, now some Urdu reading.",
+      "ur": "پیارے دوست، اب کچھ اردو پڑھتے ہیں۔"
+    },
+    "section_english": {
+      "en": "My friend, now some English reading.",
+      "ur": "پیارے دوست، اب کچھ انگریزی پڑھتے ہیں۔"
+    },
+    "section_maths": {
+      "en": "My friend, now some number games.",
+      "ur": "پیارے دوست، اب گنتی کے کچھ کھیل کھیلتے ہیں۔"
+    },
+    "end": {
+      "en": "All done, my friend! Thank you. Please give the phone back to your teacher.",
+      "ur": "شاباش پیارے دوست! سارے کھیل ختم ہو گئے۔ اب فون اپنے ٹیچر کو واپس دے دیں۔"
+    },
+    "oral_practice": {
+      "en": "Let us practise answering out loud. Say: one, two, three.",
+      "ur": "آئیں، اونچی آواز میں جواب دینے کی مشق کریں۔ کہیں: ایک، دو، تین۔"
+    },
+    "oral_heard": {
+      "en": "I heard you!",
+      "ur": "مجھے سنائی دیا!"
+    },
+    "mic_check": {
+      "en": "Say: one, two, three.",
+      "ur": "کہیں: ایک، دو، تین۔"
+    },
+    "mic_check_ask": {
+      "en": "Did you hear yourself?",
+      "ur": "کیا آپ کو اپنی آواز سنائی دی؟"
+    },
+    "mercy": {
+      "en": "If reading is hard, tap the star.",
+      "ur": "پڑھنا مشکل لگے؟ تو اسٹار کو دبائیں۔"
+    },
+    "voice_not_ready": {
+      "en": "Voice not ready",
+      "ur": "آواز ابھی تیار نہیں"
+    },
+    "keypad_warmup": {
+      "en": "Type any numbers you like. Tap Done when you are ready.",
+      "ur": "کوئی بھی نمبر لکھیں۔ لکھ لیں تو \"ہو گیا\" کو دبائیں۔"
+    },
+    "done": {
+      "en": "Done",
+      "ur": "ہو گیا"
+    },
+    "right": {
+      "en": "That’s right!",
+      "ur": "بالکل ٹھیک!"
+    },
+    "try_again": {
+      "en": "Try again.",
+      "ur": "ایک بار پھر کوشش کریں۔"
+    },
+    "shown": {
+      "en": "This is the right one.",
+      "ur": "یہ والا ٹھیک ہے۔"
+    },
+    "mic_skip_say": {
+      "en": "If the microphone is not working, tap Skip.",
+      "ur": "اگر مائیک کام نہیں کر رہا تو \"چھوڑ دیں\" کا بٹن دبائیں۔"
+    },
+    "warm_title": {
+      "en": "Pop the bubbles!",
+      "ur": "بلبلے پھوڑیں!"
+    },
+    "last_word": {
+      "en": "Tap the last word you read",
+      "ur": "آخری پڑھا ہوا لفظ دبائیں"
+    },
+    "all_done": {
+      "en": "All done, my friend!",
+      "ur": "سب ہو گیا پیارے دوست!"
+    },
+    "back_wait": {
+      "en": "Your island is saved on this phone. It will go when the internet is back.",
+      "ur": "آپ کا جزیرہ اس فون پر محفوظ ہے۔ انٹرنیٹ آتے ہی چلا دیا جائے گا۔"
+    },
+    "mic_skip_task": {
+      "en": "No microphone, so we skip this part",
+      "ur": "مائیک نہیں ملا۔ کوئی بات نہیں، اگلے کھیل پر چلتے ہیں"
+    },
+    "give_coach": {
+      "en": "My friend, give the phone back to the coach.",
+      "ur": "پیارے دوست، اب فون کوچ کو واپس دے دیں۔"
+    },
+    "please_go_on": {
+      "en": "Please go on.",
+      "ur": "آگے چلیں۔"
+    },
+    "silence_repeat": {
+      "en": "Jugnu could not hear you. Say each answer out loud. Let us do this part again.",
+      "ur": "جگنو آپ کی آواز نہیں سن سکا۔ ہر جواب اونچی آواز میں بولیں۔ آئیے یہ حصہ دوبارہ کرتے ہیں۔"
+    },
+    "r7_say_next": {
+      "en": "Say each one out loud, then press Next.",
+      "ur": "ہر ایک کو اونچی آواز میں بولیں، پھر «آگے» کا بٹن دبائیں۔"
+    },
+    "r7_say_done": {
+      "en": "Say your answer out loud, then press Done.",
+      "ur": "اپنا جواب اونچی آواز میں بتائیں، پھر «ہو گیا» کا بٹن دبائیں۔"
+    },
+    "r7_say_next_q": {
+      "en": "Say your answer out loud, then press Next.",
+      "ur": "اپنا جواب اونچی آواز میں بتائیں، پھر «آگے» کا بٹن دبائیں۔"
+    },
+    "r7_scroll": {
+      "en": "The story goes on below. Slide the page up with your finger to read all of it.",
+      "ur": "کہانی نیچے بھی ہے۔ پوری کہانی پڑھنے کے لیے صفحے کو انگلی سے اوپر کھسکائیں۔"
+    },
+    "r7_type_tick": {
+      "en": "Type the number, then press the tick.",
+      "ur": "نمبر لکھیں، پھر صحیح کے نشان والا بٹن دبائیں۔"
+    },
+    "r9_scroll_cue": {
+      "en": "There is more below. Move the screen up with your finger to see it.",
+      "ur": "نیچے اور بھی ہے۔ دیکھنے کے لیے انگلی سے اسکرین کو اوپر کی طرف سرکائیں۔"
+    }
+  },
+  "shared_lines_about": "Lines many tasks say in the same words. A task lists the ones it says under shared_lines.",
+  "shared_lines": {
+    "practice_intro": {
+      "en": "First, let us practise.",
+      "ur": "پہلے مشق کرتے ہیں۔"
+    },
+    "practice_right": {
+      "en": "Yes! Well done.",
+      "ur": "شاباش! بالکل ٹھیک۔"
+    },
+    "practice_wrong": {
+      "en": "Not quite. Please listen and try again.",
+      "ur": "یہ والا نہیں۔ دوبارہ سنیں۔"
+    },
+    "test_intro": {
+      "en": "Now it is your turn. Jugnu will not say if an answer is right until the end.",
+      "ur": "اب آپ کی باری ہے۔ جگنو آخر تک نہیں بتائے گا کہ جواب صحیح ہے یا نہیں۔"
+    },
+    "begin": {
+      "en": "Ready? Begin.",
+      "ur": "تیار ہو جائیں تو \"چلیں\" کا بٹن دبائیں۔"
+    },
+    "replay": {
+      "en": "Please listen and try again.",
+      "ur": "دوبارہ سنیں۔"
+    },
+    "time_up": {
+      "en": "Time is up. Well done for trying.",
+      "ur": "رک جائیں۔ کوشش کرنے پر شاباش۔"
+    },
+    "early_stop": {
+      "en": "Thank you! Let us go on to the next one.",
+      "ur": "شکریہ! اب اگلے حصے کی طرف چلتے ہیں۔"
+    },
+    "after": {
+      "en": "Good effort, my friend! Let us go on to the next part.",
+      "ur": "شاباش پیارے دوست! اب اگلے حصے کی طرف چلتے ہیں۔"
+    },
+    "hand_back": {
+      "en": "Well done! Please give the phone back to your teacher.",
+      "ur": "شاباش! اب فون واپس اپنے ٹیچر کو دے دیں۔"
+    }
+  },
+  "item_lines_about": "Short lines Jugnu builds around an item in practice. {n}, {a} and {b} are replaced by the numbers; the letter, sound or word follows the lines that end with a colon.",
+  "item_lines": {
+    "letter_name_is": {
+      "en": "The name of this letter is:",
+      "ur": "اس حرف کا نام ہے:"
+    },
+    "letter_sound_is": {
+      "en": "The sound of this letter is:",
+      "ur": "اس حرف کی آواز ہے:"
+    },
+    "word_is": {
+      "en": "This word is:",
+      "ur": "یہ لفظ ہے:"
+    },
+    "number_is": {
+      "en": "This number is:",
+      "ur": "یہ نمبر ہے:"
+    },
+    "right_answer": {
+      "en": "That is right, {n}.",
+      "ur": "بالکل ٹھیک، {n}۔"
+    },
+    "answer_is": {
+      "en": "The answer is {n}.",
+      "ur": "جواب {n} ہے۔"
+    },
+    "right_bigger": {
+      "en": "That is right, {n} is bigger.",
+      "ur": "بالکل ٹھیک، {n} بڑا ہے۔"
+    },
+    "bigger_is": {
+      "en": "The bigger number is {n}.",
+      "ur": "بڑا نمبر {n} ہے۔"
+    },
+    "right_missing": {
+      "en": "That is right, {n}.",
+      "ur": "بالکل ٹھیک، {n}۔"
+    },
+    "missing_is": {
+      "en": "The number {n} goes here.",
+      "ur": "یہاں {n} آئے گا۔"
+    },
+    "plus": {
+      "en": "{a} plus {b}",
+      "ur": "{a} جمع {b}"
+    },
+    "minus": {
+      "en": "{a} minus {b}",
+      "ur": "{a} منفی {b}"
+    }
+  },
+  "tasks": [
+    {
+      "id": "ur.letter_names5",
+      "child_does": "Sees one Urdu letter at a time and says its name aloud.",
+      "items_from": "reading.ur.json > letters",
+      "marking": "recorded on the phone; marked later by the AI model",
+      "title": {
+        "en": "Letter names",
+        "ur": "حروف کے نام"
+      },
+      "family": "egra",
+      "subtask": "letter_name_identification",
+      "lang": "ur",
+      "kind": "grid",
+      "response": "record",
+      "present": "one_at_a_time",
+      "time_limit_s": 60,
+      "advance_after_s": 3,
+      "base_n": 5,
+      "direction": "rtl",
+      "legacy_block": null,
+      "stop": {},
+      "shared_lines": [
+        "practice_intro",
+        "begin",
+        "time_up",
+        "early_stop",
+        "after",
+        "hand_back"
+      ],
+      "script": {
+        "intro": {
+          "en": "Letters will come one at a time. Say the NAME of each letter out loud. Then click next. If you do not know a letter, click next.",
+          "ur": "ایک ایک کر کے حروف آئیں گے۔ ہر حرف کا نام بولیں، جیسے: \"بے\"۔ کوئی حرف نہ آتا ہو تو \"آگے\" کو دبائیں۔"
+        },
+        "test_intro": {
+          "en": "Now it's your turn. Say the name of each letter. Jugnu will just listen.",
+          "ur": "اب آپ کی باری! ہر حرف کا نام بولیں۔"
+        }
+      }
+    },
+    {
+      "id": "ur.letter_pick10",
+      "child_does": "Hears an Urdu letter sound and taps the letter among five.",
+      "items_from": "reading.ur.json > letter_sounds",
+      "marking": "marked on the phone at once",
+      "title": {
+        "en": "Letter sounds (listen and tap)",
+        "ur": "حروف کی آوازیں (سن کر چُنیں)"
+      },
+      "family": "egra",
+      "subtask": "letter_sound_identification",
+      "lang": "ur",
+      "kind": "pick",
+      "response": "tap",
+      "item_timeout_s": null,
+      "replay_at_s": 10,
+      "next_at_s": 15,
+      "direction": "rtl",
+      "legacy_block": null,
+      "stop": {},
+      "shared_lines": [
+        "practice_intro",
+        "test_intro",
+        "begin",
+        "after",
+        "hand_back"
+      ],
+      "script": {
+        "intro": {
+          "en": "Now a listening game. Jugnu will say an Urdu sound, like «بَ». Tap the letter for the first sound you hear. Tap the speaker to hear it again.",
+          "ur": "اب ایک سننے کا کھیل۔ جگنو ایک آواز بولے گا، جیسے «بَ»۔ جس حرف کی یہ آواز ہے اُس پر ٹیپ کریں۔ دوبارہ سننے کے لیے اسپیکر پر ٹیپ کریں۔"
+        }
+      }
+    },
+    {
+      "id": "ur.words4",
+      "child_does": "Sees one Urdu word at a time and reads it aloud.",
+      "items_from": "reading.ur.json > words",
+      "marking": "recorded on the phone; marked later by the AI model",
+      "title": {
+        "en": "Familiar words",
+        "ur": "جانے پہچانے الفاظ"
+      },
+      "family": "egra",
+      "subtask": "familiar_word_reading",
+      "lang": "ur",
+      "kind": "grid",
+      "response": "record",
+      "present": "one_at_a_time",
+      "time_limit_s": 60,
+      "advance_after_s": 3,
+      "base_n": 5,
+      "direction": "rtl",
+      "legacy_block": null,
+      "stop": {},
+      "shared_lines": [
+        "practice_intro",
+        "begin",
+        "time_up",
+        "early_stop",
+        "after",
+        "hand_back"
+      ],
+      "script": {
+        "intro": {
+          "en": "Words will come one at a time. Read the whole word out loud, then click next. If you do not know a word, click next.",
+          "ur": "ایک ایک کر کے الفاظ آئیں گے۔ ہر لفظ تیز آواز سے پڑھیں۔ توڑ توڑ کے مت پڑھیں، اگر کوئی لفظ نہ آتا ہو تو \"آگے\" کے بٹن کو دبائیں"
+        },
+        "test_intro": {
+          "en": "Now it is your turn to read each word out loud.",
+          "ur": "اب آپ کی باری! ہر لفظ کو اونچی آواز میں بولیں۔"
+        }
+      }
+    },
+    {
+      "id": "ur.story_w3",
+      "child_does": "Reads a short Urdu story aloud.",
+      "items_from": "reading.ur.json > story",
+      "marking": "recorded on the phone; marked later by the AI model",
+      "title": {
+        "en": "Story reading",
+        "ur": "کہانی پڑھنا"
+      },
+      "family": "egra",
+      "subtask": "oral_reading_fluency",
+      "lang": "ur",
+      "kind": "passage",
+      "response": "record",
+      "time_limit_s": 60,
+      "last_word_tap": true,
+      "mercy_after_s": 12,
+      "silence_stop_s": 20,
+      "legacy_block": null,
+      "stop": {
+        "first_sentence_min_correct": 1
+      },
+      "depends_on": {
+        "task": "ur.words4",
+        "skip_if_stop": "early_stop_first_line"
+      },
+      "shared_lines": [
+        "practice_intro",
+        "practice_right",
+        "practice_wrong",
+        "begin",
+        "replay",
+        "time_up",
+        "early_stop",
+        "after",
+        "hand_back"
+      ],
+      "script": {
+        "intro": {
+          "en": "Here is a short story. Read it out loud, starting with the first word. If you come to a word you do not know, skip it and continue with the next word. When you finish, there are some questions about the story.",
+          "ur": "یہ ایک چھوٹی کہانی ہے۔ اسے اونچی آواز سے پڑھیں، بیچ میں نہ رُکیں۔ جو لفظ نہ آئے، اسے چھوڑ دیں۔ کہانی کے آخر میں کچھ سوال ہوں گے۔"
+        },
+        "demo": {
+          "en": "When Jugnu says stop, tap the last word you read.",
+          "ur": "جب جگنو کہے رک جائیں، تو وہ آخری لفظ دبائیں جو آپ نے پڑھا۔"
+        },
+        "test_intro": {
+          "en": "Now it is your turn to read the story out loud.",
+          "ur": "اب کہانی کو اونچی آواز میں پڑھنے کی آپ کی باری ہے۔"
+        }
+      }
+    },
+    {
+      "id": "ur.story_comp_w3",
+      "child_does": "Hears (and sees) five questions about the Urdu story and answers aloud.",
+      "items_from": "reading.ur.json > story > questions",
+      "marking": "recorded on the phone; marked later by the AI model",
+      "title": {
+        "en": "Story questions",
+        "ur": "کہانی کے سوال"
+      },
+      "family": "egra",
+      "subtask": "reading_comprehension",
+      "lang": "ur",
+      "kind": "questions",
+      "response": "oral",
+      "question_timeout_s": 15,
+      "replay_max": 1,
+      "legacy_block": null,
+      "depends_on": {
+        "task": "ur.story_w3",
+        "upto_item": "last_word_tap"
+      },
+      "shared_lines": [
+        "practice_intro",
+        "practice_right",
+        "practice_wrong",
+        "begin",
+        "replay",
+        "time_up",
+        "early_stop",
+        "after",
+        "hand_back"
+      ],
+      "script": {
+        "intro": {
+          "en": "Now some questions about the story you just read. Listen to each question and say your answer out loud. You can answer in Urdu or English. If you get stuck, press Next to go on.",
+          "ur": "اب کہانی کے بارے میں کچھ سوال ہیں۔ ہر سوال غور سے سنیں اور اونچی آواز میں جواب دیں۔ جواب اردو یا انگریزی، کسی بھی زبان میں دیں۔ اگر جواب نہ آئے تو «آگے» دبا کر اگلے سوال پر جائیں۔"
+        },
+        "test_intro": {
+          "en": "Now it is your turn to answer the questions about the story.",
+          "ur": "اب کہانی کے بارے میں سوالوں کے جواب دینے کی آپ کی باری ہے۔"
+        }
+      }
+    },
+    {
+      "id": "en.letter_names5",
+      "child_does": "Sees one English letter at a time and says its name aloud.",
+      "items_from": "reading.en.json > letters",
+      "marking": "recorded on the phone; marked later by the AI model",
+      "title": {
+        "en": "Letter names",
+        "ur": "حروف کے نام"
+      },
+      "family": "egra",
+      "subtask": "letter_name_identification",
+      "lang": "en",
+      "kind": "grid",
+      "response": "record",
+      "present": "one_at_a_time",
+      "time_limit_s": 60,
+      "advance_after_s": 3,
+      "base_n": 5,
+      "direction": "ltr",
+      "legacy_block": null,
+      "stop": {},
+      "shared_lines": [
+        "practice_intro",
+        "begin",
+        "time_up",
+        "early_stop",
+        "after",
+        "hand_back"
+      ],
+      "script": {
+        "intro": {
+          "en": "Letters will come one at a time. Say the NAME of each letter out loud. Then click next. If you do not know a letter, click next.",
+          "ur": "ایک ایک کر کے حروف آئیں گے۔ ہر حرف کا نام بولیں اس کی آواز نہیں۔ حرف اونچی آواز میں بولیں، اگر کوئی حرف نہ آتا ہو تو \"آگے\" کو دبائیں۔"
+        },
+        "test_intro": {
+          "en": "Now it's your turn. Say the name of each letter. Jugnu will just listen.",
+          "ur": "اب آپ کی باری! ہر حرف کا نام تیز آواز میں بولیں۔"
+        }
+      }
+    },
+    {
+      "id": "en.letter_pick10",
+      "child_does": "Hears an English letter sound and taps the letter among five.",
+      "items_from": "reading.en.json > letter_sounds",
+      "marking": "marked on the phone at once",
+      "title": {
+        "en": "Letter sounds (listen and tap)",
+        "ur": "حروف کی آوازیں (سن کر چُنیں)"
+      },
+      "family": "egra",
+      "subtask": "letter_sound_identification",
+      "lang": "en",
+      "kind": "pick",
+      "response": "tap",
+      "item_timeout_s": null,
+      "replay_at_s": 10,
+      "next_at_s": 15,
+      "direction": "ltr",
+      "legacy_block": null,
+      "stop": {},
+      "shared_lines": [
+        "practice_intro",
+        "test_intro",
+        "begin",
+        "after",
+        "hand_back"
+      ],
+      "script": {
+        "intro": {
+          "en": "Now a listening game. Jugnu will say a sound, like /b/. Tap the letter for the first sound you hear. Tap the speaker to hear it again.",
+          "ur": "اب ایک سننے کا کھیل۔ جگنو انگریزی کی ایک آواز بولے گا، جیسے b کی آواز۔ جس حرف کی یہ آواز ہے اُس پر ٹیپ کریں۔ دوبارہ سننے کے لیے اسپیکر پر ٹیپ کریں۔"
+        }
+      }
+    },
+    {
+      "id": "en.words4",
+      "child_does": "Sees one English word at a time and reads it aloud.",
+      "items_from": "reading.en.json > words",
+      "marking": "recorded on the phone; marked later by the AI model",
+      "title": {
+        "en": "Familiar words",
+        "ur": "جانے پہچانے الفاظ"
+      },
+      "family": "egra",
+      "subtask": "familiar_word_reading",
+      "lang": "en",
+      "kind": "grid",
+      "response": "record",
+      "present": "one_at_a_time",
+      "time_limit_s": 60,
+      "advance_after_s": 3,
+      "base_n": 5,
+      "direction": "ltr",
+      "legacy_block": null,
+      "stop": {},
+      "shared_lines": [
+        "practice_intro",
+        "begin",
+        "time_up",
+        "early_stop",
+        "after",
+        "hand_back"
+      ],
+      "script": {
+        "intro": {
+          "en": "Words will come one at a time. Read the whole word out loud, then click next. If you do not know a word, click next.",
+          "ur": "ایک ایک کر کے الفاظ آئیں گے۔ ہر لفظ تیز آواز سے پڑھیں۔ توڑ توڑ کے مت پڑھیں، اگر کوئی لفظ نہ آتا ہو تو \"آگے\" کے بٹن کو دبائیں"
+        },
+        "test_intro": {
+          "en": "Now it is your turn to read each word out loud.",
+          "ur": "اب آپ کی باری! ہر لفظ کو اونچی آواز میں بولیں۔"
+        }
+      }
+    },
+    {
+      "id": "en.story_w3",
+      "child_does": "Reads a short English story aloud.",
+      "items_from": "reading.en.json > story",
+      "marking": "recorded on the phone; marked later by the AI model",
+      "title": {
+        "en": "Story reading",
+        "ur": "کہانی پڑھنا"
+      },
+      "family": "egra",
+      "subtask": "oral_reading_fluency",
+      "lang": "en",
+      "kind": "passage",
+      "response": "record",
+      "time_limit_s": 60,
+      "last_word_tap": true,
+      "mercy_after_s": 12,
+      "silence_stop_s": 20,
+      "legacy_block": null,
+      "stop": {
+        "first_sentence_min_correct": 1
+      },
+      "depends_on": {
+        "task": "en.words4",
+        "skip_if_stop": "early_stop_first_line"
+      },
+      "shared_lines": [
+        "practice_intro",
+        "practice_right",
+        "practice_wrong",
+        "begin",
+        "replay",
+        "time_up",
+        "early_stop",
+        "after",
+        "hand_back"
+      ],
+      "script": {
+        "intro": {
+          "en": "Here is a short story. Read it out loud, starting with the first word. If you come to a word you do not know, skip it and continue with the next word. When you finish, there are some questions about the story.",
+          "ur": "یہ ایک چھوٹی کہانی ہے۔ اسے اونچی آواز سے پڑھیں، بیچ میں نہ رُکیں۔ جو لفظ نہ آئے، اسے چھوڑ دیں۔ کہانی کے آخر میں کچھ سوال ہوں گے۔"
+        },
+        "demo": {
+          "en": "When Jugnu says stop, tap the last word you read.",
+          "ur": "جب جگنو کہے رک جائیں، تو وہ آخری لفظ دبائیں جو آپ نے پڑھا۔"
+        },
+        "test_intro": {
+          "en": "Now it is your turn to read the story out loud.",
+          "ur": "اب کہانی کو اونچی آواز میں پڑھنے کی آپ کی باری ہے۔"
+        }
+      }
+    },
+    {
+      "id": "en.story_comp_w3",
+      "child_does": "Hears (and sees) five questions about the English story and answers aloud.",
+      "items_from": "reading.en.json > story > questions",
+      "marking": "recorded on the phone; marked later by the AI model",
+      "title": {
+        "en": "Story questions",
+        "ur": "کہانی کے سوال"
+      },
+      "family": "egra",
+      "subtask": "reading_comprehension",
+      "lang": "en",
+      "kind": "questions",
+      "response": "oral",
+      "question_timeout_s": 15,
+      "replay_max": 1,
+      "legacy_block": null,
+      "depends_on": {
+        "task": "en.story_w3",
+        "upto_item": "last_word_tap"
+      },
+      "shared_lines": [
+        "practice_intro",
+        "practice_right",
+        "practice_wrong",
+        "begin",
+        "replay",
+        "time_up",
+        "early_stop",
+        "after",
+        "hand_back"
+      ],
+      "script": {
+        "intro": {
+          "en": "Now some questions about the story you just read. Listen to each question and say your answer out loud. You can answer in Urdu or English. If you get stuck, press Next to go on.",
+          "ur": "اب کہانی کے بارے میں کچھ سوال ہیں۔ ہر سوال غور سے سنیں اور اونچی آواز میں جواب دیں۔ جواب اردو یا انگریزی، کسی بھی زبان میں دیں۔ اگر جواب نہ آئے تو «آگے» دبا کر اگلے سوال پر جائیں۔"
+        },
+        "test_intro": {
+          "en": "Now it is your turn to answer the questions about the story.",
+          "ur": "اب کہانی کے بارے میں سوالوں کے جواب دینے کی آپ کی باری ہے۔"
+        }
+      }
+    },
+    {
+      "id": "ma.number_id8",
+      "child_does": "Sees one number at a time and says it aloud.",
+      "items_from": "maths.json > numbers",
+      "marking": "recorded on the phone; marked later by the AI model",
+      "title": {
+        "en": "Number identification",
+        "ur": "نمبر پہچاننا"
+      },
+      "family": "egma",
+      "subtask": "number_identification",
+      "lang": null,
+      "kind": "oral",
+      "response": "record",
+      "present": "one_at_a_time",
+      "time_limit_s": 60,
+      "advance_after_s": 5,
+      "base_n": 8,
+      "legacy_block": null,
+      "stop": {},
+      "shared_lines": [
+        "practice_intro",
+        "begin",
+        "time_up",
+        "early_stop",
+        "after",
+        "hand_back"
+      ],
+      "script": {
+        "intro": {
+          "en": "Numbers will appear one at a time. Say each number out loud. Then click next.",
+          "ur": "ایک ایک کر کے نمبر آئیں گے۔ ہر نمبر اونچی آواز میں بتائیں۔ پھر اگلے نمبر پر جائیں۔"
+        },
+        "test_intro": {
+          "en": "Now it is your turn to say each number.",
+          "ur": "اب ہر نمبر بتانے کی آپ کی باری ہے۔"
+        }
+      }
+    },
+    {
+      "id": "ma.discrimination",
+      "child_does": "Sees two numbers and taps the bigger one.",
+      "items_from": "maths.json > bigger",
+      "marking": "marked on the phone at once",
+      "title": {
+        "en": "Which is bigger",
+        "ur": "کون سا بڑا ہے"
+      },
+      "family": "egma",
+      "subtask": "quantity_discrimination",
+      "lang": null,
+      "kind": "choice",
+      "response": "tap",
+      "time_limit_s": null,
+      "item_timeout_s": null,
+      "replay_at_s": null,
+      "next_at_s": 15,
+      "legacy_block": "ma.discrimination",
+      "stop": {
+        "consecutive_errors": 4
+      },
+      "shared_lines": [
+        "practice_intro",
+        "practice_right",
+        "practice_wrong",
+        "test_intro",
+        "begin",
+        "replay",
+        "time_up",
+        "early_stop",
+        "after",
+        "hand_back"
+      ],
+      "script": {
+        "intro": {
+          "en": "Look at the two numbers. Tap the number that is bigger.",
+          "ur": "ان دو نمبروں کو دیکھیں۔ جو نمبر بڑا ہے، اسے دبائیں۔"
+        }
+      }
+    },
+    {
+      "id": "ma.missing",
+      "child_does": "Sees a row of numbers with one empty box and taps the number that belongs there.",
+      "items_from": "maths.json > missing",
+      "marking": "marked on the phone at once",
+      "title": {
+        "en": "Missing number",
+        "ur": "گمشدہ نمبر"
+      },
+      "family": "egma",
+      "subtask": "missing_number",
+      "lang": null,
+      "kind": "choice",
+      "response": "tap",
+      "time_limit_s": null,
+      "item_timeout_s": null,
+      "replay_at_s": null,
+      "next_at_s": 15,
+      "legacy_block": "ma.missing",
+      "stop": {
+        "consecutive_errors": 4
+      },
+      "shared_lines": [
+        "practice_intro",
+        "practice_right",
+        "practice_wrong",
+        "test_intro",
+        "begin",
+        "replay",
+        "time_up",
+        "early_stop",
+        "after",
+        "hand_back"
+      ],
+      "script": {
+        "intro": {
+          "en": "Here are some numbers in a row. One number is missing. Tap the number that goes in the empty box.",
+          "ur": "یہ ایک قطار میں کچھ نمبر ہیں۔ ایک نمبر غائب ہے۔ خالی خانے میں جو نمبر آئے گا، اسے دبائیں۔"
+        }
+      }
+    },
+    {
+      "id": "ma.add1",
+      "child_does": "Types the answers to 20 easy addition sums.",
+      "items_from": "maths.json > add_level1",
+      "marking": "marked on the phone at once",
+      "title": {
+        "en": "Addition, quick",
+        "ur": "جمع، فوری"
+      },
+      "family": "egma",
+      "subtask": "addition_level_1",
+      "lang": null,
+      "kind": "keypad",
+      "response": "keypad",
+      "time_limit_s": 60,
+      "item_timeout_s": 10,
+      "replay_at_s": 5,
+      "say_on": "replay",
+      "legacy_block": "ma.add1",
+      "stop": {},
+      "shared_lines": [
+        "practice_intro",
+        "practice_right",
+        "practice_wrong",
+        "test_intro",
+        "begin",
+        "replay",
+        "time_up",
+        "early_stop",
+        "after",
+        "hand_back"
+      ],
+      "script": {
+        "intro": {
+          "en": "Here are some addition problems. Tap the answer to each one. If you do not know an answer, tap Next.",
+          "ur": "یہ کچھ ایڈیشن کے سوال ہیں۔ ہر سوال کا جواب دبائیں۔ اگر جواب نہ آئے تو \"اگلا\" دبائیں۔"
+        }
+      }
+    },
+    {
+      "id": "ma.sub1",
+      "child_does": "Types the answers to 20 easy subtraction sums.",
+      "items_from": "maths.json > sub_level1",
+      "marking": "marked on the phone at once",
+      "title": {
+        "en": "Subtraction, quick",
+        "ur": "تفریق، فوری"
+      },
+      "family": "egma",
+      "subtask": "subtraction_level_1",
+      "lang": null,
+      "kind": "keypad",
+      "response": "keypad",
+      "time_limit_s": 60,
+      "item_timeout_s": 10,
+      "replay_at_s": 5,
+      "say_on": "replay",
+      "legacy_block": "ma.sub1",
+      "stop": {},
+      "shared_lines": [
+        "practice_intro",
+        "practice_right",
+        "practice_wrong",
+        "test_intro",
+        "begin",
+        "replay",
+        "time_up",
+        "early_stop",
+        "after",
+        "hand_back"
+      ],
+      "script": {
+        "intro": {
+          "en": "Here are some subtraction problems. Tap the answer to each one. If you do not know an answer, tap Next.",
+          "ur": "یہ کچھ سبٹریکشن کے سوال ہیں۔ ہر سوال کا جواب دبائیں۔ اگر جواب نہ آئے تو \"اگلا\" دبائیں۔"
+        }
+      }
+    },
+    {
+      "id": "ma.add2",
+      "child_does": "Types the answers to five harder addition sums.",
+      "items_from": "maths.json > add_level2",
+      "marking": "marked on the phone at once",
+      "title": {
+        "en": "Addition, harder",
+        "ur": "جمع، مشکل"
+      },
+      "family": "egma",
+      "subtask": "addition_level_2",
+      "lang": null,
+      "kind": "keypad",
+      "response": "keypad",
+      "time_limit_s": null,
+      "item_timeout_s": null,
+      "replay_at_s": null,
+      "next_at_s": 15,
+      "say_on": "replay",
+      "legacy_block": "ma.add2",
+      "stop": {
+        "consecutive_errors": 4
+      },
+      "depends_on": {
+        "task": "ma.add1",
+        "skip_if_zero": true
+      },
+      "shared_lines": [
+        "practice_intro",
+        "practice_right",
+        "practice_wrong",
+        "test_intro",
+        "begin",
+        "replay",
+        "time_up",
+        "early_stop",
+        "after",
+        "hand_back"
+      ],
+      "script": {
+        "intro": {
+          "en": "Here are some more addition problems. Take your time, then tap the answer.",
+          "ur": "یہ ایڈیشن کے کچھ اور سوال ہیں۔ آرام سے سوچیں، پھر جواب دبائیں۔"
+        }
+      }
+    },
+    {
+      "id": "ma.sub2",
+      "child_does": "Types the answers to five harder subtraction sums.",
+      "items_from": "maths.json > sub_level2",
+      "marking": "marked on the phone at once",
+      "title": {
+        "en": "Subtraction, harder",
+        "ur": "تفریق، مشکل"
+      },
+      "family": "egma",
+      "subtask": "subtraction_level_2",
+      "lang": null,
+      "kind": "keypad",
+      "response": "keypad",
+      "time_limit_s": null,
+      "item_timeout_s": null,
+      "replay_at_s": null,
+      "next_at_s": 15,
+      "say_on": "replay",
+      "legacy_block": "ma.sub2",
+      "stop": {
+        "consecutive_errors": 4
+      },
+      "depends_on": {
+        "task": "ma.sub1",
+        "skip_if_zero": true
+      },
+      "shared_lines": [
+        "practice_intro",
+        "practice_right",
+        "practice_wrong",
+        "test_intro",
+        "begin",
+        "replay",
+        "time_up",
+        "early_stop",
+        "after",
+        "hand_back"
+      ],
+      "script": {
+        "intro": {
+          "en": "Here are some more subtraction problems. Take your time, then tap the answer.",
+          "ur": "یہ سبٹریکشن کے کچھ اور سوال ہیں۔ آرام سے سوچیں، پھر جواب دبائیں۔"
+        }
+      }
+    },
+    {
+      "id": "ma.word_problems",
+      "child_does": "Hears a short word problem and types the answer.",
+      "items_from": "maths.json > word_problems",
+      "marking": "marked on the phone at once",
+      "title": {
+        "en": "Word problems",
+        "ur": "زبانی سوال"
+      },
+      "family": "egma",
+      "subtask": "word_problems",
+      "lang": null,
+      "kind": "keypad",
+      "response": "keypad",
+      "time_limit_s": null,
+      "replay_at_s": null,
+      "next_at_s": 15,
+      "soft_cap_s": 60,
+      "legacy_block": "ma.word_problems",
+      "stop": {
+        "consecutive_errors": 4
+      },
+      "shared_lines": [
+        "practice_intro",
+        "practice_right",
+        "practice_wrong",
+        "test_intro",
+        "begin",
+        "replay",
+        "time_up",
+        "early_stop",
+        "after",
+        "hand_back"
+      ],
+      "script": {
+        "intro": {
+          "en": "Listen to each problem very carefully, then tap the answer. To hear a problem again, tap Jugnu.",
+          "ur": "ہر سوال بہت دھیان سے سنیں، پھر جواب دبائیں۔ سوال دوبارہ سننے کے لیے جگنو کو دبائیں۔"
+        }
+      }
+    }
+  ]
+}

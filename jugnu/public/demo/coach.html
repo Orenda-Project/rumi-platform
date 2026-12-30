@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Jugnu demo: the coach's screen</title>
+<link rel="icon" href="../wq/jugnu_hello.webp">
+<!-- The coach's own style sheet, and below it the same markup as the coach's real pages (../coach/index.html and
+     ../coach/results.html). Here they are filled from the demo page, not from a server. -->
+<link rel="stylesheet" href="../coach/coach.css">
+<link rel="stylesheet" href="coach-view.css">
+<script defer src="demo-notes.js"></script>
+<script defer src="coach-view.js"></script>
+</head>
+<body>
+
+<main class="wrap" id="view-start">
+  <header class="top">
+    <img class="top-pic" src="../wq/jugnu_hello.webp" alt="" width="84" height="84">
+    <div>
+      <h1>Jugnu</h1>
+      <p class="lede">A short reading and maths test. The child holds the phone, and Jugnu explains each part out loud.</p>
+    </div>
+  </header>
+
+  <p id="load-fail" class="note note-warn" role="alert" hidden></p>
+
+  <section class="card" id="start" aria-labelledby="start-h">
+    <h2 id="start-h">Start a test</h2>
+    <form id="start-form" autocomplete="off">
+      <label class="field">
+        <span class="label">Child's first name <span class="soft">(optional)</span></span>
+        <input id="first-name" name="first_name" type="text" maxlength="40" value="Sara" readonly>
+        <span class="hint">Jugnu shows the name on the screen. It is kept on this computer only.</span>
+      </label>
+
+      <fieldset class="field">
+        <legend class="label">Grade</legend>
+        <div class="chips" id="grades" role="radiogroup" aria-label="Grade"></div>
+      </fieldset>
+
+      <fieldset class="field">
+        <legend class="label">Jugnu speaks</legend>
+        <div class="chips" id="langs" role="radiogroup" aria-label="Language Jugnu speaks"></div>
+      </fieldset>
+
+      <fieldset class="field">
+        <legend class="label">Which part</legend>
+        <div class="chips" id="blocks" role="radiogroup" aria-label="Part of the test"></div>
+        <span class="hint" id="block-hint"></span>
+      </fieldset>
+
+      <button class="go" id="go" type="submit" disabled>Start</button>
+      <p class="hint center">You will hand the phone to the child. To take it back at any time, press and hold the top-left corner for 3 seconds.</p>
+    </form>
+  </section>
+
+  <footer class="foot">
+    <p class="soft">Jugnu is part of Rumi, open source under the Apache 2.0 licence.</p>
+  </footer>
+</main>
+
+<main class="wrap" id="view-results" hidden>
+  <header class="top">
+    <img class="top-pic" src="../wq/jugnu_celebrate.webp" alt="" width="84" height="84">
+    <div class="who">
+      <h1 id="who">Results</h1>
+      <p class="who-sub" id="who-sub"></p>
+    </div>
+  </header>
+
+  <section class="card" id="tasks" aria-labelledby="tasks-h">
+    <h2 id="tasks-h">Each task</h2>
+    <div id="tasks-body"></div>
+  </section>
+
+  <section class="card" id="trust" aria-labelledby="trust-h">
+    <h2 id="trust-h">How far to trust the marks</h2>
+    <ul>
+      <li><strong>Tap and typed answers</strong> are marked on the phone by simple rules. They are exact.</li>
+      <li><strong>Read-aloud answers</strong> are marked by an AI model that listens to the recording. These marks are estimates.</li>
+    </ul>
+    <div id="trust-body"></div>
+  </section>
+
+  <div class="row">
+    <button class="go" id="again" type="button">Start another test</button>
+  </div>
+</main>
+
+</body>
+</html>

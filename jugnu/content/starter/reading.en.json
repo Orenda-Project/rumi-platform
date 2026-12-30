@@ -1,0 +1,110 @@
+{
+  "about": [
+    "English reading items of the starter test. Written for this release; not piloted, not equated.",
+    "Edit the lists, then run: node jugnu/build-test.js",
+    "Words in a row are separated by one space. Keep one item per place; the order here is the order the child sees."
+  ],
+  "language": "en",
+
+  "letters": {
+    "about": "Letter names, read aloud, one letter at a time for one minute. 100 places in 10 rows of 10; common letters come more often, about a third are capitals. The first row uses common letters only.",
+    "example": "m",
+    "rows": [
+      "a H L e T s e d i n",
+      "a m e L h q O R n S",
+      "t u c a d i D y n o",
+      "e S o t a o V o L j",
+      "e U i H O E n h n G",
+      "Y w i o L S G a k F",
+      "u F t P a B t e z p",
+      "t x r i b e r T E i",
+      "M c m i A r C H w S",
+      "R S a E d n e n r T"
+    ]
+  },
+
+  "letter_sounds": {
+    "about": "Listen and tap: Jugnu says one sound, the child taps its letter among five. This task plays recorded sounds only, so every 'sound' below must have a recording (the builder says which do not). 'choices' must include the letter.",
+    "example": { "letter": "b", "sound": "ba", "choices": "q b d g p" },
+    "practice": [
+      { "letter": "f", "sound": "fa", "choices": "f s t v r" }
+    ],
+    "items": [
+      { "letter": "k", "sound": "ka", "choices": "c k h x t" },
+      { "letter": "a", "sound": "a", "choices": "e o a u i" },
+      { "letter": "p", "sound": "pa", "choices": "p b f t d" },
+      { "letter": "w", "sound": "wa", "choices": "v m n u w" },
+      { "letter": "o", "sound": "o", "choices": "a c o e u" },
+      { "letter": "g", "sound": "ga", "choices": "k j c g q" },
+      { "letter": "j", "sound": "ja", "choices": "g j i y z" },
+      { "letter": "x", "sound": "ks", "choices": "s z k c x" },
+      { "letter": "q", "sound": "kwa", "choices": "k q g w p" }
+    ]
+  },
+
+  "words": {
+    "about": "Familiar words, read aloud, one word at a time for one minute. 50 common words; the first ten are the easiest, the rest are mixed so that words of one kind do not sit together.",
+    "example": "sun",
+    "practice": ["fish"],
+    "rows": [
+      "in dog we hat my",
+      "bed on pin she top",
+      "map got milk can box",
+      "was his bag has the",
+      "leg door but not her",
+      "did cup boat tree hand",
+      "little school jam water nest",
+      "moon mother garden window friend",
+      "yellow star ship rope ring",
+      "kite father bird happy cake"
+    ]
+  },
+
+  "story": {
+    "about": "One short story (55 words, 7 sentences), read aloud for one minute, then five questions answered aloud. Write one sentence after another; each sentence ends with a full stop, a question mark or an exclamation mark. A child may answer in English or Urdu: an answer with the same meaning in either language is marked right, so the lists below only need the English forms.",
+    "text": "Sara has a red kite. On Sunday she and her brother Ali went to the park. The wind was strong, and the kite went up high. Then the string broke, and the kite fell into a tall tree. Ali climbed up and got the kite. Sara was very happy. She said thank you to Ali.",
+    "questions": [
+      {
+        "ask": "What does Sara have?",
+        "answer_is_in_sentence": 1,
+        "accept": ["a red kite", "a kite", "kite", "red kite"],
+        "reject": ["a ball", "a bike", "a tree"],
+        "marking_note": "Correct if the child says a kite (in English or Urdu). The colour is not needed."
+      },
+      {
+        "ask": "Where did Sara and Ali go on Sunday?",
+        "answer_is_in_sentence": 2,
+        "accept": ["to the park", "the park", "park", "a park"],
+        "reject": ["to school", "home", "to the shop", "to a tree"],
+        "marking_note": "Correct if the child says the park (in English or Urdu)."
+      },
+      {
+        "ask": "Where did the kite fall?",
+        "answer_is_in_sentence": 4,
+        "accept": ["into a tall tree", "in a tree", "on a tree", "a tree", "tree"],
+        "reject": ["on the ground", "in the water", "in the park", "on the roof"],
+        "marking_note": "Correct if the child says a tree (in English or Urdu). Only 'in the park' is not enough."
+      },
+      {
+        "ask": "Who got the kite from the tree?",
+        "answer_is_in_sentence": 5,
+        "accept": ["Ali", "her brother", "Sara's brother", "the brother"],
+        "reject": ["Sara", "her father", "a friend", "the wind"],
+        "marking_note": "Correct if the child says Ali or her brother (in English or Urdu)."
+      },
+      {
+        "ask": "Why did Sara say thank you to Ali?",
+        "answer_is_in_sentence": 7,
+        "accept": [
+          "because he got her kite",
+          "he got the kite from the tree",
+          "he brought her kite back",
+          "he climbed the tree for her kite",
+          "because he helped her"
+        ],
+        "reject": ["because he gave her a new kite", "because he is her brother", "because she was happy"],
+        "marking_note": "The story does not say this in one sentence. Correct if the child says Ali got the kite back for her, or that he helped her (in English or Urdu). 'She was happy' alone, or 'he is her brother' alone, is not enough."
+      }
+    ]
+  }
+}

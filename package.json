@@ -30,7 +30,9 @@
     "status": "node bin/rumi.js status",
     "pair": "node bin/rumi.js pair",
     "start": "node bin/rumi.js start",
-    "dashboard:architecture": "node tools/architecture-dashboard/server.js"
+    "dashboard:architecture": "node tools/architecture-dashboard/server.js",
+    "jugnu": "node jugnu/server.js",
+    "jugnu:build": "node jugnu/build-test.js"
   },
   "keywords": [
     "whatsapp",

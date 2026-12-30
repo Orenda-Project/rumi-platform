@@ -36,7 +36,7 @@ function safeReaddirSync(d) {
 // Internal ticket namespaces. Includes the dashboard's own `plt-*` / `etv-*` bead
 // prefixes (they leaked through `Bead:` comment headers + SQL migration headers because
 // the original guard only knew bd-/BUG-/PROJ-/FEAT-/TASK- and never scanned .sql).
-const REF_RE = /\b(?:bd-\d+|BUG-\d+|PROJ-\d+|FEAT-\d+|TASK-\d+|plt-[a-z0-9]+|etv-[a-z0-9]+|[Bb][Uu][Gg]\s*#\d+)\b/;
+const REF_RE = /\b(?:bd-[a-z0-9]+(?:\.\d+)*|BUG-\d+|PROJ-\d+|FEAT-\d+|TASK-\d+|plt-[a-z0-9]+|etv-[a-z0-9]+|[Bb][Uu][Gg]\s*#\d+)\b/;
 
 // Internal context that must never appear in public agent-native docs (org/partner names,
 // tester names, deployment phone numbers). Env-var names like SUPABASE_SERVICE_ROLE_KEY are
@@ -150,6 +150,7 @@ describe('Source Hygiene', () => {
         ...collect('bot', ['.js', '.sql']),
         ...collect('dashboard', ['.js', '.ts', '.tsx', '.sql']),
         ...collect('infrastructure', ['.js', '.sql']),
+        ...collect('jugnu', ['.js', '.json', '.html', '.css', '.md']),
       ];
       const offenders = [];
       for (const f of files) {
