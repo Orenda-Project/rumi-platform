@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FileText, Eye, Filter, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
@@ -16,6 +16,7 @@ const PortalReadingAssessments = () => {
   const [assessments, setAssessments] = useState<ReadingAssessment[]>([]);
   const [stats, setStats] = useState<ReadingStats | null>(null);
   const [pagination, setPagination] = useState<Pagination>({ page: 1, totalPages: 1, total: 0, limit: 20 });
+  const latestRequest = useRef(0);
   const [loading, setLoading] = useState(true);
   const [filters, setFilters] = useState({ language: '', gradeLevel: '', passageType: '' });
 
@@ -24,6 +25,7 @@ const PortalReadingAssessments = () => {
   }, [filters]);
 
   const fetchAssessments = async (page: number) => {
+    const request = ++latestRequest.current;
     setLoading(true);
     try {
       const data = await portal.getReadingAssessments(
@@ -33,17 +35,19 @@ const PortalReadingAssessments = () => {
         filters.gradeLevel ? parseInt(filters.gradeLevel) : undefined,
         filters.passageType || undefined
       );
+      if (request !== latestRequest.current) return;
       setAssessments(data.assessments);
       setStats(data.stats);
       setPagination(data.pagination);
     } catch (error: any) {
+      if (request !== latestRequest.current) return;
       toast({
         title: "Error",
         description: error.response?.data?.error || "Failed to load assessments",
         variant: "destructive"
       });
     } finally {
-      setLoading(false);
+      if (request === latestRequest.current) setLoading(false);
     }
   };
 
@@ -69,8 +73,6 @@ const PortalReadingAssessments = () => {
     // goes with it; a new window would hand it to the browser, which has none.
     window.open(`${getApiBaseUrl()}/reading-assessment/${id}/pdf`, isNativeApp() ? '_self' : '_blank');
   };
-
-  if (loading) return <PortalLayout><LoadingState /></PortalLayout>;
 
   return (
     <PortalLayout>
@@ -107,18 +109,18 @@ const PortalReadingAssessments = () => {
             <h2 className="text-sm font-medium text-muted-foreground">Filters</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-            <select value={filters.language} onChange={(e) => setFilters({...filters, language: e.target.value})} className="px-3 py-2 text-sm border border-border rounded-md bg-background focus:outline-none focus:ring-2 focus:ring-ring">
+            <select aria-label="Language" value={filters.language} onChange={(e) => setFilters({...filters, language: e.target.value})} className="px-3 py-2 text-sm border border-border rounded-md bg-background focus:outline-none focus:ring-2 focus:ring-ring">
               <option value="">All Languages</option>
               <option value="en">English</option>
               <option value="ur">Urdu</option>
               <option value="ar">Arabic</option>
               <option value="es">Spanish</option>
             </select>
-            <select value={filters.gradeLevel} onChange={(e) => setFilters({...filters, gradeLevel: e.target.value})} className="px-3 py-2 text-sm border border-border rounded-md bg-background focus:outline-none focus:ring-2 focus:ring-ring">
+            <select aria-label="Grade" value={filters.gradeLevel} onChange={(e) => setFilters({...filters, gradeLevel: e.target.value})} className="px-3 py-2 text-sm border border-border rounded-md bg-background focus:outline-none focus:ring-2 focus:ring-ring">
               <option value="">All Grades</option>
               {[0, 1, 2, 3, 4, 5].map(g => <option key={g} value={g}>Grade {g}</option>)}
             </select>
-            <select value={filters.passageType} onChange={(e) => setFilters({...filters, passageType: e.target.value})} className="px-3 py-2 text-sm border border-border rounded-md bg-background focus:outline-none focus:ring-2 focus:ring-ring">
+            <select aria-label="Passage type" value={filters.passageType} onChange={(e) => setFilters({...filters, passageType: e.target.value})} className="px-3 py-2 text-sm border border-border rounded-md bg-background focus:outline-none focus:ring-2 focus:ring-ring">
               <option value="">All Types</option>
               <option value="letters">Letters</option>
               <option value="words">Words</option>
@@ -129,7 +131,12 @@ const PortalReadingAssessments = () => {
           </div>
         </div>
 
-        {assessments.length === 0 ? (
+        {loading ? (
+          <div role="status">
+            <span className="sr-only">Loading reading assessments</span>
+            <LoadingState />
+          </div>
+        ) : assessments.length === 0 ? (
           <EmptyState 
             icon={FileText}
             title="No Assessments Found"
