@@ -2,12 +2,19 @@
 
 A short reading and maths test that a child takes on a phone.
 
+![The coach starts a test, Jugnu says hello, the child reads aloud, the coach sees the results](../docs/images/features/jugnu.jpg)
+
 A coach starts the test and hands over the phone. A firefly called Jugnu explains every part out loud, so a child
 who cannot read yet can still take it. The child does a practice item, then reads aloud, taps or types. Tap and typed
 answers are marked on the phone. Read-aloud answers are recorded, and can be marked by an AI model.
 
 Jugnu follows the usual design of early-grade reading and maths tests (EGRA and EGMA): letters, words, a short
 story with questions, numbers and sums, with one-minute timers and early-stop rules.
+
+Why it matters: a test given one to one by a trained enumerator cost us about 10 US dollars a child in Pakistan.
+Jugnu's AI marking costs us an estimated 14 US cents a child. So learning can be checked often, the child plays a
+game and does not sit an exam, and no trained specialist is needed.
+[The reasoning and the small print](../docs/features/jugnu.md#why-it-matters).
 
 ## Run it
 

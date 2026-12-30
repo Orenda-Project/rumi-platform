@@ -41,6 +41,7 @@ table)? The hop where the trace goes quiet is the failure point.
 |---------|---------------|--------------|--------|--------|-----------------|
 | Coaching | voice / text handler | `coaching-orchestrator.service.js` | `sqs-worker.js` → `coaching-processor.js` | `coaching_sessions` | [coaching](../coaching/SKILL.md) |
 | Reading assessment | `text-message.handler.js` (`/reading`) | `reading-assessment.service.js` + `reading/*` | (inline / queue) | `reading_assessments` | [reading-assessment](../reading-assessment/SKILL.md) |
+| Jugnu (children's test) | none: its own local app, `jugnu/server.js` → `jugnu/app.js` | `jugnu/lib/` (files, marking, results) | a timer in the same process | none: plain files in `jugnu/data/` | [jugnu](../jugnu/SKILL.md) |
 | Lesson plans | `lesson-plan-v2.handler.js`, `image-message.handler.js` | `lesson-planning` / router services | `lesson-plan-generation.worker.js`, `lesson-plan-extraction.worker.js`, `pic-lp-kieai.worker.js` | `lesson_plans`, `lesson_plan_requests` | — (see [debugging](../debugging/SKILL.md)) |
 | Registration | `text-message.handler.js`, `flow-response.handler.js` | `feature-registration.service.js` | — | `users` | [registration](../registration/SKILL.md) |
 | Video | (video orchestrator) | `video/video-orchestrator.service.js` | `video-generation.worker.js` | `video_requests`, `video_tasks` | [video-generation](../video-generation/SKILL.md) |

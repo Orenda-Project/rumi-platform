@@ -571,6 +571,21 @@ MMS_API_KEY=your-secret-key-here
 | Schema too large to paste | Split `00_complete-schema.sql` at section headers and run each section separately |
 | `validate:env` fails | Check that all REQUIRED variables in `.env.template` are filled in |
 
+## Optional: Jugnu, the children's test
+
+Jugnu is a reading and maths test a child takes on a phone. It is separate from the bot: it needs none of the steps
+above, no database and no WhatsApp number.
+
+```bash
+node jugnu/server.js          # or: npm run jugnu
+```
+
+It opens a start page in your browser. To run it on a phone, to have read-aloud answers marked by an AI model, or to
+put in your own test items, see [jugnu/README.md](jugnu/README.md). What it is and how far to trust its marks:
+[docs/features/jugnu.md](docs/features/jugnu.md).
+
+---
+
 ## Optional: your own Android app
 
 Teachers can reach Rumi on an app you own instead of WhatsApp. Two separate apps, both optional:

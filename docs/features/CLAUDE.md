@@ -1,7 +1,7 @@
 # features — One page per feature: what it is, how it works, and which keys switch it on
 Full index: `CLAUDE.index.md`
 
-<!-- kg:meta repo=rumi-platform dir=docs/features kg=c056f8d9e506 gen=5d43040cff22 overflow=13 rendered=2026-12-30 kg.py=1.1.0 -->
+<!-- kg:meta repo=rumi-platform dir=docs/features kg=c36bb96a0cfa gen=7d0b92a1733c overflow=13 rendered=2026-12-30 kg.py=1.1.0 -->
 
 ## Entry points
 - `README.md` — index with the keys that enable each feature
@@ -35,6 +35,6 @@ _None found in code comments, tests or git log for this directory._
 - (none)
 
 ## Related (generated)
-- skills: `ab-testing`? · `feature-tracer`? · `morning-brief`? · `video-generation`? · `whatsapp-flows`?
+- skills: `ab-testing`? · `feature-tracer`? · `jugnu`? · `morning-brief`? · `video-generation`? · `whatsapp-flows`?
 - docs: `CHANGELOG.md`? · `README.md`? · `bot/database/migrations/CLAUDE.md`? · `bot/scripts/CLAUDE.md`? · `bot/shared/handlers/CLAUDE.md`? · `bot/shared/routes/CLAUDE.md`? (+60)
 - … 1 more → `CLAUDE.index.md`
