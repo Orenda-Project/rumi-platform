@@ -180,9 +180,17 @@ describe('the fixed words', () => {
     expect(notes.STAND_IN).toBe('In a real test the phone is recording now. In this demo the microphone stays off.');
   });
 
-  test('the page says that the microphone is never opened and nothing is uploaded or stored', () => {
+  test('the page says what is true wherever the demo is hosted: no microphone, the demo saves and sends nothing, the host may count visits', () => {
     expect(notes.PRIVACY).toMatch(/microphone is never opened/);
-    expect(notes.PRIVACY).toMatch(/[Nn]othing .*(uploaded|sent).* or stored/);
+    expect(notes.PRIVACY).toMatch(/demo does not save or send anything you do/);
+    // a website that hosts the demo can add its own visit counting, so the page never promises that nothing at all is recorded
+    expect(notes.PRIVACY).toMatch(/website it is on may count visits and clicks/);
+    expect(notes.PRIVACY).not.toMatch(/[Nn]othing you do here is uploaded or stored/);
+  });
+
+  test('the page itself carries the same sentence as the notes', () => {
+    const html = require('fs').readFileSync(require('path').join(__dirname, '..', '..', 'jugnu', 'public', 'demo', 'index.html'), 'utf8');
+    expect(html).toContain(`<span id="privacy-words">${notes.PRIVACY}</span>`);
   });
 
   test('the accuracy note quotes the published check, and nothing more', () => {
