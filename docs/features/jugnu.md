@@ -1,9 +1,28 @@
 # 🪲 Jugnu
 
+![Jugnu: the coach starts a test, Jugnu says hello, the child reads aloud, the coach sees the results](../images/features/jugnu.jpg)
+
 > A short reading and maths test that a child takes on a phone, while a firefly called Jugnu explains each part out loud.
 
 **[Try the guided demo in your browser →](https://hellorumi.ai/jugnu/demo/index.html)** No install. It walks through a
-test as a coach sees it, with a note beside each step on how it works.
+test as a coach sees it, with a note beside each step on how it works. Or [watch the walkthrough](https://github.com/Orenda-Project/rumi-platform/releases/download/v2.12.0/Jugnu_A_Test_On_A_Phone.mp4) (2½ minutes, no sound).
+
+## Why it matters
+
+Testing a child's reading one to one, with a trained enumerator, cost us about **10 US dollars a child** in
+Pakistan. At that price a programme can afford to measure learning only now and then. With Jugnu, a teacher or coach
+who is already at the school runs the test, and the AI marking of one child's whole test costs us an estimated
+**14 US cents**. Three things follow:
+
+- **Learning data can come often.** A test that costs cents can be given again and again through the year.
+- **To the child it is a game, not an exam.** Jugnu explains each part out loud, and the child plays through it on a
+  phone.
+- **It needs no trained specialist.** Any school or programme with a phone can use it.
+
+About these numbers. Both come from our own programme in Pakistan in 2026. The 14 cents is an estimate of the AI
+marking only, at November 2026 model prices. It ranged from 7 to 33 cents a child, and model prices change. It leaves
+out the coach's time, the phone and mobile data. AI marks are also estimates: good for the average of a group, not
+for judging one child ([how far to trust the marks](#how-far-to-trust-the-marks)).
 
 ## What it is
 

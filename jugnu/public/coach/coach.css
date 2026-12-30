@@ -97,6 +97,8 @@ ol,ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
 .task:first-of-type{border-top:0;padding-top:0}
 .task-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .task-title{font-weight:650}
+/* a little smaller beside a task's name, so the two share one line on a narrow phone */
+.task-head .pill{font-size:13px;padding:2px 10px}
 .score{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .score-n{font-size:30px;font-weight:750;line-height:1.1;letter-spacing:-.01em}
 .score-of{color:var(--ink-2)}

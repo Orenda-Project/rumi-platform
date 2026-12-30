@@ -127,11 +127,13 @@
   /** A task the phone marked: the visitor's own numbers. */
   function drawMarked(t) {
     var box = el('div', { class: 'task' });
-    box.appendChild(el('div', { class: 'task-head' }, [el('span', { class: 'task-title', text: t.title }), el('span', { class: 'pill pill-ok', text: 'Marked on the phone' })]));
-    scoreLine(box, t.correct || 0, t.attempted || 0, t.per_minute);
+    // as on the real results page: a task that ended before any answer has no score to show
+    var none = !(t.attempted > 0);
+    box.appendChild(el('div', { class: 'task-head' }, [el('span', { class: 'task-title', text: t.title }), el('span', { class: none ? 'pill pill-off' : 'pill pill-ok', text: none ? 'Not taken' : 'Marked on the phone' })]));
+    if (!none) scoreLine(box, t.correct || 0, t.attempted || 0, t.per_minute);
     var stopped = notes.stopWords(t.stop_reason);
     if (stopped) box.appendChild(el('p', { class: 'hint', text: stopped }));
-    box.appendChild(el('p', { class: 'hint', text: 'Your real count from this demo.' }));
+    if (!none) box.appendChild(el('p', { class: 'hint', text: 'Your real count from this demo.' }));
     return box;
   }
 

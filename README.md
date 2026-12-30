@@ -8,6 +8,7 @@
   <a href="https://hellorumi.ai">hellorumi.ai</a> &middot;
   <a href="https://hellorumi.ai/research">Research</a> &middot;
   <a href="#demo">Demo</a> &middot;
+  <a href="#jugnu-a-test-children-take-on-a-phone">Jugnu</a> &middot;
   <a href="#languages">Languages</a> &middot;
   <a href="#quick-start">Quick Start</a> &middot;
   <a href="#documentation">Documentation</a>
@@ -46,6 +47,7 @@ idea:
 | **Lesson plans** | From a topic, or a photo of the textbook page. |
 | **Quizzes and videos** | 890 curriculum videos with quizzes children answer on WhatsApp. |
 | **For programme teams** | Observation support for coaches and a morning brief on every school. |
+| **Jugnu, for children** | A reading and maths test a child takes on a phone, explained out loud by a firefly. Marking costs cents a child, where a test with a trained enumerator cost us about 10 US dollars. Runs on its own with one command ([below](#jugnu-a-test-children-take-on-a-phone)). |
 | **15 languages** | Chat, voice-note transcription and spoken replies, including a full Indian-language suite and Pakistan's regional languages ([by country below](#languages)). |
 | **Any channel** | WhatsApp, Slack, Discord, or your own encrypted app. |
 | **Open source, no lock-in** | Any ministry, NGO or school network can run its own, with their frameworks, languages and data. Bring your own API keys and a WhatsApp number. |
@@ -68,6 +70,46 @@ idea:
 | A teacher sends the lesson as a voice note. No app, no visit. | Rumi asks about a real moment from the lesson. It doesn't lecture. | A scored report on your framework, plus one thing to try next class. | Your team sees every school's progress each morning. |
 
 <sub>Narrated, built from real product screens. The dashboard uses demo data.</sub>
+
+---
+
+## Jugnu: a test children take on a phone
+
+**A short reading and maths test. The child holds the phone, and a firefly called Jugnu explains each part out
+loud.**
+
+<p align="center">
+  <a href="https://github.com/Orenda-Project/rumi-platform/releases/download/v2.12.0/Jugnu_A_Test_On_A_Phone.mp4"><img src="docs/images/features/jugnu.jpg" alt="Jugnu: the coach starts a test, Jugnu says hello, the child reads aloud, the coach sees the results" width="100%" /></a>
+</p>
+
+**Why it matters.** Testing a child one to one, with a trained enumerator, cost us about **10 US dollars a child**
+in Pakistan. With Jugnu, the AI marking of one child's test costs us an estimated **14 US cents**. So:
+
+- **Learning can be checked often**, because each test costs cents and not dollars.
+- **To the child it is a game, not an exam.** Jugnu explains each part out loud and the child plays through it.
+- **It needs no trained specialist**, so any school or programme with a phone can use it.
+
+The 14 cents is AI marking only, at 2026 prices: [the small print](docs/features/jugnu.md#why-it-matters).
+
+**How it works.** A coach starts the test and hands over the phone. The child does a practice item, then reads
+aloud, taps or types. Tap and typed answers are marked on the phone. Read-aloud answers are recorded, and can be
+marked by an AI model. It follows the usual design of early-grade reading and maths tests (EGRA and EGMA).
+
+Jugnu runs on its own. It needs no WhatsApp number, no database and no accounts, only Node 22:
+
+```bash
+git clone https://github.com/Orenda-Project/rumi-platform.git
+cd rumi-platform
+node jugnu/server.js
+```
+
+| | |
+|---|---|
+| **See it first** | [Try the guided demo in your browser](https://hellorumi.ai/jugnu/demo/index.html), or [watch the walkthrough](https://github.com/Orenda-Project/rumi-platform/releases/download/v2.12.0/Jugnu_A_Test_On_A_Phone.mp4) (2½ minutes, no sound) |
+| **What comes with it** | A starter test in English and Urdu with a recorded voice for every line, in files you can edit |
+| **AI marking** | Optional. Add `OPENROUTER_API_KEY` and `ffmpeg`; a part of the test costs a few US cents to mark |
+| **Before you test children** | AI marks are estimates, and the starter test has not been piloted: [read this first](docs/features/jugnu.md#how-far-to-trust-the-marks) |
+| **Guides** | [Run it](jugnu/README.md) · [What it is and how it works](docs/features/jugnu.md) · [Add your own items](jugnu/docs/ADD_YOUR_OWN_ITEMS.md) |
 
 ---
 
@@ -312,6 +354,7 @@ through the webhook, queue and workers. See [docs/architecture.md](docs/architec
 |---|---|
 | [SETUP.md](SETUP.md) | Full setup, including production |
 | [docs/features/](docs/features/) | One page per feature |
+| [jugnu/README.md](jugnu/README.md) | Jugnu, the children's test: run it, use a phone, turn on AI marking, add your own items |
 | [docs/onboarding/api-keys.md](docs/onboarding/api-keys.md) | Every key: what it unlocks, where to get it |
 | [docs/onboarding/whatsapp.md](docs/onboarding/whatsapp.md) | Getting a WhatsApp Business number |
 | [docs/architecture.md](docs/architecture.md) | System architecture and message flow |

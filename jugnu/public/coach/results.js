@@ -77,6 +77,8 @@
 
   function pillFor(t, n, scoring) {
     var st = scoring && scoring.tasks && scoring.tasks[t.taskId || t.id];
+    // a task that ended before any answer has nothing that was marked
+    if (n.attempted === 0 && n.by !== 'model') return el('span', { class: 'pill pill-off', text: 'Not taken' });
     if (n.by === 'phone') return el('span', { class: 'pill pill-ok', text: 'Marked on the phone' });
     if (n.by === 'model') return el('span', { class: 'pill pill-ok', text: 'Marked by AI' });
     if (/^skipped|^mic_unavailable$|^assets_unavailable$/.test(String(n.stopped))) return el('span', { class: 'pill pill-off', text: 'Not taken' });
@@ -93,7 +95,9 @@
     var box = el('div', { class: 'task' });
     box.appendChild(el('div', { class: 'task-head' }, [el('span', { class: 'task-title', text: title }), pillFor(t, n, r.scoring)]));
 
-    if (n.by === 'model' && n.attempted === 0) {
+    if (n.attempted === 0 && n.by !== 'model') {
+      // nothing was answered (the coach ended it, or it was skipped): the reason below says why, and no "0 of 0"
+    } else if (n.by === 'model' && n.attempted === 0) {
       // the model found nothing to mark: say so, instead of "0 of 0"
       box.appendChild(el('p', { text: 'The AI heard no reading it could mark in this recording. Listen to it to check.' }));
     } else if (n.correct != null && n.attempted != null) {
