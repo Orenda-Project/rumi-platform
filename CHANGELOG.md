@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.12.0] - 2026-12-30
+
 **Jugnu: a reading and maths test a child takes on a phone. Runs with one command and no accounts.**
 
 **The exam checker reads and grades with one vision model, in two calls, and needs no key of its own.**
