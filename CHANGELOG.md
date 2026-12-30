@@ -37,6 +37,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   runs as plain files on any website.
 - **`--phone`** opens a private https link (Cloudflare quick tunnel) and shows a code to scan, because a phone only
   allows its microphone on https. Anything reachable from outside the computer needs an access code.
+- **Children's data is guarded by default.** With no access code Jugnu answers only its own pages on the computer it
+  runs on: requests from another website, through another host name, or through a proxy are refused. Reachable from
+  outside, nothing is shown without the code (12 characters or more; guessing is cut off). Files are readable only by
+  the account that runs Jugnu, a session cannot store more than a real test needs, and a recording that claims to be
+  hours long cannot tie up the audio converter. These come from an independent review whose attacks are kept as
+  tests in `tests/jugnu/app-safety.test.js`.
 - New optional settings, all in `.env.template`: `JUGNU_PORT`, `JUGNU_HOST`, `JUGNU_DATA_DIR`, `JUGNU_CONTENT_DIR`,
   `JUGNU_PUBLIC_URL`, `JUGNU_ACCESS_CODE`, `JUGNU_MODEL`.
 

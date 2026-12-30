@@ -31,6 +31,8 @@ const { ensureDir, writeJson, readJson } = require('./files');
 const { keepEvents } = require('./events');
 const { PHONE_SCORER, phoneMarks } = require('./marks');
 
+// The append-only events file of one session never grows past this (a full test is well under 1 MB).
+const MAX_EVENTS_BYTES = 8 * 1024 * 1024;
 const SESSION_RE = /^[A-Za-z0-9_-]{6,64}$/;
 const TASK_RE = /^[a-z]{2}\.[a-z0-9_]{1,40}$/;
 const PARKED = 'final:sa_score_later';
@@ -132,10 +134,11 @@ function createStore({ dataDir, now = () => new Date() } = {}) {
       .sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)) || String(a.id).localeCompare(String(b.id)));
   }
 
+  /** Removes the session's whole folder, recordings included. → true only when there was one and it is gone now. */
   function removeSession(id) {
-    if (!getSession(id)) return false;
-    fs.rmSync(dirOf(id), { recursive: true, force: true });
-    return true;
+    if (!validId(id) || !fs.existsSync(dirOf(id))) return false;
+    fs.rmSync(dirOf(id), { recursive: true, force: true, maxRetries: 3 });
+    return !fs.existsSync(dirOf(id));
   }
 
   function setSessionStatus(sessionId, status) {
@@ -284,11 +287,13 @@ function createStore({ dataDir, now = () => new Date() } = {}) {
       if (!line) continue;
       try { seen.add(JSON.parse(line).seq); } catch (_) { /* a line cut short by a crash: passed over */ }
     }
+    // a whole test logs a few thousand events; past this the file is left as it is (the results do not need it)
+    if (text.length > MAX_EVENTS_BYTES) return { ok: true, added: 0, full: true };
     const fresh = [];
     for (const e of events) if (!seen.has(e.seq)) { seen.add(e.seq); fresh.push(e); }
     if (fresh.length) {
       const sep = text && !text.endsWith('\n') ? '\n' : '';
-      fs.appendFileSync(eventsFile(sessionId), `${sep}${fresh.map((e) => JSON.stringify(e)).join('\n')}\n`);
+      fs.appendFileSync(eventsFile(sessionId), `${sep}${fresh.map((e) => JSON.stringify(e)).join('\n')}\n`, { mode: 0o600 });
     }
     return { ok: true, added: fresh.length };
   }

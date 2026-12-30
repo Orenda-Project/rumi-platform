@@ -82,8 +82,10 @@ Full guide: [jugnu/README.md](../../jugnu/README.md).
 ## Children's data
 
 Tests and recordings stay as files on the computer that runs Jugnu (`jugnu/data/`, never committed). Only a first
-name is asked for, and it is optional. Nothing is sent anywhere unless AI marking is on; then each recording goes to
-the model provider, without the child's name. A child's voice is personal information: get the permission you need
+name is asked for, and it is optional. Nothing is sent anywhere unless AI marking is on (then each recording goes to
+the model provider, without the child's name) or the private phone link is used (then what the phone sends passes
+through Cloudflare's tunnel service on its way to your computer). With no access code, Jugnu answers only its own
+pages on the computer it runs on; reachable from outside, it shows nothing without the code. A child's voice is personal information: get the permission you need
 before you record children.
 
 ## Customize

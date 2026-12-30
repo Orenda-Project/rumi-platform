@@ -22,6 +22,8 @@ const { spawn, spawnSync } = require('child_process');
 
 const ROOT = path.join(__dirname, '..');
 const DEFAULT_PORT = 4747;
+// The shortest access code a person may choose. The one Jugnu makes itself is 12 random characters (72 bits).
+const MIN_CODE = 12;
 
 /** Reads KEY=value lines from a file into the environment, without replacing anything already set. */
 function loadEnvFile(file, env) {
@@ -162,11 +164,20 @@ async function main(argv, env) {
   const publicDirs = [contentDir && path.resolve(contentDir), path.join(__dirname, 'public')].filter(Boolean);
   const batteryDirs = publicDirs.map((d) => path.join(d, 'sa', 'batteries'));
 
-  // Anyone who can reach the app could see children's results, so outside this computer a code is required.
-  const exposed = args.phone || !isLoopback(host);
-  const accessCode = exposed ? (env.JUGNU_ACCESS_CODE || crypto.randomBytes(9).toString('base64url')) : null;
+  // Anyone who can reach the app could see children's results, so outside this computer a code is required. A public
+  // address or a code in the settings means "reachable from outside" even when Jugnu itself listens only on this
+  // computer, because a proxy or a tunnel in front of it then carries strangers' requests to it.
+  const ownCode = String(env.JUGNU_ACCESS_CODE || '').trim();
+  if (ownCode && ownCode.length < MIN_CODE) {
+    process.stderr.write(`JUGNU_ACCESS_CODE must be at least ${MIN_CODE} characters: children's results sit behind it.\n`);
+    process.exitCode = 2;
+    return null;
+  }
+  const exposed = args.phone || !isLoopback(host) || !!publicUrl || !!ownCode;
+  const accessCode = exposed ? (ownCode || crypto.randomBytes(9).toString('base64url')) : null;
+  const k = accessCode ? `?k=${encodeURIComponent(accessCode)}` : '';
 
-  fs.mkdirSync(dataDir, { recursive: true });
+  fs.mkdirSync(dataDir, { recursive: true, mode: 0o700 });
   const lib = require('./lib')({ dataDir, batteryDirs, batteryDir: batteryDirs[batteryDirs.length - 1], env });
   const { createApp } = require('./app');
   const app = createApp({ lib, publicDirs, accessCode, secureCookie: args.phone || !!publicUrl, log: env.JUGNU_LOG === 'info' ? (l) => process.stdout.write(`${l}\n`) : null });
@@ -188,7 +199,7 @@ async function main(argv, env) {
 
   const local = `http://localhost:${port}/`;
   const scoring = lib.scoring.status();
-  const lines = ['Jugnu is running.', '', `On this computer:  ${local}${accessCode ? `?k=${accessCode}` : ''}`];
+  const lines = ['Jugnu is running.', '', `On this computer:  ${local}${k}`];
 
   let tunnel = null;
   let phoneLink = null;
@@ -196,7 +207,7 @@ async function main(argv, env) {
     process.stdout.write('Opening a private link for the phone (this can take up to a minute)...\n');
     tunnel = await startTunnel(port, () => process.stdout.write('\nThe phone link has closed. Start Jugnu again with --phone to get a new one.\n'));
     if (tunnel.url) {
-      phoneLink = `${tunnel.url}/?k=${accessCode}`;
+      phoneLink = `${tunnel.url}/${k}`;
       lines.push(`On a phone:        ${phoneLink}`);
       lines.push('                   (private link; it stops working when you close Jugnu)');
       if (!tunnel.ready) {
@@ -214,10 +225,10 @@ async function main(argv, env) {
   } else if (!isLoopback(host)) {
     const ips = Object.values(os.networkInterfaces()).flat().filter((n) => n && n.family === 'IPv4' && !n.internal).map((n) => n.address);
     if (publicUrl) {
-      phoneLink = `${publicUrl}/?k=${accessCode}`;
+      phoneLink = `${publicUrl}/${k}`;
       lines.push(`On a phone:        ${phoneLink}`);
     } else {
-      ips.forEach((ip) => lines.push(`On this network:   http://${ip}:${port}/?k=${accessCode}`));
+      ips.forEach((ip) => lines.push(`On this network:   http://${ip}:${port}/${k}`));
       lines.push('                   (a phone needs https to use its microphone: use --phone, or put Jugnu');
       lines.push('                   behind https and set JUGNU_PUBLIC_URL)');
     }
@@ -236,7 +247,7 @@ async function main(argv, env) {
   process.stdout.write(`\n${box(lines)}\n\n`);
 
   if (phoneLink) app.setPhoneLink(phoneLink);
-  if (args.open && !env.CI) openBrowser(`${local}${accessCode ? `?k=${accessCode}` : ''}`);
+  if (args.open && !env.CI) openBrowser(`${local}${k}`);
 
   const stop = () => {
     if (lib.scoring.stop) lib.scoring.stop();
@@ -256,4 +267,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { main, parseArgs, loadEnvFile, isLoopback, startTunnel, nameExists, DEFAULT_PORT };
+module.exports = { main, parseArgs, loadEnvFile, isLoopback, startTunnel, nameExists, DEFAULT_PORT, MIN_CODE };

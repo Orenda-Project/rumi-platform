@@ -51,7 +51,8 @@ JUGNU_DATA_DIR=/a/folder/that/is/kept/between/restarts
 ```
 
 Everyone then opens `https://your-address.example/?k=<the code>` once on their phone. Without the code nothing is
-shown, because children's results sit behind it.
+shown, because children's results sit behind it. The code must be at least 12 characters, and wrong guesses are cut
+off after 30 in a minute. Anyone who has the code can see every test, so give it only to the people who run tests.
 
 Either way, the test keeps working if the phone loses its connection part-way through. Answers and recordings wait
 on the phone and are sent when the connection returns.
@@ -96,8 +97,13 @@ on one child's score. More in [docs/features/jugnu.md](../docs/features/jugnu.md
 - Tests and recordings are plain files in `jugnu/data/` on the computer that runs Jugnu. That folder is never
   committed to git. Delete a test from its results page, or delete the folder to remove everything.
 - Only a first name is asked for, and it is optional.
-- Nothing leaves the computer unless AI marking is on. Then each recording is sent to the model through OpenRouter,
-  with the list of items the child was asked to read. The child's name is not sent.
+- Nothing leaves the computer unless you turn on AI marking or use the private phone link.
+  - With AI marking on, each recording is sent to the model through OpenRouter, with the list of items the child
+    was asked to read. The child's name is not sent.
+  - With `--phone`, the phone reaches your computer through Cloudflare's tunnel service, so answers and recordings
+    pass through Cloudflare on the way. Nothing is stored there by Jugnu.
+- With no access code, Jugnu answers only its own pages on the computer it runs on. Another website open in the same
+  browser cannot read or change anything, and a proxy put in front of it by mistake is refused.
 
 A child's voice is personal information. Get the permission you need before you record children.
 

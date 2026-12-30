@@ -23,7 +23,7 @@
     <ul>
       <li><strong>On the computer that runs Jugnu:</strong> the child's first name (if you typed one), the grade, every answer, and the recordings of the read-aloud tasks. They are plain files in the <code>jugnu/data</code> folder.</li>
       <li><strong>On the phone, for a short time:</strong> the answers and recordings wait in the browser until they have been sent. After that the phone keeps nothing you need.</li>
-      <li><strong>Nowhere else,</strong> unless you turn on AI marking.</li>
+      <li><strong>Nowhere else,</strong> unless you turn on AI marking or use the private phone link (both are explained below).</li>
     </ul>
     <p>To remove a test, open its results and choose "Delete this test and its recordings". To remove everything, delete the <code>jugnu/data</code> folder.</p>
   </section>
@@ -32,6 +32,11 @@
     <h2>What is sent when AI marking is on</h2>
     <p>Each read-aloud recording is sent to an AI model through OpenRouter, the service whose key you added. The recording is sent with the list of letters, words or sentences the child was asked to read. The child's name is not sent.</p>
     <p>A child's voice is personal information. Before you record children, make sure you have the permission you need (the school's, and the parents' where the rules ask for it), and that sending recordings to an outside service is allowed where you work.</p>
+  </section>
+
+  <section class="card">
+    <h2>What passes through another service with the phone link</h2>
+    <p>If Jugnu was started with the private phone link, the phone reaches this computer through Cloudflare's tunnel service. The child's answers and recordings pass through that service on their way here. Jugnu stores nothing there. If that is not allowed where you work, run the test on this computer, or host Jugnu on a server of your own.</p>
   </section>
 
   <section class="card">

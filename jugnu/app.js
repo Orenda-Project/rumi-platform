@@ -23,6 +23,7 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const { pipeline } = require('stream');
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -73,12 +74,15 @@ function readJson(req, limit) {
     let size = 0;
     req.on('data', (c) => {
       size += c.length;
-      if (size > limit) { reject(Object.assign(new Error('too large'), { status: 413 })); req.destroy(); return; }
+      if (size > limit) { req.pause(); reject(Object.assign(new Error('too_large'), { status: 413, close: true })); return; }
       chunks.push(c);
     });
     req.on('end', () => {
       if (!chunks.length) { resolve({}); return; }
-      try { resolve(JSON.parse(Buffer.concat(chunks).toString('utf8'))); } catch (_) { reject(Object.assign(new Error('bad json'), { status: 400 })); }
+      let body = null;
+      try { body = JSON.parse(Buffer.concat(chunks).toString('utf8')); } catch (_) { reject(Object.assign(new Error('bad_json'), { status: 400 })); return; }
+      // the routes read fields of an object: anything else (null, a number, a list) is an empty one
+      resolve(body && typeof body === 'object' && !Array.isArray(body) ? body : {});
     });
     req.on('error', reject);
   });
@@ -87,7 +91,8 @@ function readJson(req, limit) {
 function cookieOf(req, name) {
   const raw = String(req.headers.cookie || '');
   const hit = raw.split(';').map((s) => s.trim()).find((s) => s.startsWith(`${name}=`));
-  return hit ? decodeURIComponent(hit.slice(name.length + 1)) : null;
+  if (!hit) return null;
+  try { return decodeURIComponent(hit.slice(name.length + 1)); } catch (_) { return null; }
 }
 
 function sameCode(a, b) {
@@ -135,13 +140,13 @@ function sendFile(req, res, f, headers) {
     h['Content-Length'] = end - start + 1;
     res.writeHead(206, h);
     if (req.method === 'HEAD') { res.end(); return; }
-    fs.createReadStream(f.file, { start, end }).pipe(res);
+    pipeline(fs.createReadStream(f.file, { start, end }), res, () => {});
     return;
   }
   h['Content-Length'] = f.size;
   res.writeHead(200, h);
   if (req.method === 'HEAD') { res.end(); return; }
-  fs.createReadStream(f.file).pipe(res);
+  pipeline(fs.createReadStream(f.file), res, () => {});
 }
 
 /** The tests on offer: one entry per language Jugnu can speak, with the parts a coach can pick. */
@@ -193,18 +198,27 @@ function createApp(options) {
   const secureCookie = o.secureCookie === true;
   // The private https link a phone can open (set by server.js when it was started with --phone).
   let phoneLink = null;
+  // Guessing the access code: after 30 wrong tries in a minute, no code is judged until the minute is over.
+  const strikes = { n: 0, since: 0 };
+  const now = typeof o.now === 'function' ? o.now : Date.now;
+  const tooManyGuesses = () => { if (now() - strikes.since > 60000) { strikes.n = 0; strikes.since = now(); } return strikes.n >= 30; };
 
   function allowed(req, url) {
     if (!accessCode) return true;
     if (url.pathname === '/healthz') return true;
     // An upload is allowed by its key alone, like a signed upload link: the key is long, random and used once.
     if (url.pathname.startsWith('/jugnu/upload/')) return true;
-    return sameCode(cookieOf(req, COOKIE), accessCode);
+    const given = cookieOf(req, COOKIE);
+    if (given == null || tooManyGuesses()) return false;
+    if (sameCode(given, accessCode)) return true;
+    strikes.n += 1;
+    return false;
   }
 
   async function sink(req, res, url) {
     const rest = url.pathname.slice(SINK.length).split('/');
-    const id = decodeURIComponent(rest[0] || '');
+    let id = '';
+    try { id = decodeURIComponent(rest[0] || ''); } catch (_) { id = ''; }
     const call = rest[1] || '';
     if (!SESSION_ID.test(id) || rest.length !== 2) return send(res, 404, { error: 'not_found' });
     if (!lib.sessions.get(id)) return send(res, 404, { error: 'no_session' });
@@ -251,12 +265,14 @@ function createApp(options) {
     const grade = GRADES.includes(Number(b.grade)) ? Number(b.grade) : 3;
     const lang = LANGS.includes(b.lang) ? b.lang : 'en';
     // Only a first name is kept, and only on this computer. An empty name is fine.
-    const first = String(b.first_name || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 40);
+    const first = (typeof b.first_name === 'string' ? b.first_name : '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 40);
     const f = formFor(formsOf(publicDirs), grade, lang);
     if (!f) return send(res, 409, { error: 'no_test', hint: 'No test file was found. Run: node jugnu/build-test.js' });
     const block = f.blocks.some((x) => x.id === b.block) ? b.block : 'full';
     const id = crypto.randomBytes(12).toString('base64url');
     const session = lib.sessions.create({ id, child: { first_name: first || null, grade }, form: f.form, lang, block, mode: 'proctored' });
+    // a test that could not be written down must not be started: the child's answers would have nowhere to go
+    if (!session || !session.id || !lib.sessions.get(id)) return send(res, 500, { error: 'not_saved', hint: 'Jugnu could not write to its data folder. Check that the folder exists and can be written to.' });
     const q = new URLSearchParams({ s: id, form: f.form, mode: 'proctored', lang, block, back: `/coach/results.html?s=${id}` });
     const play = `/sa/play.html?${q.toString()}${first ? `#n=${encodeURIComponent(first)}` : ''}`;
     return send(res, 201, { id: session.id || id, play_url: play, results_url: `/coach/results.html?s=${id}` });
@@ -266,7 +282,11 @@ function createApp(options) {
     const rest = url.pathname.slice('/jugnu/api/sessions/'.length).split('/').map((s) => { try { return decodeURIComponent(s); } catch (_) { return ''; } });
     const id = rest[0];
     if (!SESSION_ID.test(id) || !lib.sessions.get(id)) return send(res, 404, { error: 'no_session' });
-    if (rest.length === 1 && req.method === 'DELETE') { await lib.sessions.remove(id); return send(res, 200, { ok: true }); }
+    if (rest.length === 1 && req.method === 'DELETE') {
+      // only say it is gone when it is: a recording left on disk and no longer listed would be the worst outcome
+      const gone = (await lib.sessions.remove(id)) === true;
+      return send(res, gone ? 200 : 500, gone ? { ok: true } : { ok: false, error: 'not_deleted', hint: 'Some files could not be removed from the data folder.' });
+    }
     if (rest[1] === 'results' && req.method === 'GET') {
       const r = await lib.results(id);
       if (r && Number.isInteger(r.status) && r.status >= 400) return send(res, r.status, { error: r.error || 'not_found' });
@@ -306,13 +326,24 @@ function createApp(options) {
 
   async function route(req, res) {
     const url = new URL(req.url, 'http://localhost');
+    if (!accessCode) {
+      // No access code means "this computer only". Another website open in the same browser must not be able to
+      // start, read or delete tests, whether by posting across sites or by pointing its own name at this
+      // computer, and a proxy in front of Jugnu must not expose it by accident.
+      const host = String(req.headers.host || '').toLowerCase();
+      const forwarded = ['forwarded', 'x-forwarded-for', 'x-forwarded-host', 'x-real-ip', 'cf-connecting-ip'].some((h) => req.headers[h]);
+      if (forwarded || !/^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(host)) return send(res, 403, 'Jugnu has no access code set, so it answers only on the computer it runs on.');
+      const origin = req.headers.origin;
+      if (origin && origin !== `http://${host}`) return send(res, 403, { error: 'cross_site' });
+    }
     // The access code arrives once in the link (?k=…), becomes a cookie, and leaves the address bar.
     if (accessCode && url.searchParams.has('k')) {
-      if (!sameCode(url.searchParams.get('k'), accessCode)) return send(res, 403, 'This link has the wrong code. Use the link shown where Jugnu was started.');
+      if (tooManyGuesses()) return send(res, 429, 'Too many wrong codes. Wait a minute, then use the link shown where Jugnu was started.');
+      if (!sameCode(url.searchParams.get('k'), accessCode)) { strikes.n += 1; return send(res, 403, 'This link has the wrong code. Use the link shown where Jugnu was started.'); }
       url.searchParams.delete('k');
       const q = url.searchParams.toString();
       return send(res, 302, null, {
-        Location: url.pathname + (q ? `?${q}` : ''),
+        Location: url.pathname.replace(/^\/{2,}/, '/') + (q ? `?${q}` : ''),
         // "Secure" only when this request really came over https (a tunnel or a host in front says so), so the
         // same code still works on http://localhost
         'Set-Cookie': `${COOKIE}=${encodeURIComponent(accessCode)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=43200${secureCookie && /\bhttps\b/.test(String(req.headers['x-forwarded-proto'] || '')) ? '; Secure' : ''}`,
@@ -344,11 +375,13 @@ function createApp(options) {
 
   function handle(req, res) {
     const started = Date.now();
-    res.on('finish', () => log(`${req.method} ${String(req.url).split('?')[0]} ${res.statusCode} ${Date.now() - started}ms`));
+    const shown = String(req.url).split('?')[0].replace(/^\/jugnu\/upload\/.*/, '/jugnu/upload/<key>');
+    res.on('finish', () => log(`${req.method} ${shown} ${res.statusCode} ${Date.now() - started}ms`));
     route(req, res).catch((e) => {
       if (res.headersSent) { res.destroy(); return; }
       const status = e && Number.isInteger(e.status) ? e.status : 500;
-      send(res, status, { error: status === 500 ? 'server_error' : (e.message || 'error') });
+      send(res, status, { error: status === 500 ? 'server_error' : (e.message || 'error') }, e && e.close ? { Connection: 'close' } : null);
+      if (e && e.close) res.on('finish', () => req.destroy());
       if (status === 500) log(`error: ${e && e.stack ? e.stack : e}`);
     });
   }

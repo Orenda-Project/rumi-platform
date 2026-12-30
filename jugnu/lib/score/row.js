@@ -57,23 +57,23 @@ function defaultDeps(deps = {}) {
     env,
     chatJSON: (call) => llmOf().chatJSON(call),
     model: () => require('../scoring/models').modelFor(env),
-    clipOf: async (key) => {
+    clipOf: async (key, signal) => {
       const m = mediaOf();
       const file = fileOf(key);
       const dur = (await m.probeDuration(file)) || (await m.decodedDuration(file)) || SECONDS + 5;
-      const clip = await m.cutClip(file, 0, dur, 'mp3');
+      const clip = await m.cutClip(file, 0, dur, 'mp3', signal);
       m.cleanup(clip.path);
       return { base64: clip.base64, durationSec: dur };
     },
     // the voice check: the clip the model hears, as 16 kHz mono samples
     pcmOf: (clip, signal) => require('../voice-activity').pcmOf(mediaOf(), clip, signal),
     // one recording for a whole part: read once, cut each item's stretch
-    sliceOf: async (key, windows) => {
+    sliceOf: async (key, windows, signal) => {
       const m = mediaOf();
       const file = fileOf(key);
       const out = [];
       for (const w of windows) {
-        const clip = await m.cutClip(file, w.from_s, w.to_s, 'mp3');
+        const clip = await m.cutClip(file, w.from_s, w.to_s, 'mp3', signal);
         m.cleanup(clip.path);
         out.push({ base64: clip.base64, durationSec: Math.max(0.5, w.to_s - w.from_s) });
       }

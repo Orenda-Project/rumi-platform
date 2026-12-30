@@ -41,6 +41,16 @@ const LANGS = ['ur', 'en'];
 const TASK_RE = /^[a-z]{2}\.[a-z0-9_]{1,40}$/;
 const MAX_EVENTS = 500;
 const MAX_RESULTS = 40;
+// Ceilings on what one session may store, so that one phone (or one program pretending to be a phone) cannot fill the
+// disk. Each is far above what a real test needs: a result of 100 items is a few kilobytes, a test has under 60 tasks,
+// and a recording is asked for once per try. Events have no size limit of their own here: the page's events can be
+// large (a finished task lists every item), and what the store keeps of each one is cut down to a few hundred characters.
+const MAX_RESULT_CHARS = 256 * 1024;
+const MAX_EVENT_TYPE = 40;
+const MAX_ROWS = 200;
+const MAX_TIMINGS = 600;
+const MAX_UPLOAD_KEYS = 400;
+const small = (v, max) => { try { return JSON.stringify(v).length <= max; } catch (_) { return false; } };
 const PRESIGN_TTL_SECONDS = 15 * 60;
 // jugnu / session / secret / file name. Each part has its own alphabet, so a key can never hold a path.
 const KEY_RE = /^jugnu\/([A-Za-z0-9_-]{6,64})\/([a-f0-9]{32})\/([a-z]{2}\.[a-z0-9_]{1,40}(?:__[A-Za-z0-9_.-]{1,40})?\.(?:webm|ogg|m4a|mp3))$/;
@@ -84,13 +94,22 @@ function createSink({ store, batteries, env, switches, scorer, log, now = () => 
     const clean = events.map(cleanEvent);
     const okResult = (r) => r && typeof r === 'object' && typeof r.task_id === 'string' && TASK_RE.test(r.task_id);
     if (clean.includes(null) || !results.every(okResult)) return { status: 'invalid', reason: 'bad_batch' };
+    if (!results.every((r) => small(r, MAX_RESULT_CHARS))) return { status: 'invalid', reason: 'bad_batch' };
+    // a session has a row per task it took: results that would open more rows than any test has tasks are refused
+    const have = new Set(store.listRows(sessionId).map((r) => r.block));
+    const opens = new Set(results.map((r) => r.task_id).filter((id) => !have.has(id)));
+    if (have.size + opens.size > MAX_ROWS) return { status: 'invalid', reason: 'bad_batch' };
 
     if (results.length) {
       const put = store.putResults(sessionId, results, LANGS.includes(lang) ? lang : null, { mcqFloor: switches().mcqFloor === true });
       if (!put || !put.ok) throw new Error(`results: ${(put && put.reason) || 'failed'}`);
     }
+    const timed = Object.keys((store.getSession(sessionId) || {}).timings || {}).length;
+    let fresh = 0;
     for (const e of clean.filter((x) => TIMED.includes(x.type))) {
       const key = e.task_id && TASK_RE.test(e.task_id) ? `sa.${e.task_id}.${e.type}` : `sa.${e.type}`;
+      if (timed + fresh >= MAX_TIMINGS) break;   // the session's timings have a ceiling too
+      fresh += 1;
       store.recordTiming(sessionId, key, whenOf(e));
     }
     const start = clean.find((e) => e.type === 'session_start');
@@ -105,7 +124,9 @@ function createSink({ store, batteries, env, switches, scorer, log, now = () => 
     });
     if (!synced || !synced.ok) throw new Error(`sync: ${(synced && synced.reason) || 'failed'}`);
     // every event of the batch, in the session's append-only file (an event already there is not added again)
-    store.appendEvents(sessionId, events.map(keptEvent));
+    // An event is never a reason to refuse a batch (a refused batch would stop the phone's whole upload): what is
+    // kept of each one is already small, and an over-long name is cut.
+    store.appendEvents(sessionId, events.map(keptEvent).map((e) => (e && typeof e.type === 'string' && e.type.length > MAX_EVENT_TYPE ? { ...e, type: e.type.slice(0, MAX_EVENT_TYPE) } : e)));
     if (end && session.status !== 'completed') {
       store.setSessionStatus(sessionId, 'completed');
       store.recordTiming(sessionId, 'sa.finished', now());
@@ -126,6 +147,7 @@ function createSink({ store, batteries, env, switches, scorer, log, now = () => 
     if (!keepAudio(env)) return { status: 'ok', skip: true, reason: 'audio_off' };
     const key = audioKey(session, taskId, itemId, ext);
     const all = store.uploads(sessionId);
+    if (!Object.prototype.hasOwnProperty.call(all, key) && Object.keys(all).length >= MAX_UPLOAD_KEYS) return { status: 'invalid', reason: 'too_many' };
     all[key] = { task_id: taskId, item_id: itemId || null, content_type: type, expires_at: new Date(now().getTime() + PRESIGN_TTL_SECONDS * 1000).toISOString(), used_at: null };
     store.saveUploads(sessionId, all);
     const url = `${String(origin || '').replace(/\/+$/, '')}/jugnu/upload/${encodeURIComponent(key)}`;
@@ -140,6 +162,12 @@ function createSink({ store, batteries, env, switches, scorer, log, now = () => 
    */
   async function upload(key, stream, { contentType, contentLength } = {}) {
     let tmp = null;
+    let claimed = null;
+    const giveBack = () => {
+      if (!claimed) return;
+      try { const again = store.uploads(claimed.sessionId); if (again[claimed.key]) { again[claimed.key].used_at = null; store.saveUploads(claimed.sessionId, again); } } catch (_) { /* the key stays used */ }
+      claimed = null;
+    };
     try {
       const m = typeof key === 'string' ? KEY_RE.exec(key) : null;
       if (!m) return { status: 'invalid', reason: 'bad_key' };
@@ -153,13 +181,19 @@ function createSink({ store, batteries, env, switches, scorer, log, now = () => 
       if (contentType && !MEDIA.audio.types[baseType(contentType)]) return { status: 'invalid', reason: 'wrong_type' };
       if (contentLength != null && Number(contentLength) > maxAudioBytes) return { status: 'invalid', reason: 'too_large' };
 
+      // The key is taken now, before a byte is read, so two uploads on one key cannot run side by side. It is given
+      // back if this upload does not end with a file.
+      minted.used_at = now().toISOString();
+      store.saveUploads(sessionId, all);
+      claimed = { sessionId, key };
+
       const file = store.audioFile(sessionId, name);
       ensureDir(path.dirname(file));
       tmp = tmpName(file);
       let bytes = 0;
       let tooLarge = false;
       let ended = false;
-      const out = fs.createWriteStream(tmp);
+      const out = fs.createWriteStream(tmp, { mode: 0o600 });
       await new Promise((resolve, reject) => {
         out.on('error', reject);
         out.on('finish', resolve);
@@ -174,18 +208,18 @@ function createSink({ store, batteries, env, switches, scorer, log, now = () => 
         // the sender went away before the end: nothing of a half recording is kept
         stream.on('close', () => { if (!ended && !tooLarge) reject(new Error('upload_cut_short')); });
       });
-      if (tooLarge) { fs.rmSync(tmp, { force: true }); return { status: 'invalid', reason: 'too_large' }; }
-      if (!bytes) { fs.rmSync(tmp, { force: true }); return { status: 'invalid', reason: 'empty' }; }
+      if (tooLarge) { fs.rmSync(tmp, { force: true }); giveBack(); return { status: 'invalid', reason: 'too_large' }; }
+      if (!bytes) { fs.rmSync(tmp, { force: true }); giveBack(); return { status: 'invalid', reason: 'empty' }; }
       // a recording whose task already has its marks is never replaced: the marks were made from the file that is there
       const row = store.getRow(sessionId, minted.task_id);
       const frozen = Boolean(row && row.ai_marks) && fs.existsSync(file);
       if (frozen) fs.rmSync(tmp, { force: true });
       else fs.renameSync(tmp, file);
-      const after = store.uploads(sessionId);
-      if (after[key]) { after[key].used_at = now().toISOString(); store.saveUploads(sessionId, after); }
+      claimed = null;   // the upload ended with a file: the key stays used
       return { status: 'ok', bytes };
     } catch (e) {
       if (tmp) { try { fs.rmSync(tmp, { force: true }); } catch (_) { /* nothing was written */ } }
+      giveBack();
       log.error('jugnu.upload_failed', { error: String((e && e.message) || e).slice(0, 200) });
       return { status: 'error', reason: 'internal' };
     }

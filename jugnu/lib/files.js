@@ -9,8 +9,12 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 
+// Children's answers and recordings: readable by the account that runs Jugnu and by nobody else on the computer.
+const DIR_MODE = 0o700;
+const FILE_MODE = 0o600;
+
 function ensureDir(dir) {
-  fs.mkdirSync(dir, { recursive: true });
+  fs.mkdirSync(dir, { recursive: true, mode: DIR_MODE });
   return dir;
 }
 
@@ -20,7 +24,7 @@ function writeFileAtomic(file, data) {
   ensureDir(path.dirname(file));
   const tmp = tmpName(file);
   try {
-    fs.writeFileSync(tmp, data);
+    fs.writeFileSync(tmp, data, { mode: FILE_MODE });
     fs.renameSync(tmp, file);
   } catch (e) {
     try { fs.unlinkSync(tmp); } catch (_) { /* nothing was written */ }
@@ -28,7 +32,8 @@ function writeFileAtomic(file, data) {
   }
 }
 
-const writeJson = (file, value) => writeFileAtomic(file, `${JSON.stringify(value, null, 1)}\n`);
+// One line, no indent: an indented file grows with every level of nesting in what a phone sends.
+const writeJson = (file, value) => writeFileAtomic(file, `${JSON.stringify(value)}\n`);
 
 /** The file's JSON; null when it is missing or cannot be read. */
 function readJson(file) {
@@ -37,4 +42,4 @@ function readJson(file) {
   try { return JSON.parse(text); } catch (_) { return null; }
 }
 
-module.exports = { ensureDir, tmpName, writeFileAtomic, writeJson, readJson };
+module.exports = { ensureDir, tmpName, writeFileAtomic, writeJson, readJson, DIR_MODE, FILE_MODE };
