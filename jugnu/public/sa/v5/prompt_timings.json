@@ -1,0 +1,462 @@
+{
+  "sa/v5/en/11e4b6281fd2.mp3": {
+    "speech_start_ms": 310,
+    "speech_end_ms": 1605,
+    "dur_ms": 1735,
+    "first_end_ms": 403,
+    "speech_spans_ms": [
+      [
+        310,
+        403
+      ],
+      [
+        911,
+        1004
+      ],
+      [
+        1512,
+        1605
+      ]
+    ]
+  },
+  "sa/v5/en/27935baf8897.mp3": {
+    "speech_start_ms": 310,
+    "speech_end_ms": 1837,
+    "dur_ms": 1966,
+    "first_end_ms": 478,
+    "speech_spans_ms": [
+      [
+        310,
+        478
+      ],
+      [
+        989,
+        1157
+      ],
+      [
+        1668,
+        1837
+      ]
+    ]
+  },
+  "sa/v5/en/2f988087bd31.mp3": {
+    "speech_start_ms": 310,
+    "speech_end_ms": 1681,
+    "dur_ms": 1811,
+    "first_end_ms": 427,
+    "speech_spans_ms": [
+      [
+        310,
+        427
+      ],
+      [
+        937,
+        1054
+      ],
+      [
+        1564,
+        1681
+      ]
+    ]
+  },
+  "sa/v5/en/360e801b2da2.mp3": {
+    "speech_start_ms": 310,
+    "speech_end_ms": 1617,
+    "dur_ms": 1745,
+    "first_end_ms": 414,
+    "speech_spans_ms": [
+      [
+        310,
+        414
+      ],
+      [
+        911,
+        1016
+      ],
+      [
+        1512,
+        1617
+      ]
+    ]
+  },
+  "sa/v5/en/5b692ca8b35c.mp3": {
+    "speech_start_ms": 310,
+    "speech_end_ms": 1760,
+    "dur_ms": 1889,
+    "first_end_ms": 454,
+    "speech_spans_ms": [
+      [
+        310,
+        454
+      ],
+      [
+        963,
+        1107
+      ],
+      [
+        1616,
+        1760
+      ]
+    ]
+  },
+  "sa/v5/en/6cc5c36d85b2.mp3": {
+    "speech_start_ms": 310,
+    "speech_end_ms": 1691,
+    "dur_ms": 1819,
+    "first_end_ms": 438,
+    "speech_spans_ms": [
+      [
+        310,
+        438
+      ],
+      [
+        937,
+        1065
+      ],
+      [
+        1564,
+        1691
+      ]
+    ]
+  },
+  "sa/v5/en/902fc6e315f9.mp3": {
+    "speech_start_ms": 310,
+    "speech_end_ms": 2169,
+    "dur_ms": 2294,
+    "first_end_ms": 601,
+    "speech_spans_ms": [
+      [
+        310,
+        601
+      ],
+      [
+        1093,
+        1385
+      ],
+      [
+        1877,
+        2169
+      ]
+    ]
+  },
+  "sa/v5/en/c1a26ae596e8.mp3": {
+    "speech_start_ms": 310,
+    "speech_end_ms": 1912,
+    "dur_ms": 2022,
+    "first_end_ms": 501,
+    "speech_spans_ms": [
+      [
+        310,
+        501
+      ],
+      [
+        1015,
+        1207
+      ],
+      [
+        1721,
+        1912
+      ]
+    ]
+  },
+  "sa/v5/en/d24717892746.mp3": {
+    "speech_start_ms": 310,
+    "speech_end_ms": 1688,
+    "dur_ms": 1793,
+    "first_end_ms": 431,
+    "speech_spans_ms": [
+      [
+        310,
+        431
+      ],
+      [
+        937,
+        1061
+      ],
+      [
+        1564,
+        1688
+      ]
+    ]
+  },
+  "sa/v5/en/e7745a4e7e63.mp3": {
+    "speech_start_ms": 309,
+    "speech_end_ms": 2859,
+    "dur_ms": 2968,
+    "first_end_ms": 822,
+    "speech_spans_ms": [
+      [
+        309,
+        822
+      ],
+      [
+        1328,
+        1840
+      ],
+      [
+        2347,
+        2859
+      ]
+    ]
+  },
+  "sa/v5/en/fa6a577d1290.mp3": {
+    "speech_start_ms": 310,
+    "speech_end_ms": 1543,
+    "dur_ms": 1667,
+    "first_end_ms": 394,
+    "speech_spans_ms": [
+      [
+        310,
+        394
+      ],
+      [
+        884,
+        968
+      ],
+      [
+        1459,
+        1543
+      ]
+    ]
+  },
+  "sa/v5/ur/025b34d4fe2f.mp3": {
+    "speech_start_ms": 308,
+    "speech_end_ms": 1693,
+    "dur_ms": 1814,
+    "first_end_ms": 439,
+    "speech_spans_ms": [
+      [
+        308,
+        439
+      ],
+      [
+        935,
+        1066
+      ],
+      [
+        1562,
+        1693
+      ]
+    ]
+  },
+  "sa/v5/ur/1e44932e4988.mp3": {
+    "speech_start_ms": 300,
+    "speech_end_ms": 1920,
+    "dur_ms": 2041,
+    "first_end_ms": 510,
+    "speech_spans_ms": [
+      [
+        300,
+        510
+      ],
+      [
+        1006,
+        1215
+      ],
+      [
+        1711,
+        1920
+      ]
+    ]
+  },
+  "sa/v5/ur/251ed2ae0d9a.mp3": {
+    "speech_start_ms": 309,
+    "speech_end_ms": 1923,
+    "dur_ms": 2021,
+    "first_end_ms": 512,
+    "speech_spans_ms": [
+      [
+        309,
+        512
+      ],
+      [
+        1014,
+        1217
+      ],
+      [
+        1719,
+        1923
+      ]
+    ]
+  },
+  "sa/v5/ur/5ce2f6497740.mp3": {
+    "speech_start_ms": 300,
+    "speech_end_ms": 1859,
+    "dur_ms": 1958,
+    "first_end_ms": 500,
+    "speech_spans_ms": [
+      [
+        300,
+        500
+      ],
+      [
+        979,
+        1179
+      ],
+      [
+        1658,
+        1859
+      ]
+    ]
+  },
+  "sa/v5/ur/6cbe48d95dc1.mp3": {
+    "speech_start_ms": 304,
+    "speech_end_ms": 1683,
+    "dur_ms": 1804,
+    "first_end_ms": 429,
+    "speech_spans_ms": [
+      [
+        304,
+        429
+      ],
+      [
+        931,
+        1056
+      ],
+      [
+        1558,
+        1683
+      ]
+    ]
+  },
+  "sa/v5/ur/779c963e7c67.mp3": {
+    "speech_start_ms": 307,
+    "speech_end_ms": 1775,
+    "dur_ms": 1876,
+    "first_end_ms": 469,
+    "speech_spans_ms": [
+      [
+        307,
+        469
+      ],
+      [
+        960,
+        1122
+      ],
+      [
+        1613,
+        1775
+      ]
+    ]
+  },
+  "sa/v5/ur/7bdf15eab074.mp3": {
+    "speech_start_ms": 308,
+    "speech_end_ms": 1923,
+    "dur_ms": 2021,
+    "first_end_ms": 513,
+    "speech_spans_ms": [
+      [
+        308,
+        513
+      ],
+      [
+        1014,
+        1218
+      ],
+      [
+        1719,
+        1923
+      ]
+    ]
+  },
+  "sa/v5/ur/a9d258188036.mp3": {
+    "speech_start_ms": 307,
+    "speech_end_ms": 1623,
+    "dur_ms": 1722,
+    "first_end_ms": 420,
+    "speech_spans_ms": [
+      [
+        307,
+        420
+      ],
+      [
+        908,
+        1023
+      ],
+      [
+        1509,
+        1623
+      ]
+    ]
+  },
+  "sa/v5/ur/ba9f9a10b1b5.mp3": {
+    "speech_start_ms": 309,
+    "speech_end_ms": 2096,
+    "dur_ms": 2195,
+    "first_end_ms": 581,
+    "speech_spans_ms": [
+      [
+        309,
+        581
+      ],
+      [
+        1067,
+        1339
+      ],
+      [
+        1824,
+        2096
+      ]
+    ]
+  },
+  "sa/v5/ur/c29476e64ba4.mp3": {
+    "speech_start_ms": 299,
+    "speech_end_ms": 1843,
+    "dur_ms": 1958,
+    "first_end_ms": 480,
+    "speech_spans_ms": [
+      [
+        299,
+        480
+      ],
+      [
+        978,
+        1163
+      ],
+      [
+        1658,
+        1843
+      ]
+    ]
+  },
+  "sa/v5/ur/cdfab322cbde.mp3": {
+    "speech_start_ms": 299,
+    "speech_end_ms": 1842,
+    "dur_ms": 1938,
+    "first_end_ms": 483,
+    "speech_spans_ms": [
+      [
+        299,
+        483
+      ],
+      [
+        979,
+        1162
+      ],
+      [
+        1658,
+        1842
+      ]
+    ]
+  },
+  "sa/v5/ur/dabd63291f3b.mp3": {
+    "speech_start_ms": 310,
+    "speech_end_ms": 2856,
+    "dur_ms": 2968,
+    "first_end_ms": 818,
+    "speech_spans_ms": [
+      [
+        310,
+        818
+      ],
+      [
+        1329,
+        1837
+      ],
+      [
+        2347,
+        2856
+      ]
+    ]
+  }
+}

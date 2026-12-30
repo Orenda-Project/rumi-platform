@@ -1,0 +1,982 @@
+/* The self-administered battery's screens (sa-ui.js). One child, one phone, 360×640 first.
+   Navy text on a warm paper; ONE warm accent (Jugnu's amber) for the primary action and the clock's light.
+   No external fonts except the house Nastaliq from /wq/fonts. */
+@font-face{font-family:"SAE Nastaliq";src:url(/wq/fonts/wq-nastaliq-6.woff2) format("woff2");font-display:swap;size-adjust:140%;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+00A0,U+200C-200F,U+2066-2069,U+25CC}
+
+:root{
+  --sae-ink:#001F3F;--sae-ink-2:#3A4A5E;
+  --sae-paper:#FFF8EC;--sae-card:#FFFFFF;--sae-line:#EADBC2;
+  --sae-accent:#F2A516;--sae-accent-d:#B97700;--sae-accent-l:#FFEBC2;
+  --sae-ok:#1E7A46;--sae-ok-bg:#DFF3E6;--sae-again:#8A5E06;--sae-again-bg:#FFF2CF;
+  --sae-r:22px;--sae-tap:64px;
+  --sae-f:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --sae-fu:"SAE Nastaliq","Noto Nastaliq Urdu","Jameel Noori Nastaleeq",system-ui,sans-serif;
+}
+html,body{margin:0;padding:0;background:var(--sae-paper);color:var(--sae-ink);font-family:var(--sae-f);-webkit-text-size-adjust:100%;touch-action:manipulation}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit}
+
+.sae{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--sae-paper);color:var(--sae-ink);-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.sae[lang=ur],.sae [lang=ur]{font-family:var(--sae-fu);line-height:2.1;word-spacing:.12em}
+.sae[lang=en] [lang=ur]{line-height:2.1}
+
+.sae-screen{flex:1;min-width:0;display:flex;flex-direction:column;width:100%;max-width:520px;margin:0 auto;padding:12px 16px 16px;gap:10px}
+.sae-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
+.sae-foot{display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:6px}
+.sae-top{display:flex;align-items:center;justify-content:space-between;min-height:44px}
+.sae-dots{display:flex;gap:8px;align-items:center;min-width:0;flex:1 1 auto;overflow:hidden}
+.sae-dot{flex:0 0 auto;width:12px;height:12px;border-radius:50%;background:var(--sae-line)}
+.sae-dot.is-done{background:var(--sae-ink)}
+.sae-dot.is-now{background:var(--sae-accent);box-shadow:0 0 0 4px var(--sae-accent-l)}
+.sae-row{display:flex;align-items:center;justify-content:center;gap:16px;width:100%}
+
+.sae-h1{margin:0;font-size:30px;line-height:1.25;font-weight:800;letter-spacing:-.01em}
+.sae[lang=ur] .sae-h1{font-size:30px;line-height:2;font-weight:700;letter-spacing:0}
+.sae-xl{font-size:40px}
+.sae[lang=ur] .sae-xl{font-size:40px}
+.sae-sub{margin:0;font-size:20px;line-height:1.45;color:var(--sae-ink-2)}
+.sae[lang=ur] .sae-sub{line-height:2.1}
+.sae-say{margin:0;font-size:20px;line-height:1.5;max-width:30ch}
+.sae[lang=ur] .sae-say{line-height:2.2}
+
+.sae-jugnu{width:168px;height:168px;object-fit:contain;display:block}
+.sae-jugnu-s{width:84px;height:84px}
+.sae-jugnu-f{display:grid;place-items:center;font-size:72px;line-height:1;font-family:var(--sae-f)}
+.sae-jugnu-s.sae-jugnu-f{font-size:44px}
+.sae-big-ico{font-size:88px;line-height:1;font-family:var(--sae-f)}
+
+/* buttons: big, round, one primary per screen */
+.sae-btn{display:flex;align-items:center;justify-content:center;width:100%;max-width:360px;min-height:var(--sae-tap);padding:10px 24px;border-radius:999px;border:0;font-size:24px;font-weight:800;cursor:pointer;transition:transform .08s ease,box-shadow .08s ease}
+.sae[lang=ur] .sae-btn{font-weight:700;line-height:1.9;font-size:24px}
+.sae-primary{background:var(--sae-accent);color:var(--sae-ink);box-shadow:0 6px 0 var(--sae-accent-d)}
+.sae-primary:active{transform:translateY(4px);box-shadow:0 2px 0 var(--sae-accent-d)}
+.sae-go{min-height:88px;font-size:32px}
+.sae-secondary{background:var(--sae-card);color:var(--sae-ink);border:3px solid var(--sae-line);min-height:var(--sae-tap)}
+.sae-replay,.sae-mute{width:var(--sae-tap);height:var(--sae-tap);border-radius:50%;border:3px solid var(--sae-line);background:var(--sae-card);font-size:28px;line-height:1;font-family:var(--sae-f);display:grid;place-items:center;cursor:pointer;flex:0 0 auto}
+.sae-mute{width:52px;height:52px;font-size:24px}
+.sae-replay:active,.sae-mute:active{transform:scale(.94)}
+.sae-btn:focus-visible,.sae-opt:focus-visible,.sae-pic:focus-visible,.sae-replay:focus-visible,.sae-mute:focus-visible{outline:4px solid var(--sae-ink);outline-offset:3px}
+
+.sae-chip{display:inline-block;margin:0;padding:4px 16px;border-radius:999px;background:var(--sae-accent-l);color:var(--sae-ink);font-weight:800;font-size:18px}
+.sae[lang=ur] .sae-chip{font-weight:700;line-height:1.9}
+
+/* audio check pictures */
+.sae-pics{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%}
+.sae-pic{min-height:132px;border-radius:var(--sae-r);border:3px solid var(--sae-line);background:var(--sae-card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;box-shadow:0 5px 0 var(--sae-line)}
+.sae-pic:active{transform:translateY(3px);box-shadow:0 2px 0 var(--sae-line)}
+.sae-pic-e{font-size:56px;line-height:1;font-family:var(--sae-f)}
+.sae-pic-w{font-size:20px;font-weight:700}
+
+/* answer options */
+.sae-opts{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:12px;width:100%}
+.sae-opt{min-height:96px;border-radius:var(--sae-r);border:3px solid var(--sae-line);background:var(--sae-card);color:var(--sae-ink);font-size:44px;font-weight:800;line-height:1.2;display:grid;place-items:center;cursor:pointer;box-shadow:0 5px 0 var(--sae-line);font-family:var(--sae-f)}
+/* Nastaliq ink reaches ~2em above the line's middle (ک with ھ) and ~1.5em below it (the tail of م), and «دوست» is ~3.5em
+   wide at the face's size-adjust: the tile's line and padding hold it all, the size fits two tiles across a phone */
+.sae-opt[lang=ur]{font-family:var(--sae-fu);font-weight:400;font-size:clamp(28px,8.8vw,40px);line-height:2.6;padding:.8em 4px .35em}
+/* one letter: its ink sits about evenly round the line's middle, so a tighter line keeps five letter tiles on one screen */
+.sae-opt.is-short[lang=ur]{font-size:clamp(26px,8vw,36px);line-height:2.9;padding:4px}
+.sae-opts.is-many .sae-opt{min-height:72px;font-size:32px}
+.sae-opt:active,.sae-opt.is-pressed{transform:translateY(3px);box-shadow:0 2px 0 var(--sae-line);background:var(--sae-accent-l);border-color:var(--sae-accent)}
+.sae-opt:disabled{cursor:default}
+.sae-opt.is-right{background:var(--sae-ok-bg);border-color:var(--sae-ok);color:var(--sae-ok);position:relative}
+.sae-opt.is-right::after{content:"✓";position:absolute;top:6px;inset-inline-end:10px;font-size:22px;font-family:var(--sae-f);line-height:1}
+.sae-opt.is-tried{background:var(--sae-again-bg);border-color:var(--sae-again)}
+/* a picture pattern's option: the picture large, its word small underneath */
+.sae-opt.is-glyph{grid-template-rows:auto auto;gap:6px;align-content:center;padding:6px 4px}
+.sae-glyph{display:block;font-size:52px;line-height:1.1}
+.sae-cap{display:block;font-size:18px;font-weight:700;color:var(--sae-ink-2);line-height:1.4}
+.sae-opt.is-glyph[lang=ur] .sae-cap{font-size:20px;line-height:2.1}
+.sae-fb{margin:0;min-height:44px;font-size:20px;font-weight:800;padding:6px 14px;border-radius:14px}
+.sae[lang=ur] .sae-fb{font-weight:700;line-height:2}
+.sae-fb.is-ok{color:var(--sae-ok);background:var(--sae-ok-bg)}
+.sae-fb.is-again{color:var(--sae-again);background:var(--sae-again-bg)}
+.sae-fb.is-empty{background:none}
+
+/* the clock: a shrinking track, Jugnu's light at its end; no digits */
+.sae-clock{position:relative;width:100%;height:20px;border-radius:999px;background:var(--sae-card);border:2px solid var(--sae-line);overflow:visible;flex:0 0 auto;margin:6px 0}
+.sae-clock-fill{position:absolute;top:0;bottom:0;left:0;border-radius:999px;background:linear-gradient(90deg,var(--sae-accent-l),var(--sae-accent))}
+.sae[dir=rtl] .sae-clock-fill{left:auto;right:0;background:linear-gradient(270deg,var(--sae-accent-l),var(--sae-accent))}
+.sae-clock-bug{position:absolute;top:-8px;width:32px;height:32px;border-radius:50%;background:radial-gradient(circle,#FFF6C8 0,var(--sae-accent) 55%,rgba(242,165,22,0) 72%);animation:sae-glow 1.6s ease-in-out infinite}
+.sae-clock.is-low .sae-clock-fill{background:var(--sae-accent)}
+@keyframes sae-glow{50%{transform:scale(1.18)}}
+
+/* read-aloud grid: per_row columns; on a narrow phone each row wraps to two lines (order unchanged) */
+.sae-grid{display:grid;grid-template-columns:repeat(var(--cols,10),minmax(0,1fr));gap:6px;width:100%;padding:10px;background:var(--sae-card);border:3px solid var(--sae-line);border-radius:var(--sae-r)}
+.sae-cell{display:grid;place-items:center;min-width:0;min-height:56px;font-size:34px;font-weight:700;border-radius:10px}
+.sae-cell[lang=ur],.sae-grid[lang=ur] .sae-cell{font-weight:400;font-size:30px;line-height:1.9}
+@media (max-width:520px){.sae-grid{grid-template-columns:repeat(var(--cols-n,5),minmax(0,1fr))}}
+.sae-passage{margin:0;font-size:26px;line-height:1.8;text-align:start;background:var(--sae-card);border:3px solid var(--sae-line);border-radius:var(--sae-r);padding:14px 16px;width:100%}
+.sae-passage[lang=ur]{font-size:28px;line-height:2.3}
+
+.sae-tend .sae-jugnu,.sae-end .sae-jugnu{animation:sae-pop .5s ease-out both}
+@keyframes sae-pop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+
+@media (min-height:760px){.sae-opt{min-height:120px}}
+/* tap: 4–5 big tiles (five: the fifth spans the row) */
+.sae-opts.is-five .sae-opt:last-child{grid-column:1 / -1}
+.sae-label,.sae-sum{margin:0;font-size:40px;font-weight:800;line-height:1.3;letter-spacing:.04em;unicode-bidi:isolate;direction:ltr;font-family:var(--sae-f)}
+.sae-sum{font-size:48px}
+/* a number sequence: one tile per number, the blank a bordered tile reading __ (also when it is last) */
+.sae-seq{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;font-size:30px;letter-spacing:0}
+.sae-seq-tile{display:inline-grid;place-items:center;min-width:48px;min-height:56px;padding:0 6px;border-radius:14px;background:var(--sae-card)}
+.sae-gap{border:3px dashed var(--sae-ink-2);color:var(--sae-ink-2)}
+.sae-seq[dir=rtl]{direction:rtl}
+/* longer rows (6–9 tiles) stay on one line at 360px */
+.sae-seq.is-long{gap:4px;font-size:26px}
+.sae-seq.is-long .sae-seq-tile{min-width:40px;min-height:50px;padding:0 4px}
+.sae-seq.is-xlong{gap:2px;font-size:20px}
+.sae-seq.is-xlong .sae-seq-tile{min-width:28px;min-height:42px;padding:0 1px;border-radius:10px}
+.sae-task-tag{margin:0;font-size:18px;font-weight:700;color:var(--sae-ink-2)}
+.sae-danger{color:#8A1C1C;border-color:#E9B7B7}
+
+/* keypad */
+.sae-keyarea{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
+.sae-typed{display:grid;place-items:center;min-width:140px;min-height:68px;padding:4px 18px;border-radius:18px;border:3px solid var(--sae-line);background:var(--sae-card);font-size:44px;font-weight:800;font-family:var(--sae-f);direction:ltr}
+.sae-typed.is-right{background:var(--sae-ok-bg);border-color:var(--sae-ok);color:var(--sae-ok)}
+.sae-typed.is-tried{background:var(--sae-again-bg);border-color:var(--sae-again)}
+.sae-keypad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;max-width:340px;direction:ltr}
+.sae-key{min-height:64px;border-radius:16px;border:3px solid var(--sae-line);background:var(--sae-card);font-size:30px;font-weight:800;font-family:var(--sae-f);cursor:pointer;box-shadow:0 4px 0 var(--sae-line)}
+.sae-key:active{transform:translateY(3px);box-shadow:0 1px 0 var(--sae-line)}
+.sae-key-ok{background:var(--sae-accent);border-color:var(--sae-accent-d);box-shadow:0 4px 0 var(--sae-accent-d)}
+.sae-key:disabled{opacity:.5}
+.sae-counters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%;max-width:340px}
+.sae-counter{height:56px;border-radius:50%;border:3px dashed var(--sae-line);background:var(--sae-card);cursor:pointer;aspect-ratio:1;justify-self:center;width:56px}
+.sae-counter[aria-pressed=true]{background:var(--sae-accent);border:3px solid var(--sae-accent-d)}
+
+/* passage words (record) and the last-word pick */
+.sae-passage .sae-pline{display:block}
+.sae-word{display:inline}
+.sae-passage.is-pick{max-height:60vh;overflow-y:auto}
+.sae-passage.is-pick .sae-word{display:inline-block;min-height:64px;min-width:64px;margin:3px;padding:2px 10px;border-radius:14px;border:2px solid var(--sae-line);background:var(--sae-paper);font:inherit;cursor:pointer}
+.sae-passage.is-pick .sae-word:active{background:var(--sae-accent-l);border-color:var(--sae-accent)}
+.sae-passage.is-pick .sae-word.is-picked{background:var(--sae-accent-l);border-color:var(--sae-accent);border-width:3px;font-weight:700}
+.sa-lw-confirm[disabled]{opacity:.45}
+
+/* oral: the listening mic, the story ear */
+.sae-mic,.sae-ear{width:140px;height:140px;border-radius:50%;display:grid;place-items:center;font-size:64px;line-height:1;font-family:var(--sae-f);background:var(--sae-card);border:4px solid var(--sae-line)}
+.sae-mic.is-on{border-color:var(--sae-accent);box-shadow:0 0 0 0 rgba(242,165,22,.5);animation:sae-pulse 1.4s ease-out infinite}
+@keyframes sae-pulse{0%{box-shadow:0 0 0 0 rgba(242,165,22,.55)}100%{box-shadow:0 0 0 28px rgba(242,165,22,0)}}
+
+/* warm-up bubbles */
+.sae-bubbles{position:relative;width:100%;height:min(60vh,420px)}
+.sae-bubble{position:absolute;width:72px;height:72px;border-radius:50%;border:3px solid #9CC7F0;background:radial-gradient(circle at 30% 30%,#FFFFFF 0,#D6ECFF 35%,#A9D3FA 100%);cursor:pointer;transition:transform .15s ease,opacity .15s ease}
+.sae-bubble.is-popped{transform:scale(1.4);opacity:0;pointer-events:none}
+
+/* coach-facing: the hold corner, the menu, the sync dot, the handover */
+.sae{position:relative}
+.sae-hold{position:absolute;top:0;left:0;width:64px;height:64px;border:0;background:transparent;z-index:5;cursor:default;-webkit-touch-callout:none}
+.sae-hold-ring{position:absolute;inset:14px;border-radius:50%;border:3px solid transparent}
+.sae-hold.is-holding .sae-hold-ring{border-color:var(--sae-ink);animation:sae-hold 3s linear forwards}
+@keyframes sae-hold{from{transform:scale(.3);opacity:.3}to{transform:scale(1);opacity:1}}
+.sae-sync{position:absolute;top:8px;right:8px;width:12px;height:12px;border-radius:50%;background:#9AA5B1;z-index:4}
+.sae-sync[data-state=synced],.sae-sync[data-state=ok]{background:#1E7A46}
+.sae-sync[data-state=pending],.sae-sync[data-state=syncing]{background:var(--sae-accent)}
+.sae-sync[data-state=offline],.sae-sync[data-state=error]{background:#B3261E}
+.sae-coach-menu{position:fixed;inset:0;background:rgba(0,31,63,.55);display:grid;place-items:center;z-index:10;padding:16px}
+.sae-coach-card{background:var(--sae-card);border-radius:var(--sae-r);padding:20px 16px;width:100%;max-width:360px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.sae-handover .sae-name{font-weight:800}
+.sae-end.is-proctored .sae-handback{color:var(--sae-ink);font-weight:800;font-size:24px;background:var(--sae-accent-l);border-radius:var(--sae-r);padding:14px 18px}
+
+@media (prefers-reduced-motion:reduce){
+  .sae *,.sae *::before,.sae *::after{animation:none!important;transition:none!important}
+}
+
+/* fit 360×640: the primary action stays on screen (sticky foot); keypad screens drop the big Jugnu */
+.sae-foot{position:sticky;bottom:0;background:var(--sae-paper);padding-bottom:8px;z-index:2}
+.sae-intro .sae-jugnu{width:120px;height:120px}
+.sae-intro .sae-sub{font-size:18px}
+.sae-run-keypad .sae-jugnu,.sae-practice .sae-keyarea ~ * .sae-jugnu{display:none}
+.sae-run-keypad .sae-body,.sae-practice .sae-body{gap:8px;justify-content:flex-start}
+.sae-sumrow{display:flex;align-items:center;justify-content:center;gap:12px;direction:ltr}
+.sae-sumrow .sae-sum{font-size:40px}
+.sae-sumrow .sae-typed{min-width:110px;min-height:64px;font-size:46px}
+.sae-counter{width:44px;height:44px}
+.sae-counters{gap:6px;max-width:300px}
+.sae-practice .sae-keyarea ~ .sae-fb.is-empty,.sae-keyarea.has-fb .sae-counters{display:none}
+.sae-counter{width:40px;height:40px}
+.sae-keyarea > .sae-typed{min-height:56px;font-size:40px}
+.sae-run-keypad.sae-screen,.sae-practice.sae-screen{gap:4px;padding-top:6px}
+.sae-keypad{gap:6px}
+.sae-counters{gap:4px}
+.sae-practice .sae-replay{width:56px;height:56px}
+/* keyboard (spelling): a–z strip, always ltr and in the Latin face */
+.sae-letters{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;width:100%;max-width:360px;direction:ltr}
+.sae-letter{min-height:64px;font-size:28px;text-transform:none;font-family:var(--sae-f)}
+.sae-letters .sae-key{min-height:64px}
+.sae-letters .sae-key-ok{grid-column:span 2}
+.sae-word-typed{min-width:200px;font-family:var(--sae-f);letter-spacing:.06em}
+.sae-run-keyboard.sae-screen{gap:4px;padding-top:6px}
+
+/* picture options (vocabulary): the picture fills the tile */
+.sae-opt.is-pic { padding: 6px; }
+.sae-opt-img { width: 100%; height: 100%; max-height: 22vh; object-fit: contain; pointer-events: none; }
+.sae-demo-img { display: block; max-width: 70%; max-height: 28vh; margin: 8px auto 0; object-fit: contain; }
+
+/* car 4a: session gates, the tall ✓, the passage star, the refuse screen */
+.sae-keypad.is-tall-ok{grid-template-columns:repeat(4,minmax(0,1fr))}
+.sae-keypad.is-tall-ok .sae-key-del{grid-column:4;grid-row:1}
+.sae-keypad.is-tall-ok .sae-key-ok{grid-column:4;grid-row:2 / span 3;font-size:44px}
+.sae-keypad.is-tall-ok [data-key="0"]{grid-column:1 / span 3}
+.sae-keypad.is-warm [data-key="0"]{grid-column:2}
+.sae-choice{font-size:22px;font-weight:800;font-family:inherit;min-height:120px;padding:8px}
+.sae[lang=ur] .sae-choice{font-weight:700;line-height:1.9;font-size:22px}
+.sae-choice.is-yes{border-color:var(--sae-ok);background:var(--sae-ok-bg)}
+.sae-mic-btn{cursor:pointer;width:160px;height:160px;font-size:72px}
+.sae-mic-btn:disabled{cursor:default}
+.sae-meter{width:100%;max-width:300px;height:22px;border-radius:999px;background:var(--sae-card);border:2px solid var(--sae-line);overflow:hidden;direction:ltr}
+.sae-meter-fill{height:100%;width:0;background:linear-gradient(90deg,var(--sae-accent-l),var(--sae-accent));transition:width .08s linear}
+.sae-kpw-typed{min-width:200px;min-height:72px;font-size:48px;letter-spacing:.08em}
+.sae-star{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;width:100%;max-width:360px;min-height:96px;border-radius:var(--sae-r);border:0;background:var(--sae-accent);color:var(--sae-ink);box-shadow:0 6px 0 var(--sae-accent-d);cursor:pointer;padding:4px 16px}
+.sae-star:active{transform:translateY(4px);box-shadow:0 2px 0 var(--sae-accent-d)}
+.sae-star-ico{font-size:44px;line-height:1;font-family:var(--sae-f);color:#FFF6C8;text-shadow:0 1px 0 var(--sae-accent-d)}
+.sae-star-word{font-size:22px;font-weight:800}
+.sae[lang=ur] .sae-star-word{font-weight:700;line-height:1.8}
+.sae-star.is-mercy{animation:sae-star-pulse 1.1s ease-in-out infinite}
+@keyframes sae-star-pulse{50%{transform:scale(1.05);box-shadow:0 6px 0 var(--sae-accent-d),0 0 0 12px rgba(242,165,22,.25)}}
+.sae-refused .sae-h1{max-width:18ch}
+@media (prefers-reduced-motion:reduce){.sae-star.is-mercy{animation:none!important;outline:4px solid var(--sae-ink);outline-offset:4px}}
+.sae-kpwarm.sae-screen{gap:4px;padding-top:8px}
+.sae-kpwarm .sae-body{gap:8px;justify-content:flex-start}
+.sae-kpwarm .sae-say{font-size:18px}
+.sae-kpwarm .sae-kpw-typed{min-height:60px;font-size:42px}
+/* The sandbox-only "Jump to…": a tester's tool, plainly not part of the child's screen; its row starts
+   below the coach's corner hold (the portal's top-start End test, ~56 px). */
+.sae-devjump-row{display:flex;flex:0 0 auto;width:100%;margin-top:56px}
+.sae-devjump{max-width:100%;font-size:13px;padding:4px 6px;border:1px dashed #b45309;border-radius:8px;background:#fff7ed;color:#7c2d12}
+/* A11: the disabled demo copy of item 1 under the instruction (Tangerine's demo pattern). */
+.sae-demo{width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:.75;pointer-events:none}
+.sae-demo-blank{min-width:120px;min-height:64px;border:3px dashed var(--sae-line);border-radius:var(--sae-r);display:grid;place-items:center;font-size:32px}
+/* Wave 3: one cell at a time (sa_one_at_a_time), the coach's screen (short-form manual), the passage as printed (sa_passage_punct) */
+.sae-onecell{display:grid;place-items:center;width:100%;min-height:40vh;padding:12px;font-size:clamp(40px,15vw,96px);font-weight:700;overflow-wrap:anywhere;text-align:center;background:var(--sae-card);border:3px solid var(--sae-line);border-radius:var(--sae-r)}
+.sae-onecell.is-short{font-size:clamp(72px,30vw,160px)}
+/* Nastaliq ink (the tail of ل م ن, the top of ک) spans about 2.7em at the face's size-adjust: the line box holds it all */
+.sae-onecell[lang=ur]{font-weight:400;line-height:3.2;font-size:clamp(52px,19vw,124px);overflow-wrap:normal}
+.sae-onecell.is-short[lang=ur]{font-size:clamp(80px,30vw,204px)}
+/* Round 4: the item's ink, placed by sa-ui fitCells (an Urdu cell or text tile is centred on its ink, not on its line box) */
+.sae-ink{display:inline-block}.sae-onecell[lang=ur] .sae-ink,.sae-opt[lang=ur] .sae-ink{white-space:nowrap}
+/* Round 4: the last-word word tiles and the read-aloud grid cells: an Urdu word's ink has room on each side and the tile
+   is tall enough for its tails (a row's tiles share the tallest's height); fitCells grows a word's tile to its ink and
+   centres it (a grid cell's word shrinks instead) */
+.sae-passage.is-pick[lang=ur] .sae-pline{display:flex;flex-wrap:wrap;align-items:stretch}
+.sae-passage.is-pick[lang=ur] .sae-word{display:inline-flex;align-items:center;justify-content:center;vertical-align:top;line-height:2.6;padding:.1em 4px}
+.sae-passage.is-pick[lang=ur] .sae-word>.sae-ink,.sae-grid[lang=ur] .sae-cell>.sae-ink{white-space:nowrap;padding:0 .3em}
+.sae-grid[lang=ur] .sae-cell{line-height:2.4;min-height:3.1em}
+.sae-coach-text{background:var(--sae-card);border:3px solid var(--sae-line);border-radius:var(--sae-r);padding:12px 14px}
+/* short-form manual: the items the coach reads out (the brief's list, and the line on the child's screen). */
+.sae-coach-items{margin:4px 0 0;padding-inline-start:24px;text-align:start;display:flex;flex-direction:column;gap:6px;font-size:18px;line-height:1.6}
+.sae-coach-says{width:100%;max-width:520px;background:var(--sae-card);border:3px dashed var(--sae-line);border-radius:var(--sae-r);padding:8px 12px;text-align:start}
+.sae-coach-says summary{cursor:pointer;font-weight:700}
+.sae-coach-line{margin:4px 0 0;line-height:1.7}
+.sae-passage.is-printed{word-spacing:.35em;line-height:1.6}
+/* the official Urdu page's pitch (≈ 150 px on a ≈ 60 px glyph), so Nastaliq lines never collide */
+.sae-passage.is-printed[lang=ur]{word-spacing:.35em;line-height:2.45}
+@media (max-width:360px){.sae-passage.is-printed{font-size:23px}.sae-passage.is-printed[lang=ur]{font-size:25px}}
+/* sa_coach_last_word: the coach's screen fits the phone (the word box scrolls inside it), so the page never scrolls the
+   heading up under the portal's corner "End test" hold. */
+.sae-screen.sae-lastword.is-coach{max-height:100vh;max-height:100dvh}
+.sae-lastword.is-coach .sae-body{min-height:0;justify-content:flex-start}
+.sae-lastword.is-coach .sae-passage.is-pick{flex:0 1 auto;min-height:150px;max-height:none}
+/* Round 6 (sa_ur_fit, the mount's .is-ur-fit; OFF = none of this): every Urdu word whole, inside its box, clear of
+   pictures and of the foot, at 320x568 to 390x844 and at 130 %. The house Nastaliq says its ink spans 0.92em above the
+   baseline and 0.25em below; its ink really reaches 2.62em above («کھ», «لکھ») and 0.84em below («م», «جہلم»). So:
+   - the screen is the phone's height and its body scrolls inside it: the foot never sits over a word, and the body's
+     children keep their size (an item with a min-height would otherwise shrink under its own words);
+   - a one-line pill (button, choice, the star's word, a picture's word, a passage word to tap) is as tall as the whole ink: line 2em, 1.3em
+     above, .4em below (24 px → 89 px); a pill that may wrap (chip, feedback) has 3em lines;
+   - running text (headings, Jugnu's words, the coach's words, the passage) has 3em lines and 0.85em above its first
+     line, so its first line's tall letters stay clear of whatever is above (.92 + (3 - 1.17) / 2 + .85 > 2.62), and .6em
+     at each side for the swash of a line's first «ک»/«گ» past the line's end (up to .59em). */
+.sae.is-ur-fit[lang=ur]{height:100vh;height:100dvh;min-height:0}
+.is-ur-fit[lang=ur] .sae-screen{min-height:0}
+.is-ur-fit[lang=ur] .sae-body{min-height:0;overflow-y:auto;justify-content:flex-start;padding:8px 12px;margin:0 -12px}
+.is-ur-fit[lang=ur] .sae-body>*{flex-shrink:0}
+.is-ur-fit[lang=ur] .sae-body>:first-child{margin-top:auto}
+.is-ur-fit[lang=ur] .sae-body>:last-child{margin-bottom:auto}
+.is-ur-fit[lang=ur] .sae-foot{position:static}
+.is-ur-fit[lang=ur] .sae-passage.is-pick,.is-ur-fit[lang=ur] .sae-lastword.is-coach .sae-passage.is-pick{max-height:none;overflow:visible}
+.is-ur-fit[lang=ur] .sae-btn,.is-ur-fit[lang=ur] .sae-choice,.is-ur-fit[lang=ur] .sae-star-word,.is-ur-fit[lang=ur] .sae-pic-w{line-height:2;padding-top:1.3em;padding-bottom:.4em}
+.is-ur-fit[lang=ur] .sae-pic-w{padding-bottom:.7em}
+.is-ur-fit[lang=ur] .sae-chip,.is-ur-fit[lang=ur] .sae-fb{line-height:3;padding-top:.8em;padding-bottom:.2em}
+.is-ur-fit[lang=ur] .sae-star,.is-ur-fit[lang=ur] .sae-pic{gap:0}
+.is-ur-fit[lang=ur] .sae-star{padding-top:0;padding-bottom:0}
+.is-ur-fit[lang=ur] .sae-h1,.is-ur-fit[lang=ur] .sae-sub,.is-ur-fit[lang=ur] .sae-say,.is-ur-fit[lang=ur] .sae-coach-items,.is-ur-fit[lang=ur] .sae-coach-line,.is-ur-fit[lang=ur] .sae-task-tag{line-height:3;padding-top:.85em;padding-inline:.6em}
+.is-ur-fit[lang=ur] .sae-coach-text{padding:calc(12px + .85em) calc(14px + .6em) 12px}
+/* the coach's numbered list keeps its numbers' gutter; each row clear of the row above; the folded "Jugnu asks" box */
+.is-ur-fit[lang=ur] .sae-coach-items{padding-inline:28px .6em}
+.is-ur-fit[lang=ur] .sae-coach-items li{padding-top:.3em}
+.is-ur-fit[lang=ur] .sae-coach-says{padding:8px calc(12px + .6em)}
+.is-ur-fit[lang=ur] .sae-coach-says>summary{line-height:3;padding-top:.85em}
+.is-ur-fit .sae-passage[lang=ur],.is-ur-fit[lang=ur] .sae-passage{line-height:3;padding-top:calc(14px + .85em);padding-inline:calc(16px + .6em)}
+/* the same layout on an English page whose screen holds Urdu (an Urdu passage, an Urdu task) */
+.sae.is-ur-fit[lang=en]:has(.sae-screen [lang=ur]){height:100vh;height:100dvh;min-height:0}
+.is-ur-fit[lang=en]:has(.sae-screen [lang=ur]) .sae-screen{min-height:0}
+.is-ur-fit[lang=en]:has(.sae-screen [lang=ur]) .sae-body{min-height:0;overflow-y:auto;justify-content:flex-start;padding:8px 12px;margin:0 -12px}
+.is-ur-fit[lang=en]:has(.sae-screen [lang=ur]) .sae-body>*{flex-shrink:0}
+.is-ur-fit[lang=en]:has(.sae-screen [lang=ur]) .sae-body>:first-child{margin-top:auto}
+.is-ur-fit[lang=en]:has(.sae-screen [lang=ur]) .sae-body>:last-child{margin-bottom:auto}
+.is-ur-fit[lang=en]:has(.sae-screen [lang=ur]) .sae-foot{position:static}
+.is-ur-fit[lang=en]:has(.sae-screen [lang=ur]) .sae-passage.is-pick{max-height:none;overflow:visible}
+/* the sync dot (top corner, 8 + 12 px) sits over the page: the scrolling body starts below it, so a heading scrolled up never passes under it */
+.sae.is-ur-fit[lang=ur]:has(>.sae-sync) .sae-screen:not(.sae-pick),.sae.is-ur-fit[lang=en]:has(>.sae-sync):has(.sae-screen [lang=ur]) .sae-screen:not(.sae-pick){padding-top:24px}
+/* in the coach page's frame (embed=1) the coach's corner hold, «جائزہ ختم (کوچ)», sits over the top of the frame (8 + 48 px):
+   the scrolling body starts below it, so a heading or a line of the coach's script scrolled up never runs under it
+   (round 28: this rule and the sync rule above are not on the letter picker, .sae-pick: its screens keep their own
+   measured top in every frame by rule, not by the order of the rules; the coach page's corner hold over the picker's
+   top bar is read in the picker's layout test) */
+.sae.is-ur-fit.is-embed[lang=ur] .sae-screen:not(.sae-pick),.sae.is-ur-fit.is-embed[lang=en]:has(.sae-screen [lang=ur]) .sae-screen:not(.sae-pick){padding-top:64px}
+/* round 28's coach-led screens (the spoken MCQ, the brief of a round-28 task, is-r28-brief) take the frame's room by the frame alone, in either
+   language: an English screen with no Urdu element on it (offline: no language toggle) is under the same corner hold */
+.sae.is-ur-fit:has(>.sae-sync) .sae-screen.sae-mcq,.sae.is-ur-fit:has(>.sae-sync) .sae-screen.sae-coach-brief.is-r28-brief{padding-top:24px}
+.sae.is-ur-fit.is-embed .sae-screen.sae-mcq,.sae.is-ur-fit.is-embed .sae-screen.sae-coach-brief.is-r28-brief{padding-top:64px}
+/* a passage's words as tiles (tap the word), a picture's caption, an Urdu sentence on a demo card */
+.is-ur-fit .sae-passage.is-pick[lang=ur] .sae-word{line-height:2;padding:1.3em .7em .4em}
+.is-ur-fit .sae-opt.is-glyph[lang=ur] .sae-cap,.is-ur-fit[lang=ur] .sae-opt.is-glyph .sae-cap{line-height:2;padding-top:1.3em;padding-bottom:.4em}
+.is-ur-fit .sae-opt.is-glyph[lang=ur],.is-ur-fit[lang=ur] .sae-opt.is-glyph{gap:0}
+.is-ur-fit .sae-label[lang=ur]{font-family:var(--sae-fu);font-weight:400;font-size:24px;letter-spacing:0;direction:rtl;line-height:3;padding-top:.78em}
+/* Round 7b, the child's screens (each only where its switch put the element on the page; sa-ui.js) */
+.sae-navrow{display:flex;flex-direction:row;align-items:stretch;gap:10px;width:100%;max-width:360px}
+.sae-navrow>.sae-btn{flex:1 1 auto;width:auto}
+.sae-navrow>.sae-back-item{flex:0 0 auto;width:auto;min-width:var(--sae-tap);padding:8px 16px;font-size:20px;font-weight:700;box-shadow:none}
+.sae-btn.is-wait,.sae-btn:disabled.sae-gated{opacity:.45;box-shadow:none;cursor:default}
+.sae-r7-hint{font-weight:700}
+.sae-r7-tick{font-weight:800}
+.sae-more{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:360px;min-height:48px;margin:0;padding:4px 14px;border-radius:999px;border:3px solid var(--sae-accent);background:var(--sae-accent-l);color:var(--sae-ink);font-size:18px;font-weight:800;cursor:pointer;animation:sae-more-bob 1.2s ease-in-out infinite}
+.sae-more[hidden]{display:none}
+.sae-more-ico{font-size:24px;line-height:1}
+.sae[lang=ur] .sae-more{font-weight:700;line-height:1.9}
+@keyframes sae-more-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+@media (prefers-reduced-motion:reduce){.sae-more{animation:none}}
+/* Round 7b (sa_silence_repeat): the silence reminder on an Urdu page. A short title and Jugnu's whole line, both at the
+   portal's Urdu rules (Nastaliq line height 2 or more, never under 16 px), above the foot; on a short phone Jugnu leaves the
+   screen so the line stays above Try again (the body scrolls only if it still must). English keeps the page's own sizes. */
+.is-ur-fit[lang=ur] .sae-silence .sae-h1{font-size:24px;line-height:2.4;padding-top:.5em}
+.is-ur-fit[lang=ur] .sae-silence .sae-p{font-size:18px;line-height:2.2;margin:0;padding-top:.4em;padding-inline:.6em}
+@media (max-height:700px){.is-ur-fit[lang=ur] .sae-silence .sae-jugnu{display:none}}
+@media (max-height:600px){.is-ur-fit[lang=ur] .sae-silence .sae-body{gap:6px}.is-ur-fit[lang=ur] .sae-silence .sae-h1{font-size:22px;padding-top:.3em}.is-ur-fit[lang=ur] .sae-silence .sae-p{font-size:16px;padding-top:.2em}}
+
+/* Round 8 (r8_comp_wait_next): the stuck line, small, just above Next in the foot (never over the question) */
+.sae .sae-r8-stuck{font-size:.85em;line-height:1.5;opacity:.8;margin:0 auto;max-width:30em;text-align:center}
+/* a short phone: a smaller mic, so "say your answer" and the stuck line both stay in view above Next */
+@media (max-height:700px){.sae .sae-run-oral.is-r8-wait .sae-mic{width:80px;height:80px;font-size:36px}.sae .sae-run-oral.is-r8-wait .sae-jugnu-s{max-height:72px}.sae .sae-r8-stuck{font-size:.75em;line-height:1.4}}
+
+/* Round 8, maths (battery.ui.r8_latin_digits, items 29/3/34): a sum reads as a blank to fill, "1 + 3 = ___". */
+.sae-sum-blank{display:inline-block;min-width:2.2ch;letter-spacing:0;color:var(--sae-ink-2)}
+.is-r8-digits .sae-sumrow .sae-typed{border-style:dashed}
+/* Round 8, maths (battery.ui.r8_missing_number, item 30): the number row large (its size set inline from its digits so
+   it fits one line at 360 px, larger on a tablet), the choices beneath it a little smaller, the tapped number floats in. */
+.sae-seq.is-r8-mn{flex-wrap:nowrap;gap:.2em;width:100%;margin:.15em 0 .35em;letter-spacing:0;line-height:1.1;font-variant-numeric:tabular-nums}
+.sae-seq.is-r8-mn .sae-seq-tile{flex:0 1 auto;min-width:1.4em;min-height:1.5em;padding:0 .18em;border-radius:.3em}
+.sae-seq.is-r8-mn .sae-gap{min-width:1.9em}
+.sae-seq.is-r8-mn .sae-gap.is-filled{border-style:solid;border-color:var(--sae-accent);background:var(--sae-accent-l);color:var(--sae-ink)}
+.sae-seq.is-r8-mn .sae-gap.is-right{border-color:var(--sae-ok);background:var(--sae-ok-bg);color:var(--sae-ok)}
+.sae-seq.is-r8-mn .sae-gap.is-tried{border-color:var(--sae-again);background:var(--sae-again-bg);color:var(--sae-ink)}
+.sae-mn-ink{display:inline-block;will-change:transform}
+/* the choices are numbers: Latin type and a tight line on the Urdu page too (Nastaliq's line made them 103 px tall);
+   mnFit (sa-ui) brings --mn-opt-h down to 56 px and hides Jugnu (.is-mn-tight) when a short phone needs it */
+.sae-r8-mn .sae-opts .sae-opt{min-height:var(--mn-opt-h,64px);font-size:clamp(26px,7vw,46px);line-height:1.15;font-family:var(--sae-f)}
+.sae-r8-mn.is-mn-tight .sae-jugnu{display:none}
+.sae-r8-mn.is-mn-tight .sae-body{gap:8px}
+@media (prefers-reduced-motion:reduce){.sae-mn-ink{transition:none!important;transform:none!important}}
+/* Round 8 (sa_r8_layout, items 6/12/21; the mount's .is-r8-layout; OFF = none of this): the screens use the room they
+   have. Phone (~360x640) and tablet (~800x1280) are sized separately: the pictures to tap fill the space under the
+   question, every tap target is 56 px or more on a phone (80 px on a tablet), and text that is already large is at
+   normal weight (bold stays where it means something: the picked word, the child's name, the hand-back line). A letter
+   card is one fixed box whatever is on it; sa-ui centres its ink (fitCells), Latin as well as Urdu. */
+.sae.is-r8-layout{--sae-tap:64px}
+.sae.is-r8-layout .sae-h1,.sae.is-r8-layout .sae-xl,.sae.is-r8-layout .sae-btn,.sae.is-r8-layout .sae-opt,.sae.is-r8-layout .sae-chip,.sae.is-r8-layout .sae-pic-w,.sae.is-r8-layout .sae-cap,.sae.is-r8-layout .sae-fb,.sae.is-r8-layout .sae-task-tag,.sae.is-r8-layout .sae-cell,.sae.is-r8-layout .sae-onecell,.sae.is-r8-layout .sae-label,.sae.is-r8-layout .sae-sum,.sae.is-r8-layout .sae-typed,.sae.is-r8-layout .sae-key,.sae.is-r8-layout .sae-star-word,.sae.is-r8-layout .sae-choice,.sae.is-r8-layout .sae-more,.sae.is-r8-layout .sae-r7-hint,.sae.is-r8-layout .sae-coach-says summary{font-weight:400}
+/* tap targets: the story's arrow, the sound button, the counters */
+.sae.is-r8-layout .sae-more{min-height:56px}
+.sae.is-r8-layout .sae-mute{width:56px;height:56px}
+.sae.is-r8-layout .sae-counter{width:56px;height:56px}
+.sae.is-r8-layout .sae-counters{max-width:320px;gap:4px}
+/* the sound check's pictures: big, from the screen's height; its question one size down so they are on screen */
+.sae.is-r8-layout .sae-check .sae-pic{min-height:clamp(140px,26vh,420px)}
+.sae.is-r8-layout .sae-check .sae-pic-e{font-size:clamp(64px,13vh,180px)}
+.sae.is-r8-layout .sae-check .sae-h1{font-size:24px}
+.sae.is-r8-layout .sae-check .sae-sub{font-size:18px}
+.sae.is-r8-layout .sae-check .sae-jugnu-s{width:64px;height:64px}
+.sae.is-r8-layout .sae-check .sae-replay{width:56px;height:56px}
+/* picture options: the grid takes the rest of the screen, each picture fills its tile */
+.sae.is-r8-layout .sae-opts:has(.is-pic){flex:1 1 auto;grid-auto-rows:minmax(0,1fr);min-height:min(52vh,720px)}
+.sae.is-r8-layout .sae-opt.is-pic{position:relative;min-height:0;padding:0}
+.sae.is-r8-layout .sae-opt.is-pic .sae-opt-img{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);max-height:none}
+.sae.is-r8-layout .sae-glyph{font-size:clamp(52px,9vh,120px)}
+/* a letter card: one fixed box, the ink in its middle (sa-ui fitCells) */
+.sae.is-r8-layout .sae-onecell{height:clamp(240px,46vh,640px);min-height:0;overflow:hidden}
+@media (min-width:600px){
+  .sae.is-r8-layout{--sae-tap:80px}
+  .sae.is-r8-layout .sae-screen{max-width:min(94vw,760px)}
+  .sae.is-r8-layout .sae-btn{max-width:520px;font-size:30px}
+  .sae.is-r8-layout .sae-h1{font-size:40px}
+  .sae.is-r8-layout .sae-sub,.sae.is-r8-layout .sae-say{font-size:26px}
+  .sae.is-r8-layout .sae-jugnu-s{width:112px;height:112px}
+  .sae.is-r8-layout .sae-opts{gap:18px}
+  .sae.is-r8-layout .sae-opt{min-height:180px;font-size:64px}
+  .sae.is-r8-layout .sae-opt[lang=ur]{font-size:56px}
+  .sae.is-r8-layout .sae-opt.is-short[lang=ur]{font-size:54px}
+  .sae.is-r8-layout .sae-opt.is-pic{min-height:0}
+  .sae.is-r8-layout .sae-pic-w{font-size:28px}
+  .sae.is-r8-layout .sae-check .sae-h1{font-size:36px}
+  .sae.is-r8-layout .sae-check .sae-sub{font-size:24px}
+  .sae.is-r8-layout .sae-check .sae-jugnu-s{width:112px;height:112px}
+  .sae.is-r8-layout .sae-check .sae-replay{width:80px;height:80px}
+  .sae.is-r8-layout .sae-keypad,.sae.is-r8-layout .sae-letters{max-width:520px}
+  .sae.is-r8-layout .sae-key{min-height:88px;font-size:38px}
+  .sae.is-r8-layout .sae-letters .sae-key{min-height:88px}
+  .sae.is-r8-layout .sae-counter{width:72px;height:72px}
+  .sae.is-r8-layout .sae-counters{max-width:420px}
+  .sae.is-r8-layout .sae-more{min-height:72px;max-width:520px;font-size:24px}
+  .sae.is-r8-layout .sae-star{max-width:520px;min-height:120px}
+  .sae.is-r8-layout .sae-replay{width:80px;height:80px;font-size:34px}
+  .sae.is-r8-layout .sae-chip{font-size:22px}
+  .sae.is-r8-layout .sae-task-tag{font-size:24px}
+}
+/* end round 8 layout */
+/* round 28, the check fit (sa_r28_check_fit, .is-r28-check-fit): the Urdu sound check on a phone-height frame. Under ur_fit every
+   Urdu heading and hint runs at line-height 3 (Nastaliq's ascenders); on a 360×640 phone in the coach page's frame (64 px
+   under its corner hold) that put the two picture tiles 80 px under the fold with the scroll cue drawn over them, so the
+   child had to scroll before tapping the picture Jugnu named. The silence screen's own phone numbers (line-height 2.4 at
+   .5em, the hint at 2.2) applied to the check, Jugnu at the replay's size, the tiles at their base size: the row, the
+   question, the hint and both tiles fit in 640 whole. The tablet (1280 tall) is outside the query. OFF: none of this. */
+@media (max-height:700px){
+  .sae.is-r28-check-fit[lang=ur] .sae-check .sae-h1{line-height:2.4;padding-top:.5em}
+  .sae.is-r28-check-fit[lang=ur] .sae-check .sae-sub{line-height:2.1;padding-top:.4em}
+  .sae.is-r28-check-fit[lang=ur] .sae-check .sae-body{gap:6px}
+  .sae.is-r28-check-fit[lang=ur] .sae-check .sae-foot{padding-top:0}
+  .sae.is-r28-check-fit[lang=ur] .sae-screen.sae-check{padding-bottom:8px}
+  .sae.is-r8-layout.is-r28-check-fit[lang=ur] .sae-check .sae-jugnu-s{width:56px;height:56px}
+  .sae.is-r8-layout.is-r28-check-fit[lang=ur] .sae-check .sae-pic{min-height:132px}
+  .sae.is-r8-layout.is-r28-check-fit[lang=ur] .sae-check .sae-pic-e{font-size:56px}
+}
+/* round 28, O-115 (r28_mic_unknown; the coach's mic card after a blocked try, .is-denied): the "how to allow it" line takes the
+   heading's place (sa-ui.js) and runs at line-height 2.4 (the silence screen's heading, .sae-silence .sae-h1), not the Urdu fit's
+   3; 2.1 would fit too, but its Nastaliq lines touch. «دوبارہ کوشش کریں» is one full-width tile, its label on one line (never under
+   64 px: the coach's only retry; the English label alone made 48), and the card's gap is 6 px. On the coach page at 360×640 that leaves the card's scroll box 44 px to spare, with no scroll and no cue;
+   before, the cue covered «دوبارہ کوشش کریں». «مائیک کے بغیر چلیں» is untouched. These classes are drawn only on that card, so
+   with the switch OFF nothing here applies. */
+.is-ur-fit[lang=ur] .sae-miccheck.is-coach .sae-micu-denied{line-height:2.4;padding-top:0}
+.sae-miccheck.is-coach.is-denied .sae-body{gap:6px}
+.sae-miccheck.is-coach.is-denied .sae-pics{grid-template-columns:1fr}
+.sae-miccheck.is-coach.is-denied .sae-pics .is-again{min-height:64px}
+/* end round 28, the check fit */
+/* Round 8 (sa_r8_story_snap, item 15; the mount's .is-r8-snap; OFF = none of this): the story is its own scroll box,
+   the screen's height, made of parts one box high (sa-ui snapPack). Mandatory snapping with snap-stop always: a scroll
+   or a fling lands on the next part, never past it to the end, and the arrow moves one part. Larger type, normal
+   weight, the whole width of a tablet, so fewer parts are needed. */
+.sae.is-r8-snap:has(.sae-snap){height:100vh;height:100dvh;min-height:0}
+.sae.is-r8-snap .sae-screen.sae-snap{min-height:0}
+.sae.is-r8-snap .sae-snap .sae-body{min-height:0;overflow:hidden;justify-content:flex-start;padding:0;margin:0}
+.sae.is-r8-snap .sae-snap .sae-body>*{flex-shrink:0}
+.sae.is-r8-snap .sae-snap .sae-foot{position:static}
+.sae.is-r8-snap .sae-passage.is-snap{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;position:relative;padding:0;font-size:28px;font-weight:400}
+.sae.is-r8-snap .is-snap .sae-part{scroll-snap-align:start;scroll-snap-stop:always;padding:14px 16px}
+.sae.is-r8-snap .is-snap[lang=ur] .sae-part{padding:calc(14px + 1.1em) calc(16px + .6em) 14px}
+.sae.is-r8-snap .sae-snap .sae-more{min-height:56px}
+/* on a phone the box is small: Urdu at the official page's line pitch and a
+   lower star (the icon beside its word), so a part holds two or three lines, not one */
+.sae.is-r8-snap .sae-passage.is-snap[lang=ur]{font-size:28px;line-height:2.45}
+.sae.is-r8-snap .sae-snap .sae-star{flex-direction:row;gap:12px;min-height:72px}
+@media (min-width:600px){
+  .sae.is-r8-snap .sae-screen.sae-snap{max-width:min(94vw,760px)}
+  .sae.is-r8-snap .sae-passage.is-snap{font-size:38px}
+  .sae.is-r8-snap .sae-passage.is-snap[lang=ur]{font-size:40px}
+  .sae.is-r8-snap .sae-snap .sae-star{min-height:96px}
+  .sae.is-r8-snap .sae-snap .sae-more,.sae.is-r8-snap .sae-snap .sae-star{max-width:520px}
+}
+/* end round 8 story snap */
+/* Round 8 item 4 (sa_r8_lang_switch, .is-r8-lang only): the «اردو | English» toggle in the top bar, in flow beside the
+   dots (never over the content); a 56px tap target; the side the next screen speaks is the filled one. */
+.sae.is-r8-lang .sae-r8-lang{flex:0 0 auto;min-height:56px;min-width:56px;margin-inline-start:8px;padding:0 12px;border-radius:28px;border:3px solid var(--sae-line);background:var(--sae-card);color:var(--sae-ink-2);font-family:var(--sae-f);font-size:16px;line-height:1;display:inline-flex;align-items:center;gap:2px;cursor:pointer;white-space:nowrap}
+.sae.is-r8-lang .sae-r8-lang [lang=ur]{font-family:var(--sae-fu);line-height:1.6;word-spacing:0}
+.sae.is-r8-lang .sae-r8-lang-o{padding:4px 8px;border-radius:16px}
+.sae.is-r8-lang .sae-r8-lang-o.is-on{background:var(--sae-ink);color:#fff;font-weight:700}
+.sae.is-r8-lang .sae-r8-lang-bar{color:var(--sae-line)}
+.sae.is-r8-lang .sae-r8-lang.is-pending{border-color:var(--sae-accent)}
+.sae.is-r8-lang .sae-r8-lang:focus-visible{outline:4px solid var(--sae-ink);outline-offset:3px}
+.sae.is-r8-lang .sae-r8-lang:active{transform:scale(.96)}
+/* Round 8 (items 25/26, r8_nudges, .is-r8-cues): how the screen is answered, small and quiet at the top bar's physical
+   right edge in both directions (in an RTL row the first item is the rightmost). It sits in the bar, so it never covers
+   the screen's content or buttons; the proctored sync dot keeps its corner. The level bar is a thin upright meter. */
+.is-r8-cues .sae-r8-cue{flex:0 0 auto;display:flex;align-items:center;gap:4px;height:36px;margin-right:10px;color:var(--sae-ink-2);opacity:.55;direction:ltr;pointer-events:none}
+.is-r8-cues[dir=rtl] .sae-r8-cue{order:-1}
+.is-r8-cues .sae-r8-ico{display:block;width:30px;height:30px;line-height:0}
+.is-r8-cues .sae-r8-ico svg{display:block}
+.is-r8-cues .sae-r8-lvl{position:relative;display:block;width:6px;height:26px;border-radius:3px;background:var(--sae-line);overflow:hidden}
+.is-r8-cues .sae-r8-lvl[hidden]{display:none}
+.is-r8-cues .sae-r8-lvl-fill{position:absolute;left:0;right:0;bottom:0;height:0;background:var(--sae-ink-2);transition:height .08s linear}
+@media (prefers-reduced-motion:reduce){.is-r8-cues .sae-r8-lvl-fill{transition:none}}
+/* Round 8 (item 32, r8_highlight, .is-r8-hl): the word Jugnu is saying, lit like the storybook's read-along pill (light
+   green, dark green ink). Colour and a box shadow only: no padding, no weight change, so the line never reflows. */
+.is-r8-hl .sae-r8-w{border-radius:6px;transition:background-color .1s ease,box-shadow .1s ease}
+.is-r8-hl .sae-r8-w.is-on{background:#BBF7D0;color:#14532D;box-shadow:0 0 0 2px #BBF7D0}
+@media (prefers-reduced-motion:reduce){.is-r8-hl .sae-r8-w{transition:none}}
+/* Round 8 fit (r8_layout, r8_story_snap; OFF = none of this). On a 360x640 phone, with the coach's frame and the
+   sandbox's QA jump row, the letter card ran under Next and the story box was 102 px, less than one part. So:
+   - a one-at-a-time card's screen (sa-ui .sae-fit) is the phone's height and the card takes what is left above the
+     foot; sa-ui fits the ink to the card, so the whole letter or number shows;
+   - the story's arrow sits beside the star (sa-ui .sae-snapfoot), one row instead of two;
+   - on a short screen the chip and the clock are compact, and in the coach's frame the QA jump row sits in the
+     frame's top padding instead of below it. */
+.sae.is-r8-layout:has(.sae-fit){height:100vh;height:100dvh;min-height:0}
+.sae.is-r8-layout .sae-screen.sae-fit{min-height:0}
+.sae.is-r8-layout .sae-fit .sae-body{min-height:0;overflow:hidden;justify-content:flex-start}
+.sae.is-r8-layout .sae-fit .sae-body>*{flex-shrink:0}
+.sae.is-r8-layout .sae-fit .sae-body>.sae-onecell{flex:1 1 0;min-height:96px;height:auto;margin:0}
+.sae.is-r8-layout .sae-fit .sae-foot{position:static}
+.sae.is-r8-snap .sae-snapfoot{display:flex;flex-direction:row;align-items:stretch;gap:16px;width:100%;max-width:360px}
+.sae.is-r8-snap .sae-snapfoot>.sae-more{flex:0 0 auto;width:72px;min-height:64px;margin:0;padding:0;border-radius:var(--sae-r);animation:none}
+.sae.is-r8-snap .sae-snapfoot>.sae-more .sae-more-w{display:none}
+.sae.is-r8-snap .sae-snapfoot>.sae-more .sae-more-ico{font-size:32px}
+.sae.is-r8-snap .sae-snapfoot>.sae-star{flex:1 1 auto;width:auto;min-height:64px}
+.sae.is-r8-snap .is-snap[lang=ur] .sae-part{padding:calc(4px + 1.1em) calc(16px + .6em) 6px}
+.sae.is-r8-snap .is-snap[lang=en] .sae-part{padding:8px 16px}
+.sae.is-ur-fit.is-embed[lang=ur].is-r8-layout .sae-devjump-row,.sae.is-ur-fit.is-embed[lang=ur].is-r8-snap .sae-devjump-row{margin-top:0}
+@media (max-height:760px){
+  .sae.is-r8-snap .sae-snap .sae-chip,.sae.is-r8-layout .sae-fit .sae-chip{font-size:16px;line-height:2.4;padding-top:.3em;padding-bottom:0}
+  .sae.is-r8-snap .sae-snap .sae-clock,.sae.is-r8-layout .sae-fit .sae-clock{margin:2px 0}
+  .sae.is-r8-snap .sae-snap.sae-screen,.sae.is-r8-layout .sae-fit.sae-screen{gap:6px;padding-bottom:8px}
+}
+@media (min-width:600px){
+  .sae.is-r8-snap .sae-snapfoot{max-width:520px}
+  .sae.is-r8-snap .sae-snapfoot>.sae-more{width:96px;min-height:88px}
+  .sae.is-r8-snap .sae-snapfoot>.sae-star{min-height:88px}
+}
+/* end round 8 fit */
+
+/* Round 8 end card (r8_layout / r8_lang_switch, .is-r8-endfit only): the coach page lays its "Next child (coach)" bar
+   (~70 px) over the frame's bottom, so the coach-led end card keeps its content above an 88 px band. The hand-back line
+   in normal weight (item 12); in Urdu a size and line that fit two lines at 360 px (the round-6 Urdu rules' line of 3
+   pushed it under the bar); Jugnu smaller on short screens. */
+.sae-end.is-r8-endfit{padding-bottom:88px}
+.sae-end.is-r8-endfit .sae-body{gap:8px}
+.sae .sae-end.is-r8-endfit .sae-handback{font-weight:400;padding:10px 16px}
+.sae[lang=ur] .sae-end.is-r8-endfit .sae-handback{font-size:22px;line-height:2.2;padding:6px 14px 10px;word-spacing:0}
+.sae[lang=ur] .sae-end.is-r8-endfit .sae-h1{line-height:2;padding-top:0}
+@media (max-height:760px){.sae-end.is-r8-endfit .sae-jugnu{width:120px;height:120px}}
+@media (max-height:600px){.sae-end.is-r8-endfit .sae-jugnu{width:88px;height:88px}}
+
+/* Round 9 item 6 (r9_comp_text, .is-r9-comp only): a story question written on the child's screen, large, in its own
+   language (Nastaliq for Urdu with room above its first line for the tall letters), wrapping inside a card. Below it
+   Jugnu, the replay and the mic share one row. On a short phone the task's tag leaves (the question is the heading) and
+   the question's lines tighten, so the question, the mic, "say your answer" and Next are all in view at 360x640. */
+.sae.is-r9-comp .sae-r9-qbox{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%}
+.sae.is-r9-comp .sae-r9-q{margin:0;width:100%;max-width:30ch;padding:10px 16px;border-radius:var(--sae-r);background:var(--sae-card);border:2px solid var(--sae-line);font-size:26px;line-height:1.35;font-weight:700;text-align:center;overflow-wrap:anywhere}
+.sae.is-r9-comp .sae-r9-q[lang=ur]{font-family:var(--sae-fu);font-weight:400;font-size:26px;line-height:2.6;padding:calc(2px + .7em) calc(12px + .6em) 4px;word-spacing:.12em}
+.sae.is-r9-comp .sae-run-oral.is-r9-q .sae-body{gap:8px}
+.sae.is-r9-comp .sae-run-oral.is-r9-q .sae-row .sae-mic{flex:0 0 auto;width:72px;height:72px;font-size:32px;margin:0}
+@media (max-height:760px){
+  .sae.is-r9-comp .sae-run-oral.is-r9-q .sae-task-tag{display:none}
+  .sae.is-r9-comp .sae-run-oral.is-r9-q .sae-jugnu-s{max-height:64px}
+  .sae.is-r9-comp .sae-run-oral.is-r9-q .sae-row .sae-mic{width:64px;height:64px;font-size:28px}
+  .sae.is-r9-comp .sae-r9-q{font-size:22px}
+  .sae.is-r9-comp .sae-r9-q[lang=ur]{font-size:22px;line-height:2.5}
+}
+@media (min-width:600px){
+  .sae.is-r9-comp .sae-r9-q{font-size:34px;max-width:24ch}
+  .sae.is-r9-comp .sae-r9-q[lang=ur]{font-size:34px}
+  .sae.is-r9-comp .sae-run-oral.is-r9-q .sae-row .sae-mic{width:120px;height:120px;font-size:52px}
+}
+/* end round 9 item 6 */
+/* Round 9 item 3 (r9_skip_instructions, short-form manual): the coach's Skip instructions. A coach control (dashed, like the
+   coach's boxes), smaller than the hand-over and under it; on a practice screen it sits in the Practice row, clear of
+   the answers. Tap target 56 px. */
+.sae.is-r9-skip .sae-r9-skip{width:auto;max-width:100%;min-height:56px;padding:6px 18px;font-size:18px;font-weight:700;border-style:dashed;box-shadow:none}
+.sae.is-r9-skip[lang=ur] .sae-r9-skip{font-size:20px;line-height:2;padding:4px 18px}
+.sae.is-r9-skip .sae-row .sae-r9-skip{flex:0 1 auto}
+/* Round 9 item 7 (sa_r9_scroll_cue): "Scroll down" with a moving arrow, at the top of the foot (above Next) while more of
+   the screen is below; never takes a tap (what is under it, or Next, gets it). Every rule under .is-r9-scroll. */
+.sae.is-r9-scroll .sae-r9-scroll{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:360px;min-height:36px;margin:0 auto;padding:2px 14px;box-sizing:border-box;border-radius:999px;border:2px dashed var(--sae-accent);background:var(--sae-accent-l);color:var(--sae-ink);font-size:17px;font-weight:800;line-height:1.3;pointer-events:none;user-select:none;-webkit-user-select:none}
+.sae.is-r9-scroll .sae-r9-scroll[hidden]{display:none}
+.sae.is-r9-scroll .sae-r9-scroll-ico{font-size:24px;line-height:1;font-family:var(--sae-f);animation:sae-more-bob 1.2s ease-in-out infinite}
+.sae.is-r9-scroll[lang=ur] .sae-r9-scroll{font-weight:700;line-height:1.9;font-size:18px;min-height:40px;padding-top:2px;padding-bottom:2px}
+.sae.is-r9-scroll .sae-screen>.sae-r9-scroll{position:sticky;bottom:8px;z-index:2}
+@media (prefers-reduced-motion:reduce){.sae.is-r9-scroll .sae-r9-scroll-ico{animation:none}}
+@media (min-width:700px){.sae.is-r9-scroll .sae-r9-scroll{max-width:480px;min-height:48px;font-size:21px}.sae.is-r9-scroll[lang=ur] .sae-r9-scroll{font-size:23px;min-height:52px}.sae.is-r9-scroll .sae-r9-scroll-ico{font-size:28px}}
+/* end round 9 item 7 */
+/* Round 10 layout 2 (sa_r10_number_fit; the mount's .is-r10-numfit; OFF = none of this): a maths number is as large as
+   its box allows (sa-ui numFit sets each size, measured). Here only what the measuring needs: a number stays on one
+   line, and a maths choice holding a number is set in the digits' own font with a plain line (on the Urdu page too),
+   so its size is the number's, not a Nastaliq line's. */
+.sae.is-r10-numfit .sae-onecell.is-r10-num{overflow-wrap:normal}
+.sae.is-r10-numfit .sae-onecell.is-r10-num>.sae-ink,.sae.is-r10-numfit .sae-opts.is-r10-num .sae-opt>.sae-ink{white-space:nowrap}
+.sae.is-r10-numfit .sae-opts.is-r10-num .sae-opt{font-family:var(--sae-f);font-weight:400;line-height:1.2;padding:4px}
+/* end round 10 layout 2 */
+/* Round 10 layout 1 (r10_urdu_fit, the mount's .is-r10-urfit; OFF = none of this): sa-ui urFitAll pads every Urdu label
+   to its own ink, so the scroll cue's pill grows to hold «نیچے کی طرف سرکائیں» whole; on a phone its words go one size
+   down so the taller pill covers no more of the screen than it must. */
+@media (max-width:699px){.sae.is-r10-urfit.is-r9-scroll[lang=ur] .sae-r9-scroll{font-size:16px}}
+/* end round 10 layout 1 */
+
+/* ---- round 28: letter-sound picker (.sae-pick) ---- */
+/* Five cards of ONE size: phone 2 + 3 on a six-column grid (no card spans a row), tablet one row of five. The letter
+   only; the replay is a pill of its own colour under the cards, never in the grid. */
+.sae-screen.sae-pick .sae-body{justify-content:flex-start;gap:10px}
+.sae-pick-cards{width:100%}
+.sae-pick-head{gap:12px;flex-wrap:nowrap}
+.sae-pick-head .sae-task-tag{margin:0}
+.sae-pick .sae-fb.is-empty{display:none}
+.sae .sae-pick-cards .sae-opts{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;width:100%}
+.sae .sae-pick-cards .sae-opts .sae-opt,.sae .sae-pick-cards .sae-opts.is-five .sae-opt:last-child{grid-column:span 2;min-height:0;height:clamp(104px,30vw,132px);padding:0;font-size:clamp(48px,14vw,60px);line-height:1.2;font-weight:700;overflow:visible}
+.sae .sae-pick-cards .sae-opts .sae-opt[lang=ur],.sae .sae-pick-cards .sae-opts .sae-opt.is-short[lang=ur]{font-size:clamp(56px,16vw,64px);font-weight:400;line-height:1.2;padding:0}
+.sae .sae-pick-cards .sae-opts .sae-opt:nth-child(1){grid-row:1;grid-column:2 / span 2}
+.sae .sae-pick-cards .sae-opts .sae-opt:nth-child(2){grid-row:1;grid-column:4 / span 2}
+.sae .sae-pick-cards .sae-opts .sae-opt:nth-child(3){grid-row:2;grid-column:1 / span 2}
+.sae .sae-pick-cards .sae-opts .sae-opt:nth-child(4){grid-row:2;grid-column:3 / span 2}
+.sae .sae-pick-cards .sae-opts .sae-opt:nth-child(5){grid-row:2;grid-column:5 / span 2}
+.sae .sae-pick-cards .sae-opt.is-model{position:relative;border-color:var(--sae-accent);box-shadow:0 0 0 6px var(--sae-accent-l),0 0 22px 4px var(--sae-accent);color:var(--sae-ink)}
+.sae .sae-pick-cards .sae-opt.is-model::after{content:"👆";position:absolute;bottom:-18px;inset-inline-end:-8px;font-size:30px;line-height:1;font-family:var(--sae-f)}
+/* round 28, the practice example's hand: the modelled card's hand hangs 18 px below its card and, absolute or not, counts toward the body's
+   scrollable overflow. In short-form auto the practice example's cards are the screen's last block and sit on the body's bottom
+   edge, so the hand read as 11 px (Urdu) / 17 px (English) of scroll on a 360×640 phone, 18 on the tablet, and drew the
+   round-9 cue over nothing. The cards block keeps the hand's room while a card is modelled; nothing else moves. Coach-led
+   the folded "Jugnu asks" sits below the cards and already holds that room (and the toggle-fit head margin needs it). */
+.sae .sae-pick:not(.is-coach-led) .sae-pick-cards:has(.sae-opt.is-model){padding-bottom:20px}
+.sae .sae-pick-cards .sae-opt.is-dim{opacity:.35;box-shadow:none}
+.sae-pick-replay{display:grid;place-items:center;width:50%;min-width:168px;max-width:280px;min-height:72px;margin:32px auto 0;border-radius:999px;border:3px solid var(--sae-accent-d);background:var(--sae-accent-l);color:var(--sae-ink);font-size:36px;line-height:1;cursor:pointer;box-shadow:0 4px 0 var(--sae-accent-d);font-family:var(--sae-f)}
+.sae-pick-replay:active{transform:translateY(3px);box-shadow:0 1px 0 var(--sae-accent-d)}
+.sae-pick-replay:focus-visible{outline:4px solid var(--sae-ink);outline-offset:3px}
+/* coach-led (lead ruling A.6): the coach's line sits tight on the fold, so the five cards and the replay pill (32 px
+   below them, A.3) still fit a 360x640 phone without scrolling */
+.sae-pick .sae-pick-coach-line{margin:0 0 -6px;padding:3px 10px;font-size:15px;line-height:1.6}
+.sae-pick details.sae-pick-coach{padding:4px 12px}
+/* round 28, A4 (r28_letter_pick; .is-coach-led = the coach-led picker screens). (1) A Nastaliq letter's text box runs
+   well past its card (fitInk moves the ink to the card's middle), so the letter never takes a tap: a tap lands on the
+   card's own box, never on the fold above it or on a card of the other row. (2) Every coach state keeps the five cards
+   and the replay pill where they are: the open fold shows the sound -> letter on its own row (laid over the fold, a tap
+   on it still folds it), and the coach's Next sits in the head row in a place held for it. (3) The phone fits with the
+   real font and the served two-line title: tighter gaps, a smaller Jugnu and title; the cards and the replay pill keep
+   short-form auto's sizes (A.3). The tablet keeps its sizes; its fold sits 24 px clear of the cards' ink. */
+.sae .sae-pick-cards .sae-opt .sae-ink{pointer-events:none}
+.sae-pick.is-coach-led details.sae-pick-coach{position:relative;min-height:44px;box-sizing:border-box}
+.sae-pick.is-coach-led details.sae-pick-coach>.sae-coach-line{position:absolute;top:0;bottom:0;inset-inline-end:16px;max-width:calc(100% - 120px);margin:0;padding:0;display:flex;align-items:center;font-size:22px;line-height:1.2;white-space:nowrap;pointer-events:none}
+/* round 28 follow-up: the head row's Next and its held slot, the phone's tighter head (Jugnu 64, the title at 16 px),
+   in BOTH modes — short-form auto's Next lived at the foot, a 95 px Urdu button that took the second card row and the replay
+   under the fold on a 360×640 phone when it was offered; with its place held in the head row nothing moves */
+.sae-pick .sae-pick-head .sa-next,.sae-pick .sae-pick-head .sae-pick-next-slot{flex:0 0 auto;box-sizing:border-box;width:96px;max-width:96px;min-height:56px;margin:0;padding:0 10px;font-size:20px}
+.sae-pick .sae-pick-head .sae-pick-next-slot{display:block;visibility:hidden}
+/* short-form auto: the pill (and the place held for it) is sized to its label, «آگے ←» / "Next →", so the arrow is never clipped */
+.sae-pick:not(.is-coach-led) .sae-pick-head .sa-next,.sae-pick:not(.is-coach-led) .sae-pick-head .sae-pick-next-slot{width:max-content;min-width:96px;max-width:none;padding:0 14px}
+@media (max-width:699px){
+  .sae-screen.sae-pick.is-coach-led .sae-body{gap:8px}
+  .sae-pick .sae-pick-head{gap:8px}
+  .sae-pick .sae-pick-head .sae-jugnu-s{width:64px;height:64px}
+  .sae-pick .sae-pick-head .sae-task-tag{font-size:16px}
+}
+@media (min-width:700px){
+  .sae-pick.is-coach-led details.sae-pick-coach{margin-bottom:24px}
+}
+/* end round 28, A4 */
+/* round 28, A5 (r28_letter_pick, coach-led; lead ruling A.6): on a live item the open fold never shows the target
+   letter; it carries the coach's replay, laid on the fold's own row like the practice item's sound -> letter, so
+   opening it moves nothing. The open fold is modal (sa-ui.js): this button closes it, then the sound plays. */
+.sae-pick.is-coach-led details.sae-pick-coach>.sae-pick-coach-replay{position:absolute;top:0;bottom:0;inset-inline-end:12px;box-sizing:border-box;width:64px;height:44px;margin:auto 0;padding:0;display:grid;place-items:center;border-radius:999px;border:2px solid var(--sae-accent-d);background:var(--sae-accent-l);color:var(--sae-ink);font-size:22px;line-height:1;cursor:pointer;font-family:var(--sae-f)}
+/* The phone with the production Urdu layout switches (ur_fit: line-height 3 + ink padding on the title, the coach line
+   and the fold's label; r9's scroll cue once the body overflows): measured on the served title, the five cards and the
+   replay pill fell below a 360x640 screen behind the scroll cue. Tighter line boxes on those three (the ink padding
+   r10_urdu_fit adds stays, so no ink is cut) and 6 px gaps make every coach state fit. Coach-led Urdu phone only. */
+@media (max-width:699px){
+  .is-ur-fit[lang=ur] .sae-screen.sae-pick.is-coach-led .sae-body{gap:6px}
+  .is-ur-fit[lang=ur] .sae-pick .sae-pick-head .sae-task-tag{line-height:2;padding-top:.35em;padding-bottom:0}
+  .is-ur-fit[lang=ur] .sae-pick.is-coach-led .sae-pick-coach-line{padding:0 calc(10px + .6em)}
+  .is-ur-fit[lang=ur] .sae-pick.is-coach-led details.sae-pick-coach{padding:0 calc(12px + .6em)}
+  .is-ur-fit[lang=ur] .sae-pick.is-coach-led details.sae-pick-coach>summary{line-height:1.8;padding-top:.25em;padding-bottom:0}
+}
+/* end round 28, A5 */
+/* round 28, A6 (r28_letter_pick, coach-led, the Urdu phone with the production layout switches): the coach's line
+   («آواز جگنو بولے گا۔ …», two lines at 15 px) keeps whole lines. Measured by ink (2x, luminance < 120): at line-height
+   1.6 the first line's descenders ran 10.5 px into the second line's ink and the last line's ink ran 7.4 px below the
+   line's box, 4.4 px of it under the fold. Line-height 2.5 gives the two lines 3.5 px of clear ink between them, 2 px of
+   padding keeps the last line inside the box, and the line no longer tucks under the fold (no negative margin). The
+   ~34 px this takes comes from the screen's own gaps (top/bottom padding, the top bar's gap, the body's padding and
+   gaps); the cards, the replay pill and its 32 px stay as they are. */
+@media (max-width:699px){
+  .is-ur-fit[lang=ur] .sae-screen.sae-pick.is-coach-led{padding-top:6px;padding-bottom:8px;gap:4px}
+  .is-ur-fit[lang=ur] .sae-screen.sae-pick.is-coach-led .sae-body{gap:5px;padding-top:4px;padding-bottom:4px}
+  .is-ur-fit[lang=ur] .sae-pick.is-coach-led .sae-pick-coach-line{margin-bottom:0;line-height:2.5;padding:0 calc(10px + .6em) 2px}
+}
+/* end round 28, A6 */
+/* round 28, A7 (r28_letter_pick, coach-led practice on a phone): with the production layout switches the Urdu modelled
+   example (the model card lit, its own Next pill below) scrolled 73 px inside the screen behind r9's scroll cue, two of
+   the five cards reachable, and a practice answer's feedback line, laid under the replay pill, pushed every language past
+   the screen. The feedback line now sits in the head row beside the chip (sa-ui.js), one line, so it comes and goes
+   without moving the cards or the pill; the head keeps Jugnu's 64 px. The Urdu chip's line box and the practice
+   screen's gaps (the body's, the foot's top) give the modelled example its room. The cards, the replay pill and its
+   32 px, the Next pill and the fold («لَ → ل») are as they were. Coach-led practice screens only. */
+@media (max-width:699px){
+  .sae-practice.sae-pick.is-coach-led .sae-pick-head{height:64px;gap:4px}
+  .sae-practice.sae-pick.is-coach-led .sae-pick-head .sae-chip{padding-inline:10px}
+  .sae-practice.sae-pick.is-coach-led .sae-pick-head .sae-fb{flex:1 1 auto;min-width:0;min-height:0;max-height:64px;box-sizing:border-box;margin:0;padding:2px 8px;font-size:15px;line-height:1.3;white-space:normal}
+  .is-ur-fit[lang=ur] .sae-practice.sae-pick.is-coach-led .sae-pick-head .sae-fb{line-height:2;padding-top:0;padding-bottom:0}
+  .is-ur-fit[lang=ur] .sae-practice.sae-pick.is-coach-led .sae-pick-head .sae-chip{line-height:2;padding-top:.3em;padding-bottom:0}
+  .is-ur-fit[lang=ur] .sae-screen.sae-practice.sae-pick.is-coach-led .sae-body{gap:3px}
+  .is-ur-fit[lang=ur] .sae-practice.sae-pick.is-coach-led .sae-foot{padding-top:2px}
+}
+/* The second wrong tap's line names the sound (the clip's own words): the line wraps in the head row and, while it
+   shows, takes the chip's and the Skip's slots (sa-ui.js); the row stays 64 px, Jugnu 64 px. */
+/* end round 28, A7 */
+/* round 28, A8 (r28_letter_pick with r9_skip_instructions, coach-led practice on a phone): the coach's Skip («ہدایات
+   چھوڑیں» / "Skip instructions") is served on the practice screens, in the head row with Jugnu and the chip. In Urdu it
+   wrapped to two 20 px lines, a 97 px box spilling 17 px above and below the 64 px row onto the coach line, and Jugnu
+   was squeezed. The Skip is now one line (its served 20 px Urdu / 18 px English, its label as served, no ellipsis) in a 56 px box
+   inside the row, the chip's inline padding 8 px, Jugnu keeps 64 px; in the try-again window the
+   Skip is not drawn and the feedback line takes the chip's slot (sa-ui.js). The cards, the replay pill, the Next pill and
+   the fold are as A7 left them. */
+@media (max-width:699px){
+  .sae.is-r9-skip .sae-practice.sae-pick.is-coach-led.has-r9-skip .sae-pick-head .sae-jugnu-s{flex:none;width:64px;height:64px}
+  .sae.is-r9-skip .sae-practice.sae-pick.is-coach-led.has-r9-skip .sae-pick-head .sae-chip{padding-inline:8px}
+  .sae.is-r9-skip .sae-practice.sae-pick.is-coach-led.has-r9-skip .sae-pick-head .sae-r9-skip{flex:none;margin:0;box-sizing:border-box;width:auto;height:56px;min-height:0;padding:0 10px;line-height:1.25;white-space:nowrap}
+  .sae.is-r9-skip[lang=ur] .sae-practice.sae-pick.is-coach-led.has-r9-skip .sae-pick-head .sae-r9-skip{line-height:2}
+}
+/* end round 28, A8 */
+/* round 28, A9 (r28_letter_pick, coach-led phone, online): the coach page's frame rules (the sync dot's 24 px, the
+   corner hold's 64 px) are not on the picker (see those rules); and once the other language's battery is on the phone,
+   r8's language toggle (56 px) grew the top bar 44 -> 56, pushing the replay pill to the screen's edge and calling up
+   the round-9 scroll cue over it. Its layout box is 44 here (the 56 px button and its hit area kept, 6 px over the bar
+   above and below, clear of the head row), so the picker reads the same online as offline. */
+@media (max-width:699px){
+  .sae.is-r8-lang .sae-screen.sae-pick.is-coach-led>.sae-top>.sae-r8-lang{margin-block:-6px}
+}
+/* the toggle's Urdu label turns on the English body mode above (an English screen with Urdu on it): its 8 px of block
+   padding pushed the English picker 8 px down and gave its body 8 px of scroll. The picker's body keeps no block padding
+   in that mode, so the English picker reads the same online as offline. */
+.is-ur-fit[lang=en]:has(.sae-screen [lang=ur]) .sae-screen.sae-pick .sae-body{padding-block:0}
+/* end round 28, A9 */
+@media (min-width:700px){
+  .sae-screen.sae-pick{max-width:min(94vw,760px)}
+  .sae .sae-pick-cards .sae-opts{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+  .sae .sae-pick-cards .sae-opts .sae-opt,.sae .sae-pick-cards .sae-opts.is-five .sae-opt:last-child,
+  .sae .sae-pick-cards .sae-opts .sae-opt:nth-child(n){grid-row:1;grid-column:auto;height:clamp(120px,17vw,150px);font-size:64px}
+  .sae .sae-pick-cards .sae-opts .sae-opt[lang=ur],.sae .sae-pick-cards .sae-opts .sae-opt.is-short[lang=ur]{font-size:68px}
+  .sae-pick-replay{min-height:88px;font-size:44px}
+}
+/* ---- round 28: spoken MCQ (.sae-mcq) ---- (sa_r28_mcq; sa-ui.js sMcq). Four stacked full-width answer cards, the one
+   Jugnu is reading lit (border + glow), the rest dimmed (.55) while he reads; a held choice lit steady; no letters. At
+   360×640 the question card clamps to two lines (is-clamp) before an answer card ever shrinks. */
+.sae-mcq.sae-screen{gap:6px;padding-top:8px}
+.sae-mcq .sae-body{justify-content:flex-start;gap:8px;align-items:stretch}
+.sae-mcq .sae-task-tag{text-align:center;line-height:1.4}
+.sae-mcq .sae-task-tag:lang(ur){font-size:17px;line-height:1.6}
+.sae-mcq-head{display:flex;align-items:center;justify-content:center;gap:14px}
+.sae-mcq-jugnu{cursor:pointer;transition:transform .2s;width:60px;height:60px;object-fit:contain}
+.sae-mcq-jugnu.is-talking{transform:scale(1.06)}
+.sae-mcq-replay{width:56px;height:56px;min-width:56px;min-height:56px}
+.sae-mcq-replay:disabled{opacity:.4;cursor:default}
+.sae-mcq-q{width:100%;margin:0;padding:10px 14px;border-radius:var(--sae-r);background:var(--sae-accent-l);color:var(--sae-ink);font-size:20px;font-weight:700;line-height:1.35;text-align:start}
+.sae-mcq-q[lang=ur]{font-family:var(--sae-fu);font-size:22px;font-weight:400;line-height:1.75;padding-top:4px;padding-bottom:4px}
+.sae-mcq.is-clamp .sae-mcq-q{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.sae-mcq-passage{width:100%;margin:0;padding:8px 12px;border-radius:14px;background:var(--sae-card);border:2px dashed var(--sae-line);font-size:17px;line-height:1.4;text-align:start}
+.sae-mcq-passage[lang=ur]{font-family:var(--sae-fu);line-height:2}
+.sae-mcq-opts{display:flex;flex-direction:column;gap:8px;width:100%}
+.sae-mcq-opt{display:flex;align-items:center;width:100%;min-height:56px;padding:6px 16px;border-radius:16px;border:3px solid var(--sae-line);background:var(--sae-card);color:var(--sae-ink);font-family:var(--sae-f);font-size:19px;font-weight:600;line-height:1.3;text-align:start;cursor:pointer;box-shadow:0 3px 0 var(--sae-line);transition:opacity .15s,border-color .15s,box-shadow .15s}
+.sae-mcq-opt[lang=ur]{font-family:var(--sae-fu);font-size:18px;font-weight:400;line-height:1.75;padding-top:0;padding-bottom:0}
+.sae-mcq-opt[dir=rtl]{text-align:right;justify-content:flex-start}
+.sae-mcq-ink{display:block;min-width:0;overflow-wrap:anywhere}
+.sae-mcq-opt.is-waiting{opacity:.55;border-color:transparent;box-shadow:none}
+/* B.3 amended: the held choice is the brightest state. speaking = an outline ring only (no fill, no glow); chosen = the
+   battery's accent fill; speaking + chosen = the fill with the ring. */
+.sae-mcq-opt.is-speaking{opacity:1;border-color:var(--sae-accent);box-shadow:0 0 0 3px var(--sae-accent)}
+.sae-mcq-opt.is-ready{opacity:1}
+.sae-mcq-opt.is-chosen{opacity:1;border-color:var(--sae-ink);background:var(--sae-accent);box-shadow:0 0 0 3px var(--sae-ink)}
+.sae-mcq-opt.is-chosen.is-speaking{background:var(--sae-accent);box-shadow:0 0 0 3px var(--sae-ink),0 0 0 7px var(--sae-accent)}
+.sae-mcq-opt.is-pressed{transform:scale(.97);background:var(--sae-accent)}
+.sae-mcq-opt.is-right{border-color:var(--sae-ok);background:var(--sae-ok-bg)}
+.sae-mcq-opt.is-tried{border-color:var(--sae-again);background:var(--sae-again-bg)}
+.sae-mcq-opt:focus-visible{outline:4px solid var(--sae-ink);outline-offset:3px}
+.sae-mcq.sae-mcq-listening .sae-mcq-opt{opacity:.55;border-color:transparent;box-shadow:none}
+.sae-mcq-coach{width:100%;text-align:start}
+.sae-mcq-coach-line{width:100%;margin:0;padding:4px 10px;font-size:14px;line-height:1.4;text-align:start}
+.sae-mcq-coach-line[lang=ur]{font-family:var(--sae-fu);font-size:14px;line-height:1.9}
+.sae-mcq-coach-opts{margin:4px 0 0;padding-inline-start:22px}
+@media (min-width:700px){
+  .sae-mcq-q{font-size:26px}
+  .sae-mcq-q[lang=ur]{font-size:30px}
+  .sae-mcq-opt{min-height:72px;font-size:24px}
+  .sae-mcq-opt[lang=ur]{font-size:28px}
+  .sae-mcq-opts{gap:12px}
+}
+/* ---- round 28: spoken MCQ, coach-led on a phone (B.3 coach-led fit, sa_r28_mcq) ----
+   Coach-led only (the screen that carries the coach's fold), so short-form auto is as before; below 700 px only, but for the
+   two rules that place the coach's Next (every width, so it never moves the cards on a tablet either). On a 360x640 phone the four cards (min 56 px, B.3) and the child's replay stay where they are in every coach
+   state on the bank's longest question: the coach's Next sits in the head row beside the replay (sa-ui.js), the fold
+   opens OVER the screen (never pushing the cards), the coach's line and the folded row read as one box in the coach's
+   smaller type (the Nastaliq keeps a line height that holds its ink), the task title keeps to one line, and the
+   question keeps to its two-line clamp from the first draw (Jugnu reads it whole; the fold has it). */
+/* coach-led, every width: the coach's Next at the head row's end edge, centred on it and out of the flow, so its
+   arrival moves neither Jugnu, the replay nor the row's height (so never the cards) */
+.sae .sae-mcq .sae-mcq-head{position:relative}
+.sae .sae-mcq .sae-mcq-head>.sae-mcq-next{position:absolute;top:50%;inset-inline-end:0;transform:translateY(-50%);box-sizing:border-box;width:auto;min-width:0;max-width:calc(50% - 72px);white-space:nowrap;overflow:hidden}
+@media (max-width:699px){
+  .sae .sae-mcq.sae-screen:has(.sae-mcq-coach){gap:4px;padding-top:4px;padding-bottom:2px}
+  .sae .sae-mcq:has(.sae-mcq-coach) .sae-body{gap:4px}
+  .is-ur-fit[lang=ur] .sae-mcq:has(.sae-mcq-coach) .sae-body{padding-top:0;padding-bottom:8px}
+  .is-ur-fit[lang=ur] .sae-mcq:has(.sae-mcq-coach) .sae-body>:first-child{margin-top:0}
+  .sae .sae-mcq:has(.sae-mcq-coach) .sae-task-tag{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;font-size:15px;line-height:1.5}
+  .sae .sae-mcq:has(.sae-mcq-coach) .sae-task-tag:lang(ur){line-height:1.9}
+  /* round 6: no task title on the coach-led phone screen (the coach's line names the task and Jugnu says it); its room
+     goes to the Urdu question's top edge and to clear space under the lowest card's ring. short-form auto and the tablet keep it. */
+  .sae .sae-mcq:has(.sae-mcq-coach) .sae-task-tag{display:none}
+  .sae .sae-mcq:has(.sae-mcq-coach) .sae-mcq-head{gap:12px;flex-wrap:nowrap;min-height:56px}
+  .sae .sae-mcq:has(.sae-mcq-coach) .sae-mcq-jugnu{width:48px;height:48px}
+  .sae .sae-mcq .sae-mcq-head>.sae-mcq-next{min-height:56px;padding-inline:12px;font-size:20px;line-height:1.5}
+  .sae .sae-mcq:has(.sae-mcq-coach) .sae-mcq-coach-line{margin:0 0 -6px;padding:2px 10px 0;font-size:13px;line-height:1.4;border-bottom-width:0;border-bottom-left-radius:0;border-bottom-right-radius:0}
+  .sae .sae-mcq:has(.sae-mcq-coach) .sae-mcq-coach-line[lang=ur]{line-height:1.9}
+  .sae .sae-mcq:has(.sae-mcq-coach) details.sae-mcq-coach{position:relative;padding:0 10px 2px;border-top-width:0;border-top-left-radius:0;border-top-right-radius:0}
+  .sae .sae-mcq:has(.sae-mcq-coach) details.sae-mcq-coach>summary{font-size:13px;line-height:1.6;padding-top:0}
+  .sae[lang=ur] .sae-mcq:has(.sae-mcq-coach) details.sae-mcq-coach>summary{line-height:2.2}
+  .sae .sae-mcq:has(.sae-mcq-coach) .sae-mcq-coach-body{position:absolute;top:100%;left:-3px;right:-3px;z-index:5;padding:4px 12px 8px;background:var(--sae-card);border:3px dashed var(--sae-line);border-top-width:0;border-radius:0 0 var(--sae-r) var(--sae-r);box-shadow:0 8px 16px rgba(0,0,0,.18)}
+  .sae .sae-mcq:has(.sae-mcq-coach) .sae-mcq-q{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  /* a clamped Latin question: its bottom room is a border in the card's own colour, so a third line never shows through it */
+  .sae .sae-mcq:has(.sae-mcq-coach) .sae-mcq-q:not([lang=ur]){padding-bottom:0;border-bottom:10px solid var(--sae-accent-l)}
+  .sae .sae-mcq:has(.sae-mcq-coach) .sae-mcq-opts{gap:5px}
+}
+/* ---- round 28: spoken MCQ, coach-led on a phone, round 5 (B.3: whole Nastaliq glyphs; the coach's Next) ----
+   Coach-led only (the screen that carries the coach's fold), below 700 px, Urdu only but for the card gap and the
+   Next. (1) The open fold's Urdu answer list: a line pitch that keeps one line's ink off the next on every served set
+   (Nastaliq ink runs ~3x its size), paid for inside the overlay by a smaller question line above it. (2) The Urdu
+   question card: room inside its clip box (padding, not a border) for the descender of its second line and as much of
+   the first line's ascender (round 6: all of it, one line or two, from the hidden task title's room),
+   paid for by the body's gaps and the card gap; a Latin question shows up to three lines (never clipped). (3) The coach's
+   line ends above the fold's box. (4) Every width: the coach's Next in the coach's register (a dashed box, never the
+   child's pill), at the row's end edge over the body's side padding, at least 48 px from the child's replay. */
+.sae .sae-mcq .sae-mcq-head>.sae-mcq-next{inset-inline-end:-8px;max-width:calc(50% - 98px);background:transparent;border:2px dashed var(--sae-line);border-radius:10px;box-shadow:none;color:var(--sae-ink)}
+@media (max-width:699px){
+  .sae .sae-mcq .sae-mcq-head>.sae-mcq-next{padding-inline:6px;font-size:18px}
+  .sae[lang=ur] .sae-mcq .sae-mcq-head>.sae-mcq-next{font-size:16px}
+  /* short-form auto: the pill is sized to its label, «آگے ←» / "Next →", so the arrow is never clipped (the coach-led cap stays) */
+  .sae .sae-mcq .sae-mcq-head>.sae-mcq-next.sae-mcq-next-auto{width:max-content;max-width:none;padding-inline:12px;overflow:visible}
+  .sae .sae-mcq:has(.sae-mcq-coach) .sae-mcq-opts{gap:4px}
+  .sae .sae-mcq:has(.sae-mcq-coach) .sae-mcq-coach-body>p.sae-coach-line[lang=ur]{font-size:18px;line-height:1.9;padding-top:0;padding-bottom:0;margin:0}
+  .sae .sae-mcq:has(.sae-mcq-coach) .sae-mcq-coach-opts[lang=ur]{line-height:3.5}
+  .sae .sae-mcq:has(.sae-mcq-coach) .sae-mcq-q[lang=ur]{padding-top:25px;padding-bottom:13px}
+  .sae .sae-mcq:has(.sae-mcq-coach) .sae-mcq-q:not([lang=ur]){-webkit-line-clamp:3}
+  .sae .sae-mcq:has(.sae-mcq-coach) .sae-mcq-coach-line[lang=ur]{margin:0 0 2px}
+  .sae[lang=ur] .sae-mcq.sae-screen:has(.sae-mcq-coach){gap:0}
+  .sae[lang=ur] .sae-mcq:has(.sae-mcq-coach) .sae-body{gap:1px}
+  .is-ur-fit[lang=ur] .sae-mcq:has(.sae-mcq-coach) .sae-body{padding-bottom:3px}
+}
+/* end round 28, round 5 */
+/* ---- round 28: spoken MCQ, coach-led on a phone, round 7 (B.3: the Urdu coach's line keeps its lines apart) ----
+   Coach-led only, below 700 px, Urdu only. At 13 px a Nastaliq line's ink runs ~3x its size, so the coach's three
+   lines need a pitch of ~2.8 em to keep >= 2 px of ink between them (measured one line at a time). Its side padding
+   sets the line breaks so that no tall stroke of a line sits under a deep descender of the line above; the extra
+   half-leading below the last line keeps that line's ink inside the box, and the fold's row meets it there (the
+   negative bottom margin lands on that empty leading, never on ink). The cards keep >= 8 px under the lowest ring. */
+@media (max-width:699px){
+  .sae .sae-mcq:has(.sae-mcq-coach) .sae-mcq-coach-line[lang=ur]{line-height:2.81;padding:0 22px;margin:-1px 0 -2px}
+}
+/* end round 28, round 7 */
+/* ---- round 28: spoken MCQ, coach-led on a phone, round 8 (row 30: the coach's Skip instructions in the practice head) ----
+   Coach-led practice only (r9_skip_instructions draws the Skip there; sa-ui.js drops the practice chip when it is drawn),
+   below 700 px. The head row holds Jugnu 48 + the replay 56 + the Skip, which keeps one line at its served font (no
+   shrink, no wrap, the row's own 56 px, the picker head's 10 px sides) and sits >= 24 px from the child's replay
+   (gap 12 + margin 12). */
+@media (max-width:699px){
+  .sae .sae-mcq:has(.sae-mcq-coach) .sae-mcq-head>.sae-r9-skip{flex:none;margin:0;margin-inline-start:12px;height:56px;min-height:56px;padding-inline:10px;white-space:nowrap}
+}
+/* end round 28, round 8 */
+/* ---- round 28: spoken MCQ, coach-led on a phone, round 9 (row 31: the practice question fits as the scored one) ----
+   Coach-led, below 700 px. The practice passage has its own step (sa-ui.js), so the practice question screen draws as
+   the scored one; two things it carries more are held to the scored screen's bar here. (1) The «مشق» / "Practice" chip,
+   when the MCQ head draws it (no Skip: the frame that names the right card, or a battery without the Skip), takes the
+   row's own 56 px box instead of its 72 px Nastaliq one, so the stem and the cards never move between the practice
+   frames; its one line is centred in that box. (2) The feedback line under the cards (practice only; text only, coach-led): one fixed
+   40 px line, empty or not (nothing moves when it fills), 7 px clear of the lowest card's ring, at the coach-register
+   size the picker's head feedback uses. The Urdu fit's inline block padding is overridden on both (the box holds the ink). */
+@media (max-width:699px){
+  .sae .sae-mcq:has(.sae-mcq-coach) .sae-mcq-head>.sae-chip{box-sizing:border-box;height:56px;max-height:56px;padding-top:0 !important;padding-bottom:0 !important;line-height:56px;flex:none}
+  .sae .sae-mcq:has(.sae-mcq-coach) .sae-mcq-opts ~ .sae-fb{flex:none;box-sizing:border-box;height:40px;min-height:0;margin:7px 0 0;padding-top:0 !important;padding-bottom:0 !important;font-size:15px;line-height:40px;white-space:nowrap}
+}
+/* end round 28, round 9 */
+/* ---- round 28: spoken MCQ, short-form auto on a phone (the Urdu question card holds its ink) ----
+   short-form auto only: no coach box on the screen, so the question card comes straight after the head row (coach-led draws
+   the coach's line and fold between them and keeps its own padding, above). Below 700 px, Urdu only. A two-line Nastaliq
+   question at 22 px runs ~17 px of ink above its first line box and ~9 px below its second (the served G2 Set A Q1):
+   the card's padding holds both (27 px over, 15 px under: >= 2.5 px clear on every served Urdu question), at the same
+   line pitch. The ~34 px that costs comes out of the screen's gaps, so the four cards and the lowest one's ring stay
+   inside the body without scrolling: the body's gaps 4 (the card meets the head row; 7 px kept between the card and
+   the first answer, its widest ring) and the answers 4 apart (as coach-led). A taller line box (the Urdu fit's ~2.4)
+   also holds the ink but costs ~44 px. */
+@media (max-width:699px){
+  .sae .sae-mcq .sae-mcq-head+.sae-mcq-q[lang=ur]{padding-top:27px;padding-bottom:15px;margin:-4px 0 3px}
+  .sae .sae-mcq:has(.sae-mcq-head+.sae-mcq-q[lang=ur]) .sae-body{gap:4px}
+  .sae .sae-mcq:has(.sae-mcq-head+.sae-mcq-q[lang=ur]) .sae-mcq-opts{gap:4px}
+}
+/* end round 28, short-form auto question card */
+/* ---- round 28: spoken MCQ, short-form auto on a phone (a two-line Urdu question keeps its lines apart) ----
+   short-form auto only (the card straight after the head row, as above), below 700 px, Urdu only. At 22 px on a 1.75 pitch
+   a Nastaliq line's ink runs ~2.9x its size, so a two-line question drew its second line into its first (up to ~24 px
+   of shared ink rows). A taller line alone cannot pay for the pitch the ink needs and keep the four answers in reach
+   (the screen has ~2 px of room under the lowest card with the coach page's frame), so the question steps down to
+   18 px (the answers' size) on a 3.05 pitch: on every served Urdu question the second line's ink starts below the
+   first line's (>= 1.5 px), the card's padding moves to the top where the first line's ascenders reach (the larger
+   half-leading holds the last line's descenders), and the card grows < 1 px, so the cards, the replay and the
+   offered Next stay where they were. Coach-led and the tablet are not touched. */
+@media (max-width:699px){
+  .sae .sae-mcq .sae-mcq-head+.sae-mcq-q[lang=ur]{font-size:18px;line-height:3.05;padding-top:11px;padding-bottom:0}
+}
+/* end round 28, short-form auto two-line question */
+/* ---- round 28: spoken MCQ, short-form auto on a phone (the Urdu practice question fits like the scored one) ----
+   short-form auto only (the question card straight after the head row, as above), below 700 px, Urdu only. The practice
+   question drew more than the scored one: the «مشق» chip in its 72 px Nastaliq box made the head row 12 px taller, and
+   the empty feedback line under the cards took 80 px, so the fourth card sat under the fold with the scroll cue over it.
+   (1) Jugnu takes 48 px (as coach-led), so the head row is the replay's 56 on every question frame; the chip, when
+   drawn, takes that 56 px box with its one line centred. (2) The task title keeps to one line in a smaller type (as
+   coach-led did before its fold took the room); the head row meets its box (the page's Urdu fit keeps the title's
+   ink inside that box, clear of its bottom edge). (3) The practice's feedback line is one fixed 40 px line, empty or not
+   (nothing moves when it fills), 7 px under the lowest card. (4) The room that frees keeps the answers 8 px apart, the
+   scored question and the practice alike. The cards keep their 56 px; English and the tablet are not touched. */
+@media (max-width:699px){
+  .sae .sae-mcq:has(.sae-mcq-head+.sae-mcq-q[lang=ur]) .sae-mcq-head{min-height:56px}
+  .sae .sae-mcq:has(.sae-mcq-head+.sae-mcq-q[lang=ur]) .sae-mcq-jugnu{width:48px;height:48px}
+  .sae .sae-mcq:has(.sae-mcq-head+.sae-mcq-q[lang=ur]) .sae-mcq-head>.sae-chip{box-sizing:border-box;height:56px;max-height:56px;padding-top:0 !important;padding-bottom:0 !important;line-height:56px;flex:none}
+  .sae .sae-mcq:has(.sae-mcq-head+.sae-mcq-q[lang=ur]) .sae-task-tag{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;font-size:15px;line-height:1.9;margin-bottom:-4px}
+  .sae .sae-mcq:has(.sae-mcq-head+.sae-mcq-q[lang=ur]) .sae-mcq-opts{gap:8px}
+  .sae .sae-mcq:has(.sae-mcq-head+.sae-mcq-q[lang=ur]) .sae-mcq-opts ~ .sae-fb{flex:none;box-sizing:border-box;height:40px;min-height:0;margin:7px 0 0;padding-top:0 !important;padding-bottom:0 !important;font-size:15px;line-height:40px;white-space:nowrap}
+  .sae .sae-mcq.sae-mcq-practice:has(.sae-mcq-head+.sae-mcq-q[lang=ur]) .sae-mcq-opts ~ .sae-fb.is-empty{display:none}
+}
+/* end round 28, short-form auto practice question */
+/* round 28, A11 (sa_r28_toggle_fit, the page's .is-r28-toggle-fit; OFF: none of this applies). Once the other language's
+   battery is on the phone, r8's language toggle (a 56 px button) grew the 44 px top bar to 56 on every screen, pushing
+   each screen 12 px down (the missing-number keys past a 568 px phone's foot) and calling up the round-9 cue. (a) Its
+   layout box is 44 on every screen, its 56 px button and hit area kept, centred: 6 px over the bar above and below.
+   (b) A head row that holds a tappable keeps a measured top gap (--sae-a11-g) while the toggle is drawn, so the toggle's
+   hit area and that row's tappables never meet; the gap is per screen class and language, the largest the screen's
+   fit allows up to 24 px edge to edge. */
+.sae.is-r28-toggle-fit.is-r8-lang .sae-top>.sae-r8-lang{margin-block:-6px}
+@media (max-width:699px){
+  .sae.is-r28-toggle-fit .sae-screen.sae-pick:has(>.sae-top>.sae-r8-lang) .sae-pick-head{margin-top:var(--sae-a11-g,0px)}
+  .sae.is-r28-toggle-fit[lang=ur] .sae-screen.sae-pick:not(.sae-practice):has(>.sae-top>.sae-r8-lang){--sae-a11-g:1px}
+  .sae.is-r28-toggle-fit[lang=en] .sae-screen.sae-pick:not(.sae-practice):has(>.sae-top>.sae-r8-lang){--sae-a11-g:8px}
+  .sae.is-r28-toggle-fit[lang=ur] .sae-screen.sae-pick.sae-practice:has(>.sae-top>.sae-r8-lang){--sae-a11-g:16px}
+  .sae.is-r28-toggle-fit[lang=en] .sae-screen.sae-pick.sae-practice:has(>.sae-top>.sae-r8-lang){--sae-a11-g:20px}
+  .sae.is-r28-toggle-fit .sae-screen.sae-mcq:has(>.sae-top>.sae-r8-lang) .sae-mcq-head{margin-top:var(--sae-a11-g,0px)}
+  /* A12: the spoken MCQ's g, measured on the coach page's frame (embed + syncing dot + toggle, 360x640): the toggle's
+     hit rect to the replay / the coach's Next 24 px edge to edge in both languages, the ring under the last card >= 8 */
+  .sae.is-r28-toggle-fit[lang=ur] .sae-screen.sae-mcq:has(>.sae-top>.sae-r8-lang){--sae-a11-g:30px}
+  .sae.is-r28-toggle-fit[lang=en] .sae-screen.sae-mcq:has(>.sae-top>.sae-r8-lang){--sae-a11-g:18px}
+  /* short-form auto: the story questions have no coach box and no fold, and the frame's own top clears the toggle, so the head row
+     takes no toggle-fit gap there (in Urdu it cost the first question 7 px on a 360×640 phone); coach-led keeps its gap */
+  .sae.is-r28-toggle-fit .sae-screen.sae-mcq:not(:has(.sae-mcq-coach-body)):has(>.sae-top>.sae-r8-lang){--sae-a11-g:0px}
+}
+/* end round 28, A11 */
+/* ---- round 28: spoken MCQ, coach-led on a phone, rounds 10-11 (row 32: the coach's line on the question frames) ----
+   Coach-led, Urdu, below 700 px. In the coach page's frame (the corner hold's 64 px) with a syncing session's dot a
+   question frame does not hold the coach's three-line line above the fold AND four whole cards, and the open fold does
+   not hold it with the question and four answers without scrolling (round 11: the fold never scrolls; measured on the
+   practice question: 21 px over in the frame, 9 without the language switch). So on every QUESTION frame, practice and
+   scored (`.sae-mcq` but not `.sae-mcq-passage-step`), the full line is not drawn: the fold = question + answers, and its
+   summary «جگنو پوچھے گا — یہ آپ نہ پڑھیں» is the coach's visible line; the folded box gets its top border back. The
+   practice passage step (`.sae-mcq-passage-step`) keeps the full line above the fold, before every question.
+   Every other width and language: nothing changes. */
+@media (max-width:699px){
+  .sae[lang=ur] .sae-mcq:has(.sae-mcq-coach):not(.sae-mcq-passage-step) .sae-body>.sae-mcq-coach-line{display:none}
+  .sae[lang=ur] .sae-mcq:has(.sae-mcq-coach):not(.sae-mcq-passage-step) details.sae-mcq-coach{border-top-width:3px;border-top-left-radius:var(--sae-r);border-top-right-radius:var(--sae-r)}
+}
+/* end round 28, rounds 10-11 */
+/* round 28, A12 (r28_letter_pick; .sae-pick exists only with it): inside the coach page's frame the coach page draws two
+   buttons at its top start corner (End test + End this section, 8 + 48 px). The picker keeps its own top (A9), and its
+   top bar's end side is narrower than the language toggle, so the toggle sat under the second button. The
+   picker's practice and item screens draw no language toggle inside the frame, coach-led and short-form auto alike (the coach
+   page draws End this section in both): the language is switched before the task. */
+.sae.is-embed .sae-screen.sae-pick>.sae-top>.sae-r8-lang{display:none}
+/* end round 28, A12 */

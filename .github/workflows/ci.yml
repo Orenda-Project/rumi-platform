@@ -67,7 +67,7 @@ jobs:
           ! grep -rn 'EAAUmy\|eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9\.' \
             --include='*.js' --include='*.ts' --include='*.json' \
             --exclude-dir=node_modules --exclude-dir=.git \
-            bot/shared/ dashboard/ portal/ scripts/ infrastructure/
+            bot/shared/ dashboard/ portal/ scripts/ infrastructure/ jugnu/
 
   python:
     # The Python packages (the Morning Brief in brief/, the curriculum builder in curriculum/) carry
@@ -116,12 +116,12 @@ jobs:
           echo "Checking for hardcoded secrets..."
           FOUND=0
           # Check for API keys
-          if grep -rn 'sk-[a-zA-Z0-9]\{20,\}' --include='*.js' --exclude-dir=node_modules --exclude='*.test.js' bot/shared/ dashboard/services/ 2>/dev/null; then
+          if grep -rn 'sk-[a-zA-Z0-9]\{20,\}' --include='*.js' --exclude-dir=node_modules --exclude='*.test.js' bot/shared/ dashboard/services/ jugnu/ 2>/dev/null; then
             echo "WARNING: Possible API key found"
             FOUND=1
           fi
           # Check for personal paths
-          if grep -rn '/Users/' --include='*.js' --include='*.sh' --exclude-dir=node_modules bot/ dashboard/ 2>/dev/null; then
+          if grep -rn '/Users/' --include='*.js' --include='*.sh' --exclude-dir=node_modules bot/ dashboard/ jugnu/ 2>/dev/null; then
             echo "WARNING: Personal path found"
             FOUND=1
           fi

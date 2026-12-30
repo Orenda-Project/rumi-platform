@@ -70,6 +70,9 @@ paths = [
   # Minified JS trips the generic-api-key entropy rule on its own tokens — same class as bot/fonts.
   '''(^|/)graph/vendor/''',
   '''(^|/)graph/explorer\.html$''',
+  # Jugnu's voice clips: each has a word-timing file whose "key" field is the clip's name (twelve hex
+  # characters, a hash of the sentence it speaks), which the generic-api-key rule reads as a credential.
+  '''(^|/)jugnu/public/sa/v\d+/(en|ur)/[a-f0-9]{12}\.json$''',
 ]
 regexes = [
   '''your-[a-z-]*-?(key|token|id|secret)''',

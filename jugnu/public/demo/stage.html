@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Jugnu demo: the child's screen</title>
+<!-- The stage borrows the folder of the real child's page, so the engine finds its style sheet, the test and the
+     clips exactly where it looks for them there. Every address below is read from that folder. -->
+<base href="../sa/">
+<link rel="icon" href="../wq/jugnu_hello.webp">
+<link rel="stylesheet" href="sa.css">
+<link rel="stylesheet" href="../demo/stage.css">
+<script defer src="sa-core.js"></script>
+<script defer src="sa-voice.js"></script>
+<script defer src="sa-ui.js"></script>
+<script defer src="../demo/demo-pick.js"></script>
+<script defer src="../demo/stage.js"></script>
+</head>
+<body>
+<main id="sae-root"></main>
+<p id="stage-say" class="stage-say" role="status" hidden></p>
+</body>
+</html>

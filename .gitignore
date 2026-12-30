@@ -125,3 +125,6 @@ matrix-test-bare-*.png
 
 # code map (rumi-agent-home ops/kg): the generated graph and the CLI's cache
 .kg/
+
+# Jugnu (jugnu/): tests taken on this computer and the children's recordings. Never committed.
+jugnu/data/

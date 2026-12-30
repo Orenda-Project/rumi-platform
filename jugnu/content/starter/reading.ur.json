@@ -1,0 +1,126 @@
+{
+  "about": [
+    "Urdu reading items of the starter test. Written for this release; not piloted, not equated.",
+    "REVIEW NEEDED: the Urdu in this file was drafted with AI assistance. A native Urdu reader must check every letter name, word, sentence, question and accepted answer before this is used with children for anything that counts.",
+    "Edit the lists, then run: node jugnu/build-test.js",
+    "Words in a row are separated by one space. Keep one item per place; the order here is the order the child sees (the page shows Urdu right to left by itself)."
+  ],
+  "language": "ur",
+  "needs_native_review": true,
+
+  "letter_names": {
+    "about": "The name a child is expected to say for each letter. The AI model that marks the recording is given this name.",
+    "ا": "الف", "ب": "بے", "پ": "پے", "ت": "تے", "ٹ": "ٹے", "ث": "ثے",
+    "ج": "جیم", "چ": "چے", "ح": "بڑی حے", "خ": "خے",
+    "د": "دال", "ڈ": "ڈال", "ذ": "ذال", "ر": "رے", "ڑ": "ڑے", "ز": "زے", "ژ": "ژے",
+    "س": "سین", "ش": "شین", "ص": "صاد", "ض": "ضاد", "ط": "طوئے", "ظ": "ظوئے",
+    "ع": "عین", "غ": "غین", "ف": "فے", "ق": "قاف", "ک": "کاف", "گ": "گاف",
+    "ل": "لام", "م": "میم", "ن": "نون", "و": "واؤ",
+    "ہ": "چھوٹی ہے", "ھ": "دو چشمی ہے", "ی": "چھوٹی یے", "ے": "بڑی یے"
+  },
+
+  "letters": {
+    "about": "Letter names, read aloud, one letter at a time for one minute. 100 places in 10 rows of 10; common letters come more often. The first row uses common letters only.",
+    "example": "ب",
+    "rows": [
+      "و ن ب ہ م ک ا س ر ل",
+      "د ڈ ل پ ے ا ف ش ہ ی",
+      "م ت ن س ج ک ض ق م و",
+      "ط ا ڑ ن ت ح ب ر ا ع",
+      "ب ر غ ت ا گ ٹ ز ی ہ",
+      "و ت ر ھ ث ک ل ی ہ م",
+      "ی ا م ن ک پ و ج س ب",
+      "چ ح ظ ی ے ا ک ص ژ خ",
+      "ن ر س د و ف گ ہ ی ے",
+      "ق ذ ش ع ا ل چ پ د ج"
+    ]
+  },
+
+  "letter_sounds": {
+    "about": "Listen and tap: Jugnu says one sound (the letter with a short 'a'), the child taps its letter among five. This task plays recorded sounds only, so every 'sound' below must have a recording (the builder says which do not). 'choices' must include the letter, and must not hold another letter with the same sound.",
+    "example": { "letter": "ب", "sound": "بَ", "choices": "ب د پ م ی" },
+    "practice": [
+      { "letter": "س", "sound": "سَ", "choices": "چ س ش ف ن" }
+    ],
+    "items": [
+      { "letter": "م", "sound": "مَ", "choices": "ن ل م و ب" },
+      { "letter": "ل", "sound": "لَ", "choices": "ا ن م گ ل" },
+      { "letter": "ک", "sound": "کَ", "choices": "گ ک چ ر ب" },
+      { "letter": "ن", "sound": "نَ", "choices": "م ر ی ن ب" },
+      { "letter": "ر", "sound": "رَ", "choices": "ر د و ل ز" },
+      { "letter": "ا", "sound": "اَ", "choices": "ل ک ا و ی" },
+      { "letter": "ش", "sound": "شَ", "choices": "س ش ج خ ف" },
+      { "letter": "ت", "sound": "تَ", "choices": "ب ن د ک ت" },
+      { "letter": "گ", "sound": "گَ", "choices": "ج ک ف گ ن" },
+      { "letter": "چ", "sound": "چَ", "choices": "چ ج ش ت م" }
+    ]
+  },
+
+  "words": {
+    "about": "Familiar words, read aloud, one word at a time for one minute. 50 common words; the first ten are the easiest, the rest are mixed so that words of one kind do not sit together.",
+    "example": "گھر",
+    "practice": ["آم"],
+    "rows": [
+      "اب نام ہم کام آج",
+      "بات تم پاس دور لال",
+      "مرغی شیر پہاڑ امی بادل",
+      "اچھا گائے دریا سیب چاول",
+      "کیلا طوطا ہوا بارش سبزی",
+      "ابو بڑا نیا کبوتر انڈا",
+      "صاف کہانی جواب دیوار لکھو",
+      "کھیلو ٹھنڈا پتھر سنو دیکھو",
+      "شہر چابی چھت پڑھو ٹوپی",
+      "جماعت راستہ گاؤں تصویر سوال"
+    ]
+  },
+
+  "story": {
+    "about": "One short story (61 words, 8 sentences), read aloud for one minute, then five questions answered aloud. Write one sentence after another; each sentence ends with ۔ or ؟ or !. A child may answer in Urdu or English: an answer with the same meaning in either language is marked right.",
+    "text": "حنا کے گھر میں ایک چھوٹی بکری تھی۔ ایک دن بکری گھر سے باہر نکل گئی۔ حنا نے اسے گلی میں ڈھونڈا مگر وہ نہ ملی۔ پھر حنا کھیت کی طرف گئی۔ وہاں بکری ہری گھاس کھا رہی تھی۔ حنا نے بکری کو پیار کیا اور اسے گھر لے آئی۔ ابو نے دروازہ بند کر دیا۔ اب بکری کہیں نہیں جاتی۔",
+    "questions": [
+      {
+        "ask": "حنا کے گھر میں کیا تھا؟",
+        "answer_is_in_sentence": 1,
+        "accept": ["بکری", "ایک بکری", "چھوٹی بکری", "ایک چھوٹی بکری", "goat", "a small goat"],
+        "reject": ["بلی", "گائے", "مرغی"],
+        "marking_note": "Correct if the child says a goat (بکری), in Urdu or English. 'Small' is not needed."
+      },
+      {
+        "ask": "حنا نے بکری کو پہلے کہاں ڈھونڈا؟",
+        "answer_is_in_sentence": 3,
+        "accept": ["گلی میں", "گلی", "باہر گلی میں", "in the street", "street", "in the lane"],
+        "reject": ["گھر میں", "کھیت میں", "بازار میں", "اسکول میں"],
+        "marking_note": "Correct if the child says the street or lane (گلی). The field (کھیت) is where she looked next, so it is wrong here."
+      },
+      {
+        "ask": "حنا کو بکری کہاں ملی؟",
+        "answer_is_in_sentence": 5,
+        "accept": ["کھیت میں", "کھیت", "کھیت میں گھاس کھاتے ہوئے", "in the field", "field", "in the fields"],
+        "reject": ["گلی میں", "گھر میں", "بازار میں", "دریا پر"],
+        "marking_note": "Correct if the child says the field (کھیت), in Urdu or English."
+      },
+      {
+        "ask": "بکری کھیت میں کیا کر رہی تھی؟",
+        "answer_is_in_sentence": 5,
+        "accept": ["گھاس کھا رہی تھی", "ہری گھاس کھا رہی تھی", "گھاس کھا رہی ہے", "کھا رہی تھی", "eating grass", "it was eating green grass"],
+        "reject": ["سو رہی تھی", "پانی پی رہی تھی", "کھیل رہی تھی", "بھاگ رہی تھی"],
+        "marking_note": "Correct if the child says it was eating grass, or just eating (in Urdu or English)."
+      },
+      {
+        "ask": "ابو نے دروازہ کیوں بند کیا؟",
+        "answer_is_in_sentence": 7,
+        "accept": [
+          "تاکہ بکری پھر باہر نہ جائے",
+          "تاکہ بکری باہر نہ نکلے",
+          "تاکہ بکری دوبارہ نہ بھاگے",
+          "بکری پھر نہ نکل جائے",
+          "تاکہ بکری گھر میں رہے",
+          "so the goat does not go out again",
+          "to keep the goat inside"
+        ],
+        "reject": ["کیونکہ رات ہو گئی تھی", "کیونکہ بارش ہو رہی تھی", "کیونکہ حنا نے کہا"],
+        "marking_note": "The story does not say this in one sentence. Correct if the child says it was so that the goat would not go out or run away again, or so that it stays at home (in Urdu or English)."
+      }
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Jugnu: what it keeps, and what it sends</title>
+<link rel="icon" href="/wq/jugnu_hello.webp">
+<link rel="stylesheet" href="./coach.css">
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <img class="top-pic" src="/wq/jugnu_thinking.webp" alt="" width="84" height="84">
+    <div>
+      <h1>What Jugnu keeps, and what it sends</h1>
+      <p class="lede">Read this before you test a child.</p>
+    </div>
+  </header>
+
+  <section class="card">
+    <h2>What is kept, and where</h2>
+    <ul>
+      <li><strong>On the computer that runs Jugnu:</strong> the child's first name (if you typed one), the grade, every answer, and the recordings of the read-aloud tasks. They are plain files in the <code>jugnu/data</code> folder.</li>
+      <li><strong>On the phone, for a short time:</strong> the answers and recordings wait in the browser until they have been sent. After that the phone keeps nothing you need.</li>
+      <li><strong>Nowhere else,</strong> unless you turn on AI marking or use the private phone link (both are explained below).</li>
+    </ul>
+    <p>To remove a test, open its results and choose "Delete this test and its recordings". To remove everything, delete the <code>jugnu/data</code> folder.</p>
+  </section>
+
+  <section class="card">
+    <h2>What is sent when AI marking is on</h2>
+    <p>Each read-aloud recording is sent to an AI model through OpenRouter, the service whose key you added. The recording is sent with the list of letters, words or sentences the child was asked to read. The child's name is not sent.</p>
+    <p>A child's voice is personal information. Before you record children, make sure you have the permission you need (the school's, and the parents' where the rules ask for it), and that sending recordings to an outside service is allowed where you work.</p>
+  </section>
+
+  <section class="card">
+    <h2>What passes through another service with the phone link</h2>
+    <p>If Jugnu was started with the private phone link, the phone reaches this computer through Cloudflare's tunnel service. The child's answers and recordings pass through that service on their way here. Jugnu stores nothing there. If that is not allowed where you work, run the test on this computer, or host Jugnu on a server of your own.</p>
+  </section>
+
+  <section class="card">
+    <h2>How far to trust the marks</h2>
+    <ul>
+      <li><strong>Tap and typed answers</strong> are marked on the phone by simple rules. They are exact.</li>
+      <li><strong>Read-aloud answers</strong> are marked by an AI model that listens to the recording. These marks are estimates.</li>
+    </ul>
+    <p>We checked an earlier version of this marking against trained human graders, on recordings of children in schools. On most tasks it agreed with a grader 1 to 4 percentage points less often than a second grader did. That was close enough for the average of a large group. It was not close enough to judge one child: a single child's story-reading score could be 18 words a minute away from a grader's.</p>
+    <p>Two things are different here. The marking in this release is newer than the version we checked, and has not yet been checked the same way. And that check used our own test, not the starter test that comes with this release. So listen to the recording before you rely on any one score.</p>
+  </section>
+
+  <section class="card">
+    <h2>About the starter test</h2>
+    <p>The test that comes with Jugnu was written for this release so that you can try the tool. It follows the usual design of early-grade reading and maths tests (EGRA and EGMA), but it has not been tried out with a large group of children, and its Urdu items need a check by a native reader. Use it to learn how Jugnu works. For real use, add items that fit your curriculum and language, and try them out first. The guide is in <code>jugnu/docs/ADD_YOUR_OWN_ITEMS.md</code>.</p>
+  </section>
+
+  <footer class="foot"><p><a href="/coach/">Back to the start page</a></p></footer>
+</main>
+</body>
+</html>

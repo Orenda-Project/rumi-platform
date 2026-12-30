@@ -1,0 +1,13 @@
+/* The few rules the demo's stage adds to the test's own style sheet (sa.css). */
+
+/* Shown while the test file loads, or when it cannot be read. */
+.stage-say{margin:0;padding:32px 24px;min-height:100vh;min-height:100dvh;display:grid;place-items:center;text-align:center;font:18px/1.5 var(--sae-f);color:var(--sae-ink-2);background:var(--sae-paper)}
+.stage-say[hidden]{display:none}
+
+/* The coach's corner and every button can be reached with a keyboard: show where the focus is. */
+.sae button:focus-visible{outline:3px solid var(--sae-ink);outline-offset:2px}
+.sae .sae-hold:focus-visible{outline-offset:-6px;border-radius:50%}
+
+@media (prefers-reduced-motion:reduce){
+  .sae *,.sae *::before,.sae *::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+}

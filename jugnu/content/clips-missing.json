@@ -1,0 +1,11 @@
+{
+ "about": [
+  "Written by jugnu/build-test.js. Every line of the test that has no recorded clip.",
+  "On the child's page such a line is said by the phone's own voice when the phone has one for the language; otherwise it is silent.",
+  "needed \"yes\": the child cannot do the item without hearing it (the words are not on the screen). needed \"no\": the words are also on the screen, or the line only supports practice.",
+  "To add a recording: save it as an mp3 with the file name given here, under jugnu/public/sa/, and run the builder again."
+ ],
+ "count": 0,
+ "needed_count": 0,
+ "missing": []
+}

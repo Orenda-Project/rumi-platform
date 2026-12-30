@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Try Jugnu, an open-source reading and maths test that a child takes on a phone. A two-minute demo, with a plain note beside every step on what is happening and how it works.">
+<title>Jugnu demo: how a test works, step by step</title>
+<link rel="icon" href="../wq/jugnu_hello.webp">
+<link rel="stylesheet" href="demo.css">
+<script defer src="demo-notes.js"></script>
+<script defer src="demo.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#note">Go to the notes</a>
+
+<header class="top">
+  <div class="brand">
+    <img src="../wq/jugnu_hello.webp" alt="" width="48" height="48">
+    <div class="brand-words">
+      <h1>Jugnu <span class="brand-demo">demo</span></h1>
+      <p class="tagline">A reading and maths test a child takes on a phone. See how one test goes, step by step.</p>
+    </div>
+  </div>
+  <div class="tools">
+    <button type="button" class="tool" id="mute" aria-pressed="false">
+      <svg class="ico ico-on" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+      <svg class="ico ico-off" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="wave" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+      <span id="mute-words">Sound on</span>
+    </button>
+    <button type="button" class="tool" id="again">
+      <svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path class="wave" d="M5 12a7 7 0 1 0 2.2-5.1"/><path d="M4 4.5v4.5h4.5z"/></svg>
+      <span>Start again</span>
+    </button>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="rail" aria-label="The steps of a test">
+    <ol id="rail"></ol>
+  </nav>
+
+  <section class="device" aria-label="The phone">
+    <p class="who" id="who" role="status">
+      <span class="who-dot" aria-hidden="true"></span>
+      <svg class="ico who-mic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect class="wave" x="9" y="3" width="6" height="11" rx="3"/><path class="wave" d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M4 4l16 16"/></svg>
+      <span id="who-words">The coach's screen</span>
+    </p>
+    <div class="phone">
+      <div class="screen" id="screen">
+        <iframe id="coach" title="The coach's screen" src="coach.html"></iframe>
+        <div class="stage-box" id="stage-box" hidden>
+          <iframe id="stage" title="The child's screen" src="stage.html" allow="autoplay"></iframe>
+          <span class="corner" id="corner" aria-hidden="true" hidden></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side" aria-label="Notes">
+    <article class="note" id="note" tabindex="-1">
+      <div class="note-head">
+        <div class="note-name">
+          <p class="note-step" id="note-step">Step 1 of 8</p>
+          <h2 id="note-title">The coach starts a test</h2>
+        </div>
+        <button type="button" class="btn" id="next" disabled>Start the test</button>
+      </div>
+      <div class="note-body" id="note-body" aria-live="polite">
+        <p class="vh" id="note-said"></p>
+        <div class="note-part">
+          <h3>What is happening</h3>
+          <p id="note-what">Getting the demo ready…</p>
+        </div>
+        <div class="note-part">
+          <h3>How it works</h3>
+          <p id="note-how">The phone on this page runs the screens of a real test, in your browser.</p>
+        </div>
+        <p class="note-demo" id="note-demo" hidden><b>In this demo</b> <span id="note-demo-words"></span></p>
+      </div>
+    </article>
+
+    <p class="privacy" id="privacy">
+      <svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect class="wave" x="9" y="3" width="6" height="11" rx="3"/><path class="wave" d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M4 4l16 16"/></svg>
+      <span id="privacy-words">The microphone is never opened in this demo. Nothing you do here is uploaded or stored.</span>
+    </p>
+
+    <section class="end" id="end" aria-label="After the demo" hidden>
+      <div class="end-card">
+        <h2 id="end-run-title">Run it yourself</h2>
+        <p id="end-run-text"></p>
+        <pre><code id="end-run-command">node jugnu/server.js</code></pre>
+        <p class="soft" id="end-run-after"></p>
+        <p><a class="code-link" id="end-run-link" href="https://github.com/Orenda-Project/rumi-platform/tree/main/jugnu" rel="noopener noreferrer">Get the code</a></p>
+      </div>
+      <div class="end-card">
+        <h2 id="end-items-title">Add your own items</h2>
+        <p id="end-items-text"></p>
+      </div>
+    </section>
+  </aside>
+</div>
+
+<footer class="foot">
+  <p>Jugnu is part of Rumi, open source under the Apache 2.0 licence.</p>
+</footer>
+
+<noscript><p class="noscript">This demo needs JavaScript: it runs the real test screens in your browser.</p></noscript>
+</body>
+</html>
