@@ -38,7 +38,7 @@
   /** Shown on the phone's frame while a real test would be recording. */
   var STAND_IN = 'In a real test the phone is recording now. In this demo the microphone stays off.';
 
-  var PRIVACY = 'The microphone is never opened in this demo. Nothing you do here is uploaded or stored.';
+  var PRIVACY = 'The microphone is never opened in this demo. The demo does not save or send anything you do. The website it is on may count visits and clicks.';
 
   /** How far to trust AI marks: the facts of the published check, and no others. */
   var CAVEAT = Object.freeze([

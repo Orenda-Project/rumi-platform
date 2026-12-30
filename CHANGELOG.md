@@ -12,14 +12,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Jugnu has its place in the README, the setup guide and the agents' map.** The README gains a Jugnu section with
   why it matters (a test with a trained enumerator cost us about 10 US dollars a child in Pakistan; Jugnu's AI
   marking costs an estimated 14 US cents), a picture of four real screens, the one command, and links to the guided
-  demo and a 2½-minute walkthrough film (attached to the v2.12.0 release). The feature page has the small print. `SETUP.md` says it runs on its own. A `jugnu` skill tells a coding agent how to
-  run, change and debug it, and the feature tracer lists it.
+  demo and a 2½-minute walkthrough film (attached to the v2.12.0 release). The feature page has the small print.
+  `SETUP.md` says it runs on its own. A `jugnu` skill tells a coding agent how to run, change and debug it, and the
+  feature tracer lists it.
 
 ### Fixed
 
 - **Jugnu's results page no longer shows "0 correct of 0 tried".** A task the coach ended before any answer, or one
   that was skipped, now reads "Not taken" with the reason. The guided demo's results screen does the same.
 - **A task's name and its label share one line on a narrow phone** on the results page.
+- **The guided demo's privacy line is true wherever it is hosted.** It said "Nothing you do here is uploaded or
+  stored". The demo itself saves and sends nothing, but a website that hosts it may count visits and clicks on every
+  page. The line now says both.
 
 ## [2.12.0] - 2026-12-30
 

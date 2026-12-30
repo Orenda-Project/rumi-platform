@@ -16,6 +16,9 @@ Open it from Jugnu's own server at `/demo/`, or build a copy that runs as plain 
 - The files that record, keep and send a child's answers (`sa-rec.js`, `sa-store.js`, `sa-sync.js` and what is built
   on them) are **not loaded**. The microphone is never opened, nothing is written to the browser and nothing is sent.
   Where a real test would be recording, the page says so in words.
+- A website that hosts these files may add its own visit counting to every page it serves, these included. The
+  demo cannot see or stop that, so its privacy line promises only what the demo itself does, and says the host may
+  count visits and clicks.
 - On the results screen the tap and typing tasks show the visitor's own counts, marked by the runner. The read-aloud
   task shows an **example** of AI marking, in a dashed frame with an "Example" tag: the demo has no recording to mark.
 
